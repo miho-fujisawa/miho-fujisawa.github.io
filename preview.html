@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>開発用ビュー切替（PC / スマホ）— 藤沢実穂 Official Website</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #0b1220;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      overflow: hidden;
+    }
+
+    .dev-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* 上部開発ツールバー */
+    .dev-bar {
+      height: 52px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      background: #111c33;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 10;
+    }
+
+    .dev-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      white-space: nowrap;
+    }
+
+    .dev-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      font-size: 0.68rem;
+    }
+
+    .dev-modes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mode-btn.is-active {
+      background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+    }
+
+    .dev-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .dev-action {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .dev-action:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* プレビュー領域 */
+    .dev-stage {
+      flex: 1;
+      position: relative;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.14), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.1), transparent 50%),
+        #0b1220;
+    }
+
+    .dev-stage.is-full {
+      padding: 0;
+    }
+
+    .viewport-scaler {
+      position: relative;
+      transform-origin: top center;
+      flex-shrink: 0;
+    }
+
+    .device-frame {
+      background: #000000;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      transition: border-radius 0.25s ease, padding 0.25s ease;
+    }
+
+    .device-frame.is-mobile {
+      border-radius: 42px;
+      padding: 14px 10px 14px;
+      background: #171e2e;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      position: relative;
+    }
+
+    .device-frame.is-mobile::before {
+      content: "";
+      display: block;
+      width: 96px;
+      height: 16px;
+      background: #0b101b;
+      border-radius: 9999px;
+      margin: 0 auto 10px;
+    }
+
+    .device-frame.is-full {
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    #previewFrame {
+      display: block;
+      border: none;
+      background: #0d2b57;
+    }
+
+    .device-frame.is-mobile #previewFrame {
+      border-radius: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .dev-bar {
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .dev-brand span:not(.dev-badge) {
+        display: none;
+      }
+
+      .mode-btn {
+        padding: 5px 10px;
+        font-size: 0.74rem;
+      }
+
+      .dev-meta {
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .dev-brand,
+      #sizeLabel {
+        display: none;
+      }
+
+      .mode-btn {
+        padding: 5px 9px;
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dev-shell">
+    <header class="dev-bar">
+      <div class="dev-brand">
+        <span class="dev-badge">DEV</span>
+        <span>VIEW SWITCHER</span>
+      </div>
+
+      <div class="dev-modes" role="tablist" aria-label="表示サイズ切り替え">
+        <button type="button" class="mode-btn is-active" data-mode="mobile">📱 スマホ</button>
+        <button type="button" class="mode-btn" data-mode="pc">💻 パソコン</button>
+        <button type="button" class="mode-btn" data-mode="tablet">📟 タブレット</button>
+        <button type="button" class="mode-btn" data-mode="full">↔ ウィンドウ幅</button>
+      </div>
+
+      <div class="dev-meta">
+        <span id="sizeLabel">390 × 844</span>
+        <button type="button" class="dev-action" id="reloadBtn" title="再読み込み">↻</button>
+        <a href="index.html" class="dev-action">通常表示</a>
+      </div>
+    </header>
+
+    <main class="dev-stage" id="devStage">
+      <div class="viewport-scaler" id="viewportScaler">
+        <div class="device-frame is-mobile" id="deviceFrame">
+          <iframe id="previewFrame" src="index.html" title="サイトプレビュー"></iframe>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const stage = document.getElementById("devStage");
+    const scaler = document.getElementById("viewportScaler");
+    const frameBox = document.getElementById("deviceFrame");
+    const iframe = document.getElementById("previewFrame");
+    const sizeLabel = document.getElementById("sizeLabel");
+    const modeBtns = Array.from(document.querySelectorAll(".mode-btn"));
+
+    const PRESETS = {
+      mobile: { width: 390, height: 844, isMobile: true, label: "スマホ 390×844" },
+      tablet: { width: 768, height: 1024, isMobile: false, label: "タブレット 768×1024" },
+      pc: { width: 1366, height: 900, isMobile: false, label: "PC 1366px" },
+      full: { full: true, label: "ウィンドウ幅 100%" }
+    };
+
+    let currentMode = "mobile";
+
+    function applyLayout() {
+      const preset = PRESETS[currentMode];
+      const availW = stage.clientWidth - 36;
+      const availH = stage.clientHeight - 36;
+
+      stage.classList.toggle("is-full", Boolean(preset.full));
+      frameBox.classList.toggle("is-full", Boolean(preset.full));
+      frameBox.classList.toggle("is-mobile", Boolean(preset.isMobile));
+
+      if (preset.full) {
+        scaler.style.width = "100%";
+        scaler.style.height = "100%";
+        scaler.style.transform = "none";
+        iframe.style.width = "100%";
+        iframe.style.height = "100%";
+        sizeLabel.textContent = `${stage.clientWidth}px (100%)`;
+        return;
+      }
+
+      const extraW = preset.isMobile ? 24 : 2;
+      const extraH = preset.isMobile ? 54 : 2;
+      const targetW = preset.width;
+      const targetH = preset.full ? availH : Math.max(preset.height, Math.round((availH - extraH)));
+
+      const scaleW = Math.min(1, availW / (targetW + extraW));
+      const scale = currentMode === "pc" ? scaleW : Math.min(1, availW / (targetW + extraW), availH / (preset.height + extraH));
+
+      const frameH = currentMode === "pc"
+        ? Math.max(760, Math.floor((availH - extraH) / scale))
+        : preset.height;
+
+      iframe.style.width = `${targetW}px`;
+      iframe.style.height = `${frameH}px`;
+
+      scaler.style.width = `${Math.round((targetW + extraW) * scale)}px`;
+      scaler.style.height = `${Math.round((frameH + extraH) * scale)}px`;
+      frameBox.style.width = `${targetW + extraW}px`;
+      frameBox.style.transformOrigin = "top left";
+      frameBox.style.transform = `scale(${scale})`;
+
+      const pct = Math.round(scale * 100);
+      sizeLabel.textContent = pct < 100
+        ? `${targetW}px (${pct}%)`
+        : `${targetW} × ${frameH}`;
+    }
+
+    function setMode(mode) {
+      currentMode = PRESETS[mode] ? mode : "mobile";
+      modeBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.mode === currentMode);
+      });
+      try { localStorage.setItem("dev_preview_mode", currentMode); } catch (_) {}
+      applyLayout();
+    }
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setMode(btn.dataset.mode));
+    });
+
+    document.getElementById("reloadBtn").addEventListener("click", () => {
+      iframe.contentWindow.location.reload();
+    });
+
+    window.addEventListener("resize", applyLayout);
+
+    try {
+      const saved = localStorage.getItem("dev_preview_mode");
+      if (saved && PRESETS[saved]) currentMode = saved;
+    } catch (_) {}
+
+    setMode(currentMode);
+  </script>
+</body>
+</html>
