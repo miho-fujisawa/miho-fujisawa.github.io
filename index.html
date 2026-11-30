@@ -1,557 +1,3871 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="miyako-blue" data-font="minimal" data-heading="editorial" data-topbtn="glass-arrow">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>藤沢実穂 Official Website</title>
-  <!-- Zen Maru Gothic 読み込み -->
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@200;300;400;500&family=M+PLUS+1:wght@100;300;400;500;700&family=Montserrat:wght@200;300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Poppins:wght@100;300;400;500;600&family=Raleway:wght@200;300;400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    * {
-      font-family: 'Zen Maru Gothic', sans-serif !important;
+    :root {
+      --color-black: #10203a;
+      --color-white: #ffffff;
+      --color-lime: #5ce1ff;
+      --color-lime-text: #1c54c8;
+      --color-blue-deep: #0f2654;
+      --color-muted: rgba(16, 32, 58, 0.62);
+      --header-height: 76px;
+      --container-max: 1260px;
+      --radius-card: 36px;
+      --radius-item: 20px;
+      --font-ja: 'M PLUS 1', sans-serif;
+      --font-en: 'Poppins', sans-serif;
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
     }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
     body {
       margin: 0;
       padding: 0;
-      background-color: #ffffff;
-      color: #000000;
+      font-family: var(--font-ja);
+      color: var(--color-black);
+      line-height: 1.75;
+      letter-spacing: 0.04em;
       overflow-x: hidden;
+      background-color: #163368;
+      position: relative;
     }
 
-    header {
-      background: #ffffff;
-      color: #000000;
-      padding: 10px 15px;
-      text-align: center;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-      border-bottom-left-radius: 0px;
-      border-bottom-right-radius: 0px;
+    /* クリア・サファイア＆アクアブルー メッシュグラデーション背景 */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #15346e;
+      background-image:
+        radial-gradient(ellipse 70% 60% at 10% 8%, #4da8ff 0%, transparent 64%),
+        radial-gradient(ellipse 66% 58% at 88% 12%, #1d4ed8 0%, transparent 66%),
+        radial-gradient(ellipse 68% 60% at 16% 54%, #38bdf8 0%, transparent 65%),
+        radial-gradient(ellipse 64% 58% at 86% 56%, #2563eb 0%, transparent 64%),
+        radial-gradient(ellipse 72% 58% at 24% 94%, #60a5fa 0%, transparent 64%),
+        radial-gradient(ellipse 66% 56% at 84% 92%, #0f2c6b 0%, transparent 66%);
+      opacity: 0.96;
+      pointer-events: none;
     }
-    header h1 {
-      font-size: 2.5em;
+
+    .bg-mesh::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #0b1e47;
+      opacity: 0.28;
+      mix-blend-mode: soft-light;
     }
-    nav {
-      margin-top: 20px;
+
+    .bg-mesh-tint {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(10, 26, 62, 0.28) 0%, rgba(15, 42, 98, 0.16) 50%, rgba(10, 26, 62, 0.3) 100%);
+      pointer-events: none;
     }
-    nav a {
-      margin: 0 15px;
-      color: #000000;
+
+    /* 宮古ブルー専用：水面のゆらめき＆真っ白な太陽光サンレイ */
+    .bg-water-surface {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    html[data-theme="miyako-blue"] .bg-water-surface {
+      display: block;
+    }
+
+    /* 水面の波紋・キラキラしたゆらぎ（画面上部） */
+    .bg-water-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.048' numOctaves='4' seed='7'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85  0 0 0 0 0.98  0 0 0 0 1  0 0 0 2.6 -0.95'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='1200' height='520' filter='url(%23w)'/%3E%3C/svg%3E"),
+        repeating-radial-gradient(ellipse 36% 9% at 62% 2%, rgba(255, 255, 255, 0.32) 0px, rgba(165, 242, 255, 0.16) 14px, transparent 30px, transparent 52px),
+        repeating-radial-gradient(ellipse 28% 7% at 32% 4%, rgba(210, 248, 255, 0.26) 0px, rgba(0, 180, 240, 0.14) 12px, transparent 26px, transparent 46px);
+      background-size: 100% 58vh, 100% 52vh, 100% 48vh;
+      background-repeat: no-repeat;
+      mix-blend-mode: screen;
+      opacity: 0.78;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 26%, rgba(0, 0, 0, 0.25) 48%, transparent 66%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 26%, rgba(0, 0, 0, 0.25) 48%, transparent 66%);
+    }
+
+    /* 右上から真っ白に差し込む太陽と光の筋（サンレイ） */
+    .bg-water-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        /* 太陽の真っ白な強い光源 */
+        radial-gradient(ellipse 36% 26% at 84% 2%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.86) 22%, rgba(220, 252, 255, 0.5) 46%, rgba(120, 232, 255, 0.16) 68%, transparent 86%),
+        /* 放射状に差し込む白い光のシャワー */
+        conic-gradient(
+          from 176deg at 84% -4%,
+          transparent 0deg,
+          rgba(255, 255, 255, 0.42) 5deg,
+          transparent 11deg,
+          rgba(240, 253, 255, 0.34) 17deg,
+          rgba(255, 255, 255, 0.52) 23deg,
+          transparent 30deg,
+          rgba(255, 255, 255, 0.48) 38deg,
+          rgba(230, 252, 255, 0.22) 45deg,
+          transparent 51deg,
+          rgba(255, 255, 255, 0.44) 58deg,
+          transparent 66deg,
+          rgba(235, 252, 255, 0.34) 74deg,
+          transparent 84deg,
+          transparent 360deg
+        );
+      mix-blend-mode: screen;
+      opacity: 0.92;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 42%, rgba(0, 0, 0, 0.32) 72%, transparent 94%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 42%, rgba(0, 0, 0, 0.32) 72%, transparent 94%);
+    }
+
+    a {
+      color: inherit;
       text-decoration: none;
-      font-weight: bold;
-      font-size: 1.1em;
-      transition: color 0.3s;
     }
-    nav a:hover {
-      color: #e91e63;
+
+    img, video {
+      max-width: 100%;
+      display: block;
     }
-    section {
-      max-width: 900px;
-      margin: 60px auto;
-      padding: 40px 30px;
-      background: #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+
+    /* 固定ヘッダー */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      z-index: 1000;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      background: rgba(11, 27, 64, 0.54);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(186, 230, 253, 0.28);
+      color: var(--color-white);
+      transition: background 0.3s ease;
     }
-    h1, h2 {
-      text-align: center;
-      margin-bottom: 20px;
+
+    .header-logo {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 24px;
+      border-right: 1px solid rgba(186, 230, 253, 0.26);
+      flex-shrink: 0;
+      min-width: 0;
     }
-    h3 {
-      text-align: left;
-      margin-top: 40px;
+
+    .header-logo__ja {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #ffffff 0%, #c7ebff 55%, #7de4ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
     }
-    .intro {
-      text-align: center;
-      font-size: 1.2em;
-      margin-bottom: 20px;
+
+    .header-logo__site {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      opacity: 0.95;
     }
-    .audio-sample {
-      margin: 30px 0;
+
+    .header-logo__en {
+      font-family: var(--font-ja);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.84);
+      margin-top: 3px;
+      white-space: nowrap;
     }
-    audio {
+
+    .header-right {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .header-nav a {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--color-white);
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-lime);
+      transition: width 0.25s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--color-lime);
+    }
+
+    .header-nav a:hover::after {
       width: 100%;
     }
-    footer {
-      background: #ffffff;
-      color: #000000;
-      text-align: center;
-      padding: 20px;
-      margin-top: 80px;
-      font-size: 0.9em;
-      border-top: 1px solid #ddd;
-    }
-    ul {
-      list-style: none;
-      padding: 0;
-    }
-    li {
-      margin: 8px 0;
-    }
-    a.email, a.sns {
-      color: #000000;
-      text-decoration: none;
-      font-weight: bold;
-      transition: color 0.3s;
-    }
-    a.email:hover, a.sns:hover {
-      text-decoration: underline;
-      color: #e91e63;
-    }
-    @media (max-width: 600px) {
-      nav a {
-        display: block;
-        margin: 10px 0;
-      }
-      section {
-        margin: 20px 10px;
-        padding: 20px 15px;
-      }
-    }
-    .subtitle {
-  　　　font-size: 1.2em;
- 　　　 margin-top: 10px;
- 　　　 margin-bottom: 20px;
-  　　　color: #555;
-　　 }
 
-     footer {
-       background: #ffffff;
-       color: #000000;
-       text-align: center;
-       padding: 10px;
-       margin: 0 auto 0 auto;
-       font-size: 0.9em;
-       border-top: 1px solid #ddd;
-       width: fit-content;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 24px;
+      flex-shrink: 0;
     }
 
-   
-   .full-width-image {
-       width: 100%;
-       max-width: 100%;
-       height: auto;
-       display: block;
-       margin: 0 !important;
+    .header-contact-link {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      transition: color 0.25s ease;
     }
 
-   #catchphrase {
-       margin-top: 20px !important;
-       margin-bottom: 0 !important;
-       padding-top: 30px !important;
-   }
+    .header-contact-link:hover {
+      color: var(--color-lime);
+    }
 
+    .header-sns {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-  .full-width-banner {
-       display: block;
-       width: 100vw;
-       max-width: 100%;
-       height: auto;
-       margin: 0;
-       border-radius: 0;
-    }
-   a.top-link {
-       color: #000000;
-       text-decoration: none;
-       font-size: 0.9em;
-    }
-   a.top-link:hover {
-       text-decoration: underline;
-       color: #e91e63;
-    }
-   a.top-link img {
-       transition: transform 0.3s ease;
-    }
-   a.top-link img:hover {
-       transform: scale(1.2);
-    }
-   .floating-top-button {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      z-index: 1000;
-      width: 80px;
-      height: 60px;
+    .header-sns-link {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background-color: white;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      display: none; 
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--color-white);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-      transition: opacity 0.4s ease, transform 0.3s ease;
+      transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.2s ease;
     }
 
-  .floating-top-button img {
+    .header-sns-link:hover {
+      border-color: var(--color-lime);
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--color-lime);
+      transform: translateY(-1px);
+    }
+
+    .header-sns-link svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    html[data-theme="pale-ice"] .header-sns-link {
+      border-color: rgba(20, 53, 112, 0.28);
+      background: rgba(255, 255, 255, 0.6);
+      color: #143570;
+    }
+
+    html[data-theme="pale-ice"] .header-sns-link:hover {
+      border-color: #1b5ec4;
+      background: #1b5ec4;
+      color: #ffffff;
+    }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 102px;
+      height: 32px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      background: var(--color-lime);
+      color: var(--color-black);
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .sound-toggle.is-off {
+      background: var(--color-white);
+      color: var(--color-black);
+    }
+
+    .sound-toggle:hover {
+      transform: scale(1.03);
+    }
+
+    .sound-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 9999px;
+      color: var(--color-white);
+      width: 40px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background: rgba(15, 18, 28, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 20px 24px 28px;
+      z-index: 999;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 12px 0;
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      color: var(--color-white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+    }
+
+    /* 共通レイアウト */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    .section-block {
+      padding-top: 84px;
+    }
+
+    /* 巨大細字英語見出し + 水平ライン (.c-heading) */
+    .c-heading {
+      color: var(--color-white);
+      margin-bottom: 36px;
+    }
+
+    .c-heading__row {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+    }
+
+    .c-heading__en {
+      font-family: var(--font-en);
+      font-weight: 100;
+      font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .c-heading__meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      min-width: 120px;
+    }
+
+    .c-heading__line {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.52);
+      margin-bottom: 10px;
+    }
+
+    .c-heading__ja {
+      font-size: clamp(0.88rem, 1.3vw, 1.08rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.95);
+      margin: 0;
+    }
+
+    /* 純白の角丸40pxカード */
+    .white-card {
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 48px 50px;
+      box-shadow: 0 18px 50px rgba(0, 17, 75, 0.14);
+    }
+
+    /* =========================================
+       1. HERO SECTION (VOICE PROGRAMS)
+    ========================================= */
+    #hero {
+      padding-top: calc(var(--header-height) + 32px);
+      padding-bottom: 24px;
+      position: relative;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      color: var(--color-white);
+      margin-bottom: 24px;
+    }
+
+    .hero-top__en {
+      font-family: var(--font-en);
+      font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      margin: 0;
+    }
+
+    .hero-top__ja {
+      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0;
+    }
+
+    .hero-stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      max-width: 960px;
+    }
+
+    .hero-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(92, 225, 255, 0.55);
+      background: rgba(11, 27, 64, 0.48);
+      color: var(--color-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero-nav-btn:hover {
+      background: rgba(0, 0, 0, 0.65);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .hero-nav-btn--prev {
+      left: -24px;
+    }
+
+    .hero-nav-btn--next {
+      right: -24px;
+    }
+
+    .hero-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      background: #0d1220;
+      box-shadow: 0 0 43px rgba(0, 17, 75, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-stage__bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-stage__video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      background: #000;
+    }
+
+    .hero-stage.is-video-mode .hero-stage__bg,
+    .hero-stage.is-video-mode .hero-audio-overlay {
+      display: none;
+    }
+
+    .hero-stage.is-video-mode .hero-stage__video {
+      display: block;
+    }
+
+    .hero-audio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.68) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 26px;
+      color: var(--color-white);
+    }
+
+    .hero-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-track-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 16px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--color-lime);
+      font-size: 0.85rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-track-pill__num {
+      font-family: var(--font-en);
+      color: var(--color-lime);
+      font-weight: 500;
+    }
+
+    .hero-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--color-lime);
+      background: rgba(0, 0, 0, 0.56);
+      color: var(--color-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero-play-btn:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(11, 27, 64, 0.82);
+      box-shadow: 0 0 26px rgba(92, 225, 255, 0.48);
+    }
+
+    .hero-play-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    .hero-bottom-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-bottom-info {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-bottom-title {
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      font-weight: 500;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-bottom-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 2px 0 0;
+    }
+
+    .hero-time {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      color: var(--color-lime);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-progress {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 9999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .hero-progress__fill {
+      width: 0%;
+      height: 100%;
+      background: var(--color-lime);
+      border-radius: 9999px;
+      transition: width 0.1s linear;
+    }
+
+    /* ピル型セレクター (3x2) */
+    .hero-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(0, 0, 0, 0.16);
+      color: var(--color-white);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-ja);
+      font-size: 0.88rem;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+    }
+
+    .hero-pill:hover,
+    .hero-pill.is-active {
+      border-color: var(--color-lime);
+      color: var(--color-lime);
+      background: rgba(0, 0, 0, 0.36);
+    }
+
+    .hero-pill:focus {
+      outline: none;
+    }
+
+    .hero-pill:focus-visible {
+      outline: 2px solid var(--color-lime);
+      outline-offset: 2px;
+    }
+
+    .hero-pill__num {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+
+    .hero-pill__label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       2. VOICE SAMPLES SECTION
+    ========================================= */
+    .samples-intro {
+      text-align: center;
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+
+    .samples-sub {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      margin: 0 0 34px;
+    }
+
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .sample-card {
+      background: rgba(0, 0, 0, 0.025);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 22px;
+      padding: 20px 22px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .sample-card:first-child {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(28, 84, 200, 0.08) 0%, rgba(92, 225, 255, 0.14) 100%);
+      border-color: rgba(28, 84, 200, 0.28);
+    }
+
+    .sample-card:hover {
+      border-color: var(--color-lime-text);
+      box-shadow: 0 10px 26px rgba(15, 38, 84, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .sample-card__head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sample-card__tag {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 11px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #1b439e 0%, #2a6de0 100%);
+      color: var(--color-white);
+      flex-shrink: 0;
+    }
+
+    .sample-card__title {
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0;
+      color: var(--color-black);
+    }
+
+    .sample-card audio {
+      width: 100%;
+      height: 40px;
+    }
+
+    /* =========================================
+       3. VOICE OVER CATALOG (3x3 GRID)
+    ========================================= */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .catalog-item {
+      position: relative;
+      border-radius: var(--radius-item);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #0c0f18;
+      border: 2px solid transparent;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .catalog-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-lime);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    }
+
+    .catalog-item.is-playing {
+      border: 4px solid var(--color-lime);
+      box-shadow: 0 10px 28px rgba(92, 225, 255, 0.32);
+    }
+
+    .catalog-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .catalog-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.25s ease, background 0.25s ease;
+    }
+
+    .catalog-item:hover .catalog-overlay {
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .catalog-item.is-playing .catalog-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .catalog-play-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-lime);
+      background: rgba(0, 0, 0, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-lime);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .catalog-item:hover .catalog-play-circle {
+      transform: scale(1.1);
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .catalog-play-circle svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      margin-left: 2px;
+    }
+
+    .catalog-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--color-lime);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .catalog-item.is-playing .catalog-num {
+      opacity: 0;
+    }
+
+    /* =========================================
+       4. HISTORY (2-COLUMN CARD)
+    ========================================= */
+    .history-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px 48px;
+    }
+
+    .history-group {
+      margin-bottom: 32px;
+    }
+
+    .history-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .history-group__title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--color-lime-text);
+      color: var(--color-blue-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .history-list li {
+      position: relative;
+      padding-left: 1.15em;
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: #1a1a1a;
+    }
+
+    .history-list li::before {
+      content: "・";
+      position: absolute;
+      left: 0;
+      color: var(--color-lime-text);
+      font-weight: 700;
+    }
+
+    /* =========================================
+       5. PROFILE (FULL-WIDTH WHITE SHEET)
+    ========================================= */
+    .white-band {
+      margin-top: 84px;
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 76px 0 84px;
+      box-shadow: 0 18px 50px rgba(0, 17, 75, 0.12);
+    }
+
+    .band-heading {
+      font-family: var(--font-en);
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-align: center;
+      margin: 0 0 48px;
+      color: var(--color-black);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .profile-photo-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      max-width: 400px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-photo-wrap img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .profile-role {
+      font-size: 0.92rem;
+      color: var(--color-lime-text);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      margin: 0 0 8px;
+    }
+
+    .profile-name-ja {
+      font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+
+    .profile-name-en {
+      font-family: var(--font-en);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--color-muted);
+      margin: 0 0 28px;
+    }
+
+    .profile-bio {
+      font-size: 0.98rem;
+      line-height: 1.9;
+      margin: 0;
+      color: #222;
+    }
+
+    .profile-sns {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 0;
+    }
+
+    .sns-square {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-black);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+    }
+
+    .sns-square:hover {
+      border-color: var(--color-lime-text);
+      background: var(--color-lime-text);
+      color: var(--color-white);
+      transform: translateY(-2px);
+    }
+
+    .sns-square svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .lime-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 280px;
+      max-width: 100%;
+      padding: 15px 32px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #1b439e 0%, #2a6de0 100%);
+      color: var(--color-white);
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .lime-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(28, 84, 200, 0.36);
+      filter: brightness(1.06);
+    }
+
+    /* =========================================
+       6. CONTACT SECTION
+    ========================================= */
+    #contact {
+      padding-top: 84px;
+      padding-bottom: 84px;
+    }
+
+    .contact-heading {
+      font-family: var(--font-en);
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: var(--color-white);
+      margin: 0 0 32px;
+    }
+
+    .contact-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 48px 56px;
+      box-shadow: 0 18px 50px rgba(0, 17, 75, 0.14);
+    }
+
+    .contact-lead {
+      text-align: center;
+      font-size: 0.96rem;
+      margin: 0 0 32px;
+      color: #222;
+    }
+
+    .contact-field {
+      margin-bottom: 20px;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.032);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-link {
+      font-family: var(--font-en);
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--color-lime-text);
+      word-break: break-all;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .copy-btn {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      background: var(--color-white);
+      font-family: var(--font-ja);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--color-lime-text);
+      border-color: var(--color-lime-text);
+      color: var(--color-white);
+    }
+
+    .contact-sns-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .contact-cta-wrap {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    /* =========================================
+       7. FOOTER & TOP BUTTON
+    ========================================= */
+    .footer-visual {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .footer-visual img {
       width: 100%;
       height: auto;
-      transition: transform 0.3s ease;
+      display: block;
     }
 
-  .floating-top-button:hover img {
-      transform: scale(1.15);
+    .site-footer {
+      background: rgba(11, 27, 64, 0.62);
+      color: var(--color-white);
+      text-align: center;
+      padding: 16px 20px;
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
     }
-@media (max-width: 600px) {
-  .floating-top-button {
-    width: 60px;
-    height: 60px;
-  }
-}
 
+    .site-footer p {
+      margin: 0;
+    }
 
-/* 動画セクション */
-#video {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 30px 30px;
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
-}
+    .floating-top-button {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 950;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(12, 34, 74, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      color: #ffffff;
+      box-shadow: 0 8px 26px rgba(6, 18, 46, 0.34);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 0;
+      transition: opacity 0.35s ease, transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
 
-#video h2 {
-  font-size: 1.8em;
-  margin-bottom: 25px;
-  text-align: center;
-  color: #000000;
-}
+    .floating-top-button:hover {
+      border-color: var(--color-lime);
+      box-shadow: 0 10px 30px rgba(6, 18, 46, 0.44);
+    }
 
-.video-container {
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
-}
+    .topbtn-variant {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
 
-.video-container video {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-}
+    /* 1) すりガラス丸＋極細上矢印＆TOP (glass-arrow) */
+    html[data-topbtn="glass-arrow"] .topbtn-variant--glass {
+      display: flex;
+      gap: 2px;
+    }
 
-    
+    html[data-topbtn="glass-arrow"] .topbtn-variant--glass svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.25s ease;
+    }
 
-/* ９つの動画ギャラリー */
-#voice-over-catalog {
-  width: calc(100% - 80px);
-  max-width: 1400px;
-  margin: 90px auto;
-  padding: 70px 65px;
-  background: #ffffff;
-  border-radius: 4px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-}
+    html[data-topbtn="glass-arrow"] .floating-top-button:hover .topbtn-variant--glass svg {
+      transform: translateY(-2px);
+    }
 
-#voice-over-catalog h2 {
-  font-size: 1.6em;
-  font-weight: normal;
-  letter-spacing: 0.12em;
-  text-align: center;
-  margin-bottom: 55px;
-}
-    
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 35px;
-  row-gap: 45px;
-}
+    html[data-topbtn="glass-arrow"] .topbtn-label {
+      font-family: var(--font-en);
+      font-size: 0.54rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      opacity: 0.92;
+    }
 
-.video-item {
-  width: 100%;
-  overflow: hidden;
-}
+    /* 2) ダイヤ・ひし形ボタン ✦ (diamond) */
+    html[data-topbtn="diamond"] .floating-top-button {
+      width: 56px;
+      height: 56px;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      bottom: 24px;
+      right: 24px;
+    }
 
-.video-item video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-  border-radius: 3px;
-  background: #000;
-}
+    html[data-topbtn="diamond"] .floating-top-button::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 8px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, rgba(16, 46, 98, 0.88) 0%, rgba(10, 28, 66, 0.94) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 24px rgba(6, 18, 46, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
 
-/* タブレット */
-@media (max-width: 900px) {
-  #voice-over-catalog {
-    width: calc(100% - 40px);
-    padding: 45px 30px;
-  }
+    html[data-topbtn="diamond"] .floating-top-button:hover::before {
+      transform: rotate(45deg) scale(1.06);
+      border-color: var(--color-lime);
+    }
 
-  .video-grid {
-    gap: 25px;
-  }
-}
+    html[data-topbtn="diamond"] .topbtn-variant--diamond {
+      display: flex;
+      position: relative;
+      z-index: 1;
+    }
 
-/* スマートフォン */
-@media (max-width: 600px) {
-  #voice-over-catalog {
-    width: calc(100% - 20px);
-    margin: 40px auto;
-    padding: 35px 18px;
-  }
+    html[data-topbtn="diamond"] .topbtn-variant--diamond svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.25s ease;
+    }
 
- #voice-over-catalog h2 {
-  font-size: 1.5em;
-  margin-bottom: 30px;
-}
+    html[data-topbtn="diamond"] .floating-top-button:hover .topbtn-variant--diamond svg {
+      transform: translateY(-2px);
+    }
 
-  .video-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px 12px;
-  }
-}
+    /* 3) 縦書きスタイリッシュ PAGE TOP (vertical-rail) */
+    html[data-topbtn="vertical-rail"] .floating-top-button {
+      width: 36px;
+      height: auto;
+      padding: 13px 6px 14px;
+      border-radius: 9999px;
+      background: rgba(12, 34, 74, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      bottom: 24px;
+      right: 20px;
+    }
 
+    html[data-topbtn="vertical-rail"] .topbtn-variant--rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    html[data-topbtn="vertical-rail"] .topbtn-rail-arrow {
+      width: 14px;
+      height: 24px;
+      transition: transform 0.25s ease;
+    }
+
+    html[data-topbtn="vertical-rail"] .floating-top-button:hover .topbtn-rail-arrow {
+      transform: translateY(-3px);
+    }
+
+    html[data-topbtn="vertical-rail"] .topbtn-rail-text {
+      writing-mode: vertical-rl;
+      font-family: var(--font-en);
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      line-height: 1;
+      opacity: 0.94;
+    }
+
+    /* 4) ナレーター向け・音波モチーフ＋上矢印 (soundwave) */
+    html[data-topbtn="soundwave"] .floating-top-button {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(16, 48, 102, 0.86) 0%, rgba(9, 26, 62, 0.92) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.56);
+    }
+
+    html[data-topbtn="soundwave"] .topbtn-variant--wave {
+      display: flex;
+      gap: 3px;
+    }
+
+    html[data-topbtn="soundwave"] .topbtn-variant--wave svg {
+      width: 24px;
+      height: 26px;
+      transition: transform 0.25s ease;
+    }
+
+    html[data-topbtn="soundwave"] .floating-top-button:hover .topbtn-variant--wave svg {
+      transform: translateY(-2px);
+    }
+
+    /* 5) 光沢パール丸ボタン (glow-pill) */
+    html[data-topbtn="glow-pill"] .floating-top-button {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff 0%, #e4f1ff 55%, #c5dcff 100%);
+      border: 1px solid #ffffff;
+      color: #0d2f63;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.95), 0 8px 26px rgba(10, 32, 72, 0.32);
+    }
+
+    html[data-theme="miyako-blue"][data-topbtn="glow-pill"] .floating-top-button {
+      background: linear-gradient(135deg, #ffffff 0%, #b8f3ff 100%);
+      color: #032268;
+    }
+
+    html[data-theme="navy-gold"][data-topbtn="glow-pill"] .floating-top-button {
+      background: linear-gradient(135deg, #fbf7ec 0%, #e9dec0 100%);
+      color: #183d8f;
+    }
+
+    html[data-topbtn="glow-pill"] .topbtn-variant--glow {
+      display: flex;
+    }
+
+    html[data-topbtn="glow-pill"] .topbtn-variant--glow svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.25s ease;
+    }
+
+    html[data-topbtn="glow-pill"] .floating-top-button:hover .topbtn-variant--glow svg {
+      transform: translateY(-2px);
+    }
+
+    .floating-top-button img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.25s ease;
+    }
+
+    .floating-top-button:hover img {
+      transform: scale(1.12);
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1024px) {
+      .header-nav {
+        gap: 16px;
+        padding: 0 18px;
+      }
+
+      .hero-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-nav-btn--prev {
+        left: 10px;
+      }
+
+      .hero-nav-btn--next {
+        right: 10px;
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .header-logo {
+        padding: 0 18px;
+        border-right: none;
+      }
+
+      .header-nav,
+      .header-contact-link {
+        display: none;
+      }
+
+      .header-actions {
+        gap: 10px;
+        padding: 0 14px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --header-height: 62px;
+        --radius-card: 24px;
+      }
+
+      .header-logo {
+        padding: 0 10px;
+      }
+
+      .header-logo__ja {
+        gap: 5px;
+        font-size: 0.86rem;
+        letter-spacing: 0.05em;
+      }
+
+      .header-logo__site {
+        font-size: 0.58rem;
+        letter-spacing: 0.05em;
+      }
+
+      .header-logo__en {
+        font-size: 0.55rem;
+        letter-spacing: 0.08em;
+      }
+
+      .header-actions {
+        gap: 6px;
+        padding: 0 10px 0 4px;
+      }
+
+      .header-sns {
+        gap: 5px;
+      }
+
+      .header-sns-link {
+        width: 28px;
+        height: 28px;
+      }
+
+      .header-sns-link svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .sound-toggle {
+        min-width: 60px;
+        height: 28px;
+        padding: 0 9px;
+        gap: 4px;
+        font-size: 0.68rem;
+      }
+
+      .menu-toggle {
+        width: 32px;
+        height: 28px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .section-block {
+        padding-top: 56px;
+      }
+
+      .c-heading__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .c-heading__meta {
+        width: 100%;
+        padding-bottom: 0;
+      }
+
+      .white-card {
+        padding: 28px 20px;
+      }
+
+      .hero-stage {
+        border-radius: 18px;
+      }
+
+      .hero-play-btn {
+        width: 56px;
+        height: 56px;
+      }
+
+      .hero-pills {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .samples-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .catalog-item {
+        border-radius: 14px;
+      }
+
+      .catalog-play-circle {
+        width: 34px;
+        height: 34px;
+      }
+
+      .catalog-play-circle svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .history-columns {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .white-band {
+        margin-top: 56px;
+        padding: 48px 0 56px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .lime-cta {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .contact-card {
+        padding: 32px 20px;
+      }
+
+      .floating-top-button {
+        width: 52px;
+        height: 52px;
+        bottom: 16px;
+        right: 16px;
+      }
+    }
+
+    /* =========================================
+       THEME VARIATIONS (6 BLUE PALETTES)
+    ========================================= */
+
+    /* -1) 宮古ブルー・海中の光 (miyako-blue) */
+    html[data-theme="miyako-blue"] {
+      --color-black: #081e4a;
+      --color-lime: #94f0ff;
+      --color-lime-text: #0058c4;
+      --color-blue-deep: #032268;
+      --color-muted: rgba(8, 30, 74, 0.62);
+    }
+
+    html[data-theme="miyako-blue"] body {
+      background-color: #031554;
+    }
+
+    html[data-theme="miyako-blue"] .bg-mesh {
+      background-color: #031759;
+      background-image:
+        /* 右上から差し込む真っ白な太陽の光 */
+        radial-gradient(ellipse 46% 34% at 84% 2%, rgba(255, 255, 255, 0.92) 0%, rgba(180, 245, 255, 0.65) 26%, rgba(0, 184, 244, 0.28) 54%, transparent 78%),
+        /* 中層の鮮やかな宮古シアン＆マリンブルー */
+        radial-gradient(ellipse 68% 58% at 70% 24%, #00a8f0 0%, transparent 66%),
+        radial-gradient(ellipse 64% 56% at 28% 18%, #0066d6 0%, transparent 66%),
+        radial-gradient(ellipse 72% 60% at 62% 62%, #0064cc 0%, transparent 66%),
+        /* 左下〜深海のウルトラマリン */
+        radial-gradient(ellipse 78% 66% at 14% 88%, #020c3d 0%, transparent 74%),
+        linear-gradient(215deg, #008ce6 0%, #0047b8 40%, #03175c 76%, #020a36 100%);
+      opacity: 1;
+    }
+
+    html[data-theme="miyako-blue"] .hero-top,
+    html[data-theme="miyako-blue"] .c-heading,
+    html[data-theme="miyako-blue"] .contact-heading {
+      text-shadow: 0 2px 14px rgba(2, 20, 72, 0.58);
+    }
+
+    html[data-theme="miyako-blue"] .bg-mesh::after {
+      background-color: #021247;
+      opacity: 0.12;
+    }
+
+    html[data-theme="miyako-blue"] .bg-mesh-tint {
+      background: linear-gradient(180deg, rgba(2, 24, 78, 0.22) 0%, rgba(0, 62, 148, 0.08) 48%, rgba(2, 14, 58, 0.34) 100%);
+    }
+
+    html[data-theme="miyako-blue"] .site-header {
+      background: rgba(3, 24, 78, 0.56);
+      border-bottom-color: rgba(148, 240, 255, 0.38);
+    }
+
+    html[data-theme="miyako-blue"] .header-logo,
+    html[data-theme="miyako-blue"] .header-nav {
+      border-right-color: rgba(148, 240, 255, 0.26);
+    }
+
+    html[data-theme="miyako-blue"] .header-logo__ja {
+      background: linear-gradient(90deg, #ffffff 0%, #c8f7ff 55%, #7cebff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="miyako-blue"] .sound-toggle:not(.is-off) {
+      background: linear-gradient(135deg, #ffffff 0%, #a8f1ff 100%);
+      color: #032166;
+      box-shadow: 0 0 18px rgba(148, 240, 255, 0.42);
+    }
+
+    html[data-theme="miyako-blue"] .sound-toggle.is-off {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(148, 240, 255, 0.45);
+    }
+
+    html[data-theme="miyako-blue"] .hero-stage {
+      border-color: rgba(176, 244, 255, 0.5);
+      box-shadow: 0 20px 54px rgba(2, 16, 66, 0.48);
+    }
+
+    html[data-theme="miyako-blue"] .hero-nav-btn {
+      border-color: rgba(148, 240, 255, 0.68);
+      background: rgba(3, 24, 78, 0.52);
+      color: #94f0ff;
+    }
+
+    html[data-theme="miyako-blue"] .hero-play-btn {
+      border-color: #94f0ff;
+      background: rgba(3, 24, 78, 0.55);
+      color: #ffffff;
+      box-shadow: 0 0 26px rgba(148, 240, 255, 0.42);
+    }
+
+    html[data-theme="miyako-blue"] .hero-play-btn:hover {
+      background: rgba(0, 82, 186, 0.8);
+      box-shadow: 0 0 32px rgba(148, 240, 255, 0.68);
+    }
+
+    html[data-theme="miyako-blue"] .hero-pill {
+      background: rgba(3, 24, 78, 0.34);
+      border-color: rgba(186, 245, 255, 0.58);
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    html[data-theme="miyako-blue"] .hero-pill:hover,
+    html[data-theme="miyako-blue"] .hero-pill.is-active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(188, 246, 255, 0.94) 100%);
+      border-color: #ffffff;
+      color: #032268;
+      box-shadow: 0 6px 22px rgba(120, 234, 255, 0.32);
+    }
+
+    html[data-theme="miyako-blue"] .sample-card:first-child {
+      background: linear-gradient(135deg, rgba(0, 149, 232, 0.1) 0%, rgba(148, 240, 255, 0.18) 100%);
+      border-color: rgba(0, 120, 214, 0.3);
+    }
+
+    html[data-theme="miyako-blue"] .sample-card__tag {
+      background: linear-gradient(135deg, #0044b3 0%, #0099ea 100%);
+      color: #ffffff;
+    }
+
+    html[data-theme="miyako-blue"] .catalog-item.is-playing {
+      border-color: #94f0ff;
+      box-shadow: 0 10px 28px rgba(0, 152, 230, 0.38);
+    }
+
+    html[data-theme="miyako-blue"] .history-group__title {
+      border-bottom-color: #0084db;
+      color: #032268;
+    }
+
+    html[data-theme="miyako-blue"] .history-list li::before {
+      color: #0084db;
+    }
+
+    html[data-theme="miyako-blue"] .lime-cta {
+      background: linear-gradient(135deg, #0044b3 0%, #0095e8 100%);
+      color: #ffffff;
+      border: 1px solid rgba(176, 244, 255, 0.5);
+    }
+
+    html[data-theme="miyako-blue"] .lime-cta:hover {
+      box-shadow: 0 10px 28px rgba(0, 118, 214, 0.4);
+    }
+
+    html[data-theme="miyako-blue"] .site-footer {
+      background: rgba(2, 16, 64, 0.82);
+      border-top: 1px solid rgba(148, 240, 255, 0.35);
+    }
+
+    html[data-theme="miyako-blue"] .floating-top-button {
+      border-color: #0077d6;
+    }
+
+    /* 0) スターライト系共通ベース (starlight-white / starlight-dense / starlight-diamond) */
+    html[data-theme^="starlight-"] {
+      --color-black: #0f2442;
+      --color-lime: #ffffff;
+      --color-lime-text: #164c8c;
+      --color-blue-deep: #0c2b59;
+      --color-muted: rgba(15, 36, 66, 0.62);
+    }
+
+    html[data-theme^="starlight-"] body {
+      background-color: #0d2b57;
+    }
+
+    html[data-theme^="starlight-"] .bg-mesh {
+      background-color: #0b264f;
+      background-image:
+        /* 繊細な星屑（極小の白い光点） */
+        radial-gradient(1.2px 1.2px at 14% 18%, rgba(255, 255, 255, 0.75) 0%, transparent 100%),
+        radial-gradient(1px 1px at 28% 11%, rgba(235, 245, 255, 0.65) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 42% 24%, rgba(255, 255, 255, 0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 64% 15%, rgba(235, 245, 255, 0.65) 0%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 78% 28%, rgba(255, 255, 255, 0.85) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 14%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 22% 52%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 54% 48%, rgba(255, 255, 255, 0.75) 0%, transparent 100%),
+        radial-gradient(1px 1px at 72% 62%, rgba(235, 245, 255, 0.6) 0%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 36% 78%, rgba(255, 255, 255, 0.75) 0%, transparent 100%),
+        radial-gradient(1px 1px at 84% 82%, rgba(255, 255, 255, 0.65) 0%, transparent 100%),
+        /* 天の川の白い光帯と澄んだ夜空のセルリアンブルー */
+        radial-gradient(ellipse 42% 22% at 32% 38%, rgba(236, 245, 255, 0.32) 0%, transparent 68%),
+        radial-gradient(ellipse 46% 24% at 54% 56%, rgba(226, 236, 255, 0.26) 0%, transparent 68%),
+        radial-gradient(ellipse 68% 58% at 14% 28%, #286db5 0%, transparent 64%),
+        radial-gradient(ellipse 64% 56% at 84% 14%, #0f366d 0%, transparent 66%),
+        radial-gradient(ellipse 68% 58% at 48% 52%, #1d5aa0 0%, transparent 65%),
+        radial-gradient(ellipse 70% 56% at 24% 88%, #154580 0%, transparent 66%),
+        radial-gradient(ellipse 66% 56% at 86% 86%, #0b244a 0%, transparent 66%);
+      opacity: 1;
+    }
+
+    html[data-theme^="starlight-"] .bg-mesh::after {
+      background-color: #081c3b;
+      opacity: 0.14;
+    }
+
+    html[data-theme^="starlight-"] .bg-mesh-tint {
+      background: linear-gradient(135deg, rgba(10, 34, 72, 0.18) 0%, rgba(235, 244, 255, 0.08) 48%, rgba(8, 26, 56, 0.26) 100%);
+    }
+
+    html[data-theme^="starlight-"] .site-header {
+      background: rgba(10, 32, 66, 0.64);
+      border-bottom-color: rgba(255, 255, 255, 0.34);
+    }
+
+    html[data-theme^="starlight-"] .header-logo,
+    html[data-theme^="starlight-"] .header-nav {
+      border-right-color: rgba(255, 255, 255, 0.26);
+    }
+
+    html[data-theme^="starlight-"] .header-logo__ja {
+      background: linear-gradient(90deg, #ffffff 0%, #e4f0ff 55%, #ccdfff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme^="starlight-"] .sound-toggle:not(.is-off) {
+      background: linear-gradient(135deg, #ffffff 0%, #e6f1ff 55%, #c8dcff 100%);
+      color: #0d2f63;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 0 20px rgba(208, 228, 255, 0.45);
+    }
+
+    html[data-theme^="starlight-"] .sound-toggle.is-off {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    html[data-theme^="starlight-"] .hero-stage {
+      border-color: rgba(230, 242, 255, 0.52);
+      box-shadow: 0 20px 54px rgba(5, 18, 42, 0.45);
+    }
+
+    html[data-theme^="starlight-"] .hero-nav-btn {
+      border-color: rgba(226, 240, 255, 0.68);
+      background: rgba(10, 32, 66, 0.52);
+      color: #e6f2ff;
+    }
+
+    html[data-theme^="starlight-"] .hero-play-btn {
+      border-color: #e8f3ff;
+      background: rgba(10, 32, 66, 0.56);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(215, 234, 255, 0.42);
+    }
+
+    html[data-theme^="starlight-"] .hero-play-btn:hover {
+      background: rgba(18, 56, 110, 0.8);
+      box-shadow: 0 0 32px rgba(235, 245, 255, 0.65);
+    }
+
+    html[data-theme^="starlight-"] .hero-progress__fill {
+      background: linear-gradient(90deg, #ffffff 0%, #c8dcff 100%);
+    }
+
+    html[data-theme^="starlight-"] .hero-pill {
+      background: rgba(10, 32, 66, 0.32);
+      border-color: rgba(224, 238, 255, 0.56);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    html[data-theme^="starlight-"] .hero-pill:hover,
+    html[data-theme^="starlight-"] .hero-pill.is-active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(232, 243, 255, 0.96) 55%, rgba(200, 220, 255, 0.94) 100%);
+      border-color: #ffffff;
+      color: #0d2f63;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.96), 0 6px 24px rgba(200, 224, 255, 0.38);
+    }
+
+    html[data-theme^="starlight-"] .sample-card:first-child {
+      background: linear-gradient(135deg, rgba(22, 76, 140, 0.08) 0%, rgba(168, 208, 255, 0.16) 100%);
+      border-color: rgba(22, 76, 140, 0.25);
+    }
+
+    html[data-theme^="starlight-"] .sample-card__tag {
+      background: linear-gradient(135deg, #103970 0%, #2467b0 100%);
+      color: #ffffff;
+    }
+
+    html[data-theme^="starlight-"] .catalog-item.is-playing {
+      border-color: #ffffff;
+      box-shadow: 0 10px 28px rgba(22, 76, 140, 0.32);
+    }
+
+    html[data-theme^="starlight-"] .history-group__title {
+      border-bottom-color: #1c5aa3;
+      color: #0e2f60;
+    }
+
+    html[data-theme^="starlight-"] .history-list li::before {
+      color: #2467b0;
+    }
+
+    html[data-theme^="starlight-"] .lime-cta {
+      background: linear-gradient(135deg, #103970 0%, #256ab5 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    html[data-theme^="starlight-"] .lime-cta:hover {
+      box-shadow: 0 10px 26px rgba(16, 57, 112, 0.34);
+    }
+
+    html[data-theme^="starlight-"] .site-footer {
+      background: rgba(9, 28, 58, 0.78);
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    html[data-theme^="starlight-"] .floating-top-button {
+      border-color: #164c8c;
+    }
+
+    /* 満天の星空＆ダイヤモンド専用レイヤー */
+    .bg-starfield {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    html[data-theme="starlight-dense"] .bg-starfield,
+    html[data-theme="starlight-diamond"] .bg-starfield {
+      display: block;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes diamondGlint {
+      0%, 100% { opacity: 0.76; }
+      50% { opacity: 1; }
+    }
+
+    /* 満天の星屑レイヤー（大小さまざまな星＋4芒の輝き） */
+    .bg-starfield::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='28' cy='42' r='1.1' opacity='0.9'/%3E%3Ccircle cx='74' cy='18' r='0.7' opacity='0.65'/%3E%3Ccircle cx='116' cy='64' r='1.5' opacity='0.95'/%3E%3Ccircle cx='152' cy='28' r='0.8' opacity='0.7'/%3E%3Ccircle cx='198' cy='86' r='1.2' opacity='0.85'/%3E%3Ccircle cx='246' cy='34' r='0.9' opacity='0.75'/%3E%3Ccircle cx='294' cy='72' r='1.4' opacity='0.9'/%3E%3Ccircle cx='342' cy='22' r='0.7' opacity='0.6'/%3E%3Ccircle cx='388' cy='58' r='1.1' opacity='0.85'/%3E%3Ccircle cx='446' cy='36' r='1.6' opacity='0.95'/%3E%3Ccircle cx='44' cy='124' r='0.8' opacity='0.7'/%3E%3Ccircle cx='92' cy='148' r='1.3' opacity='0.9'/%3E%3Ccircle cx='144' cy='116' r='0.7' opacity='0.6'/%3E%3Ccircle cx='186' cy='168' r='1.0' opacity='0.8'/%3E%3Ccircle cx='232' cy='132' r='1.6' opacity='0.95'/%3E%3Ccircle cx='278' cy='158' r='0.8' opacity='0.65'/%3E%3Ccircle cx='324' cy='118' r='1.2' opacity='0.85'/%3E%3Ccircle cx='376' cy='144' r='0.9' opacity='0.75'/%3E%3Ccircle cx='424' cy='112' r='1.3' opacity='0.9'/%3E%3Ccircle cx='462' cy='166' r='0.8' opacity='0.7'/%3E%3Ccircle cx='18' cy='214' r='1.2' opacity='0.85'/%3E%3Ccircle cx='66' cy='248' r='0.9' opacity='0.7'/%3E%3Ccircle cx='112' cy='204' r='1.7' opacity='1'/%3E%3Ccircle cx='164' cy='236' r='0.8' opacity='0.65'/%3E%3Ccircle cx='212' cy='218' r='1.1' opacity='0.85'/%3E%3Ccircle cx='258' cy='264' r='1.4' opacity='0.9'/%3E%3Ccircle cx='308' cy='206' r='0.7' opacity='0.6'/%3E%3Ccircle cx='356' cy='242' r='1.5' opacity='0.95'/%3E%3Ccircle cx='408' cy='216' r='0.9' opacity='0.7'/%3E%3Ccircle cx='452' cy='258' r='1.2' opacity='0.85'/%3E%3Ccircle cx='36' cy='312' r='1.4' opacity='0.9'/%3E%3Ccircle cx='84' cy='292' r='0.7' opacity='0.65'/%3E%3Ccircle cx='134' cy='338' r='1.1' opacity='0.85'/%3E%3Ccircle cx='178' cy='298' r='1.6' opacity='0.95'/%3E%3Ccircle cx='226' cy='346' r='0.8' opacity='0.7'/%3E%3Ccircle cx='274' cy='318' r='1.2' opacity='0.85'/%3E%3Ccircle cx='322' cy='354' r='0.9' opacity='0.75'/%3E%3Ccircle cx='368' cy='302' r='1.3' opacity='0.9'/%3E%3Ccircle cx='418' cy='336' r='0.7' opacity='0.6'/%3E%3Ccircle cx='466' cy='314' r='1.5' opacity='0.95'/%3E%3Ccircle cx='22' cy='404' r='0.9' opacity='0.75'/%3E%3Ccircle cx='72' cy='438' r='1.5' opacity='0.95'/%3E%3Ccircle cx='124' cy='396' r='0.8' opacity='0.65'/%3E%3Ccircle cx='168' cy='446' r='1.2' opacity='0.85'/%3E%3Ccircle cx='216' cy='412' r='0.7' opacity='0.6'/%3E%3Ccircle cx='264' cy='454' r='1.6' opacity='1'/%3E%3Ccircle cx='316' cy='408' r='1.0' opacity='0.8'/%3E%3Ccircle cx='364' cy='448' r='0.8' opacity='0.7'/%3E%3Ccircle cx='412' cy='418' r='1.4' opacity='0.9'/%3E%3Ccircle cx='458' cy='456' r='0.9' opacity='0.75'/%3E%3C/g%3E%3Cg fill='%23cde6ff'%3E%3Ccircle cx='54' cy='78' r='1.0' opacity='0.8'/%3E%3Ccircle cx='136' cy='182' r='1.2' opacity='0.85'/%3E%3Ccircle cx='242' cy='96' r='0.9' opacity='0.75'/%3E%3Ccircle cx='348' cy='188' r='1.1' opacity='0.85'/%3E%3Ccircle cx='432' cy='286' r='1.0' opacity='0.8'/%3E%3Ccircle cx='96' cy='372' r='1.3' opacity='0.9'/%3E%3Ccircle cx='288' cy='428' r='1.1' opacity='0.85'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='0.9'%3E%3Cpath d='M112 195 L113.4 202.6 L121 204 L113.4 205.4 L112 213 L110.6 205.4 L103 204 L110.6 202.6 Z'/%3E%3Cpath d='M356 234 L357.2 240.8 L364 242 L357.2 243.2 L356 250 L354.8 243.2 L348 242 L354.8 240.8 Z'/%3E%3Cpath d='M446 29 L447 35 L453 36 L447 37 L446 43 L445 37 L439 36 L445 35 Z'/%3E%3Cpath d='M264 446 L265.2 452.8 L272 454 L265.2 455.2 L264 462 L262.8 455.2 L256 454 L262.8 452.8 Z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='310' height='310' viewBox='0 0 310 310'%3E%3Cg fill='%23e8f3ff'%3E%3Ccircle cx='19' cy='27' r='0.7' opacity='0.6'/%3E%3Ccircle cx='61' cy='83' r='0.9' opacity='0.7'/%3E%3Ccircle cx='103' cy='41' r='0.6' opacity='0.55'/%3E%3Ccircle cx='149' cy='97' r='1.0' opacity='0.8'/%3E%3Ccircle cx='191' cy='23' r='0.7' opacity='0.6'/%3E%3Ccircle cx='237' cy='77' r='0.8' opacity='0.7'/%3E%3Ccircle cx='283' cy='49' r='0.9' opacity='0.75'/%3E%3Ccircle cx='33' cy='157' r='0.8' opacity='0.65'/%3E%3Ccircle cx='87' cy='193' r='0.6' opacity='0.55'/%3E%3Ccircle cx='131' cy='143' r='0.9' opacity='0.75'/%3E%3Ccircle cx='179' cy='187' r='0.7' opacity='0.6'/%3E%3Ccircle cx='223' cy='151' r='1.0' opacity='0.8'/%3E%3Ccircle cx='271' cy='203' r='0.8' opacity='0.7'/%3E%3Ccircle cx='47' cy='259' r='0.9' opacity='0.75'/%3E%3Ccircle cx='113' cy='279' r='0.7' opacity='0.6'/%3E%3Ccircle cx='167' cy='247' r='0.8' opacity='0.7'/%3E%3Ccircle cx='217' cy='283' r='0.6' opacity='0.55'/%3E%3Ccircle cx='289' cy='269' r='1.0' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 480px 480px, 310px 310px;
+      background-position: 0 0, 80px 45px;
+      animation: starTwinkle 6s ease-in-out infinite;
+    }
+
+    /* ダイヤモンドのきらめきレイヤー（starlight-diamond のみ表示） */
+    html[data-theme="starlight-diamond"] .bg-starfield::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cdefs%3E%3ClinearGradient id='d1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3Cstop offset='48%25' stop-color='%23d8eeff' stop-opacity='0.82'/%3E%3Cstop offset='100%25' stop-color='%238bc6ff' stop-opacity='0.65'/%3E%3C/linearGradient%3E%3ClinearGradient id='d2' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%23a6d4ff' stop-opacity='0.45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(78 96) rotate(-14)'%3E%3Cpolygon points='-9,-4 9,-4 14,2 0,16 -14,2' fill='url(%23d1)' stroke='%23ffffff' stroke-width='0.9' stroke-opacity='0.9'/%3E%3Cpolygon points='-9,-4 9,-4 5,2 -5,2' fill='%23ffffff' opacity='0.85'/%3E%3Cpolygon points='-5,2 5,2 0,16' fill='url(%23d2)' opacity='0.8'/%3E%3Cline x1='-14' y1='2' x2='14' y2='2' stroke='%23ffffff' stroke-width='0.7' opacity='0.85'/%3E%3Cpath d='M10,-12 L11.2,-5.8 L17,-4.6 L11.2,-3.4 L10,2.8 L8.8,-3.4 L3,-4.6 L8.8,-5.8 Z' fill='%23ffffff' opacity='0.95'/%3E%3C/g%3E%3Cg transform='translate(476 118) rotate(12) scale(1.15)'%3E%3Cpolygon points='-9,-4 9,-4 14,2 0,16 -14,2' fill='url(%23d1)' stroke='%23ffffff' stroke-width='0.85' stroke-opacity='0.92'/%3E%3Cpolygon points='-9,-4 9,-4 5,2 -5,2' fill='%23ffffff' opacity='0.88'/%3E%3Cpolygon points='-5,2 5,2 0,16' fill='url(%23d2)' opacity='0.82'/%3E%3Cline x1='-14' y1='2' x2='14' y2='2' stroke='%23ffffff' stroke-width='0.7' opacity='0.85'/%3E%3Cpath d='M-11,-11 L-9.8,-5.2 L-4,-4 L-9.8,-2.8 L-11,3 L-12.2,-2.8 L-18,-4 L-12.2,-5.2 Z' fill='%23ffffff' opacity='0.95'/%3E%3C/g%3E%3Cg transform='translate(286 58) rotate(8) scale(0.75)'%3E%3Cpolygon points='-9,-4 9,-4 14,2 0,16 -14,2' fill='url(%23d1)' stroke='%23ffffff' stroke-width='0.9' opacity='0.85'/%3E%3Cpolygon points='-9,-4 9,-4 5,2 -5,2' fill='%23ffffff' opacity='0.85'/%3E%3Cline x1='-14' y1='2' x2='14' y2='2' stroke='%23ffffff' stroke-width='0.7' opacity='0.8'/%3E%3C/g%3E%3Cg transform='translate(48 342) rotate(18) scale(0.95)'%3E%3Cpolygon points='-9,-4 9,-4 14,2 0,16 -14,2' fill='url(%23d1)' stroke='%23ffffff' stroke-width='0.9' opacity='0.88'/%3E%3Cpolygon points='-9,-4 9,-4 5,2 -5,2' fill='%23ffffff' opacity='0.85'/%3E%3Cpolygon points='-5,2 5,2 0,16' fill='url(%23d2)' opacity='0.78'/%3E%3Cline x1='-14' y1='2' x2='14' y2='2' stroke='%23ffffff' stroke-width='0.7' opacity='0.85'/%3E%3Cpath d='M11,-10 L12,-5 L17,-4 L12,-3 L11,2 L10,-3 L5,-4 L10,-5 Z' fill='%23ffffff' opacity='0.9'/%3E%3C/g%3E%3Cg transform='translate(512 374) rotate(-16) scale(0.88)'%3E%3Cpolygon points='-9,-4 9,-4 14,2 0,16 -14,2' fill='url(%23d1)' stroke='%23ffffff' stroke-width='0.9' opacity='0.9'/%3E%3Cpolygon points='-9,-4 9,-4 5,2 -5,2' fill='%23ffffff' opacity='0.86'/%3E%3Cline x1='-14' y1='2' x2='14' y2='2' stroke='%23ffffff' stroke-width='0.7' opacity='0.85'/%3E%3C/g%3E%3Cg transform='translate(198 486) rotate(-10) scale(1.05)'%3E%3Cpolygon points='-9,-4 9,-4 14,2 0,16 -14,2' fill='url(%23d1)' stroke='%23ffffff' stroke-width='0.85' opacity='0.9'/%3E%3Cpolygon points='-9,-4 9,-4 5,2 -5,2' fill='%23ffffff' opacity='0.86'/%3E%3Cpolygon points='-5,2 5,2 0,16' fill='url(%23d2)' opacity='0.8'/%3E%3Cline x1='-14' y1='2' x2='14' y2='2' stroke='%23ffffff' stroke-width='0.7' opacity='0.85'/%3E%3Cpath d='M10,-12 L11.2,-6 L17,-4.8 L11.2,-3.6 L10,2.4 L8.8,-3.6 L3,-4.8 L8.8,-6 Z' fill='%23ffffff' opacity='0.95'/%3E%3C/g%3E%3Cg transform='translate(388 472) rotate(14) scale(0.72)'%3E%3Cpolygon points='0,-12 10,0 0,12 -10,0' fill='url(%23d1)' stroke='%23ffffff' stroke-width='0.85' opacity='0.88'/%3E%3Cpolygon points='0,-12 10,0 0,0' fill='%23ffffff' opacity='0.75'/%3E%3Cpolygon points='0,0 -10,0 0,12' fill='%23b5dcff' opacity='0.65'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 560px 560px;
+      animation: diamondGlint 4.8s ease-in-out infinite;
+    }
+
+    /* 1) ブライトブルー × ホワイトゴールド (navy-gold) */
+    html[data-theme="navy-gold"] {
+      --color-black: #142442;
+      --color-lime: #f4ead2;
+      --color-lime-text: #1f52bf;
+      --color-blue-deep: #183d8f;
+      --color-muted: rgba(20, 36, 66, 0.62);
+    }
+
+    html[data-theme="navy-gold"] body {
+      background-color: #1f4eb5;
+    }
+
+    html[data-theme="navy-gold"] .bg-mesh {
+      background-color: #1d4bb0;
+      background-image:
+        radial-gradient(ellipse 68% 58% at 12% 10%, #4b8eff 0%, transparent 65%),
+        radial-gradient(ellipse 64% 56% at 88% 12%, #2457cc 0%, transparent 66%),
+        radial-gradient(ellipse 56% 48% at 82% 44%, rgba(246, 238, 218, 0.24) 0%, transparent 64%),
+        radial-gradient(ellipse 68% 58% at 18% 58%, #3575f0 0%, transparent 66%),
+        radial-gradient(ellipse 66% 54% at 24% 92%, rgba(246, 238, 218, 0.18) 0%, transparent 64%),
+        radial-gradient(ellipse 68% 56% at 82% 92%, #1b45a8 0%, transparent 66%);
+    }
+
+    html[data-theme="navy-gold"] .bg-mesh::after {
+      background-color: #12317a;
+      opacity: 0.18;
+    }
+
+    html[data-theme="navy-gold"] .bg-mesh-tint {
+      background: linear-gradient(180deg, rgba(16, 44, 112, 0.18) 0%, rgba(22, 56, 138, 0.1) 50%, rgba(16, 44, 112, 0.22) 100%);
+    }
+
+    html[data-theme="navy-gold"] .site-header {
+      background: rgba(22, 54, 130, 0.62);
+      border-bottom-color: rgba(244, 234, 210, 0.42);
+    }
+
+    html[data-theme="navy-gold"] .header-logo,
+    html[data-theme="navy-gold"] .header-nav {
+      border-right-color: rgba(244, 234, 210, 0.3);
+    }
+
+    html[data-theme="navy-gold"] .header-logo__ja {
+      background: linear-gradient(90deg, #ffffff 0%, #fcf8ec 55%, #ece1c4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="navy-gold"] .sound-toggle:not(.is-off) {
+      background: linear-gradient(135deg, #fbf7ec 0%, #e9dec0 100%);
+      color: #183d8f;
+    }
+
+    html[data-theme="navy-gold"] .hero-nav-btn {
+      border-color: rgba(244, 234, 210, 0.72);
+      background: rgba(22, 54, 130, 0.48);
+    }
+
+    html[data-theme="navy-gold"] .hero-play-btn:hover {
+      box-shadow: 0 0 26px rgba(244, 234, 210, 0.52);
+    }
+
+    html[data-theme="navy-gold"] .sample-card:first-child {
+      background: linear-gradient(135deg, rgba(244, 234, 210, 0.28) 0%, rgba(53, 117, 240, 0.08) 100%);
+      border-color: rgba(212, 198, 162, 0.58);
+    }
+
+    html[data-theme="navy-gold"] .sample-card__tag {
+      background: linear-gradient(135deg, #1f52bf 0%, #3474eb 100%);
+      border: 1px solid rgba(244, 234, 210, 0.75);
+      color: #fbf7ec;
+    }
+
+    html[data-theme="navy-gold"] .catalog-item.is-playing {
+      box-shadow: 0 10px 28px rgba(244, 234, 210, 0.38);
+    }
+
+    html[data-theme="navy-gold"] .history-group__title {
+      border-bottom-color: #d7caa4;
+      color: #183d8f;
+    }
+
+    html[data-theme="navy-gold"] .history-list li::before {
+      color: #bfa974;
+    }
+
+    html[data-theme="navy-gold"] .lime-cta {
+      background: linear-gradient(135deg, #1f52bf 0%, #3576f0 100%);
+      border: 1px solid rgba(244, 234, 210, 0.85);
+      color: #ffffff;
+    }
+
+    html[data-theme="navy-gold"] .lime-cta:hover {
+      box-shadow: 0 10px 26px rgba(31, 82, 191, 0.36);
+    }
+
+    html[data-theme="navy-gold"] .site-footer {
+      background: rgba(22, 54, 130, 0.72);
+      border-top: 1px solid rgba(244, 234, 210, 0.48);
+    }
+
+    html[data-theme="navy-gold"] .floating-top-button {
+      border-color: #d7caa4;
+    }
+
+    /* 2) サファイア × アクアブルー (sapphire-aqua) -> base CSS defaults */
+
+    /* 3) ペールアイスブルー × ホワイト (pale-ice) */
+    html[data-theme="pale-ice"] {
+      --color-black: #12284c;
+      --color-lime: #2a78e4;
+      --color-lime-text: #1b5ec4;
+      --color-blue-deep: #102a56;
+      --color-muted: rgba(18, 40, 76, 0.65);
+    }
+
+    html[data-theme="pale-ice"] body {
+      background-color: #d9eeff;
+    }
+
+    html[data-theme="pale-ice"] .bg-mesh {
+      background-color: #e6f3ff;
+      background-image:
+        radial-gradient(ellipse 70% 60% at 10% 10%, #bae0ff 0%, transparent 64%),
+        radial-gradient(ellipse 68% 58% at 90% 14%, #d4e8ff 0%, transparent 65%),
+        radial-gradient(ellipse 66% 58% at 18% 54%, #c5e8ff 0%, transparent 66%),
+        radial-gradient(ellipse 66% 58% at 86% 58%, #d7dcff 0%, transparent 65%),
+        radial-gradient(ellipse 70% 56% at 24% 92%, #c0e4ff 0%, transparent 65%),
+        radial-gradient(ellipse 68% 56% at 84% 92%, #dceeff 0%, transparent 66%);
+      opacity: 1;
+    }
+
+    html[data-theme="pale-ice"] .bg-mesh::after {
+      opacity: 0;
+    }
+
+    html[data-theme="pale-ice"] .bg-mesh-tint {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(210, 234, 255, 0.12) 100%);
+    }
+
+    html[data-theme="pale-ice"] .site-header {
+      background: rgba(255, 255, 255, 0.78);
+      border-bottom-color: rgba(27, 94, 196, 0.18);
+      color: #12284c;
+    }
+
+    html[data-theme="pale-ice"] .header-logo,
+    html[data-theme="pale-ice"] .header-nav {
+      border-right-color: rgba(27, 94, 196, 0.16);
+    }
+
+    html[data-theme="pale-ice"] .header-logo__ja {
+      background: linear-gradient(90deg, #143570 0%, #2a78e4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="pale-ice"] .header-logo__en,
+    html[data-theme="pale-ice"] .header-nav a,
+    html[data-theme="pale-ice"] .header-contact-link {
+      color: #143570;
+    }
+
+    html[data-theme="pale-ice"] .menu-toggle {
+      border-color: rgba(20, 53, 112, 0.35);
+      color: #143570;
+    }
+
+    html[data-theme="pale-ice"] .sound-toggle:not(.is-off) {
+      background: linear-gradient(135deg, #2166d1 0%, #4495f7 100%);
+      color: #ffffff;
+    }
+
+    html[data-theme="pale-ice"] .sound-toggle.is-off {
+      background: #e6f0fc;
+      color: #143570;
+      border: 1px solid rgba(20, 53, 112, 0.2);
+    }
+
+    html[data-theme="pale-ice"] .hero-top,
+    html[data-theme="pale-ice"] .hero-top__ja,
+    html[data-theme="pale-ice"] .c-heading,
+    html[data-theme="pale-ice"] .c-heading__ja,
+    html[data-theme="pale-ice"] .contact-heading {
+      color: #143570;
+    }
+
+    html[data-theme="pale-ice"] .c-heading__line {
+      background: rgba(20, 53, 112, 0.28);
+    }
+
+    html[data-theme="pale-ice"] .hero-pill {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(27, 94, 196, 0.28);
+      color: #143570;
+    }
+
+    html[data-theme="pale-ice"] .hero-pill:hover,
+    html[data-theme="pale-ice"] .hero-pill.is-active {
+      background: #1b5ec4;
+      border-color: #1b5ec4;
+      color: #ffffff;
+    }
+
+    html[data-theme="pale-ice"] .hero-stage {
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px rgba(27, 94, 196, 0.18);
+    }
+
+    html[data-theme="pale-ice"] .hero-track-pill,
+    html[data-theme="pale-ice"] .hero-play-btn {
+      border-color: #8fd3ff;
+      color: #8fd3ff;
+    }
+
+    html[data-theme="pale-ice"] .hero-track-pill__num,
+    html[data-theme="pale-ice"] .hero-time {
+      color: #8fd3ff;
+    }
+
+    html[data-theme="pale-ice"] .hero-progress__fill {
+      background: #67c2ff;
+    }
+
+    html[data-theme="pale-ice"] .hero-nav-btn {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: rgba(27, 94, 196, 0.35);
+      color: #1b5ec4;
+    }
+
+    html[data-theme="pale-ice"] .catalog-play-circle,
+    html[data-theme="pale-ice"] .catalog-num {
+      color: #8fd3ff;
+      border-color: #8fd3ff;
+    }
+
+    html[data-theme="pale-ice"] .site-footer {
+      background: rgba(20, 53, 112, 0.88);
+    }
+
+    /* 4) ロイヤルコバルト × クリーンホワイト (royal-classic) */
+    html[data-theme="royal-classic"] {
+      --color-black: #111f40;
+      --color-lime: #a5d8ff;
+      --color-lime-text: #1c44b8;
+      --color-blue-deep: #132c75;
+      --color-muted: rgba(17, 31, 64, 0.62);
+    }
+
+    html[data-theme="royal-classic"] body {
+      background-color: #193b9c;
+    }
+
+    html[data-theme="royal-classic"] .bg-mesh {
+      background-color: #193b9c;
+      background-image:
+        radial-gradient(ellipse 68% 58% at 14% 12%, #3664e8 0%, transparent 66%),
+        radial-gradient(ellipse 64% 56% at 88% 12%, #1d3fa6 0%, transparent 66%),
+        radial-gradient(ellipse 66% 58% at 20% 56%, #2c57d4 0%, transparent 66%),
+        radial-gradient(ellipse 64% 56% at 84% 58%, #4778f5 0%, transparent 64%),
+        radial-gradient(ellipse 68% 54% at 26% 94%, #1a3891 0%, transparent 66%),
+        radial-gradient(ellipse 66% 54% at 82% 92%, #2b54cc 0%, transparent 66%);
+    }
+
+    html[data-theme="royal-classic"] .bg-mesh-tint {
+      background: linear-gradient(180deg, rgba(12, 27, 78, 0.2) 0%, rgba(16, 36, 102, 0.12) 50%, rgba(12, 27, 78, 0.24) 100%);
+    }
+
+    html[data-theme="royal-classic"] .site-header {
+      background: rgba(16, 36, 98, 0.62);
+      border-bottom-color: rgba(255, 255, 255, 0.26);
+    }
+
+    html[data-theme="royal-classic"] .header-logo__ja {
+      background: linear-gradient(90deg, #ffffff 0%, #dbeafe 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="royal-classic"] .sound-toggle:not(.is-off) {
+      background: #ffffff;
+      color: #193b9c;
+    }
+
+    /* =========================================
+       FONT VARIATIONS (8 STYLISH FONT PAIRINGS)
+    ========================================= */
+    /* 1) ウルトラ・スタイリッシュ (Jost / Noto Sans JP) */
+    html[data-font="minimal"] {
+      --font-ja: 'Noto Sans JP', sans-serif;
+      --font-en: 'Jost', sans-serif;
+    }
+
+    html[data-font="minimal"] .c-heading__en {
+      font-weight: 200;
+      letter-spacing: 0.14em;
+    }
+
+    html[data-font="minimal"] .hero-top__en,
+    html[data-font="minimal"] .band-heading,
+    html[data-font="minimal"] .contact-heading {
+      font-weight: 300;
+      letter-spacing: 0.16em;
+    }
+
+    /* 2) モード・ハイセンス (Syne / Zen Kaku Gothic New) */
+    html[data-font="mode"] {
+      --font-ja: 'Zen Kaku Gothic New', sans-serif;
+      --font-en: 'Syne', sans-serif;
+    }
+
+    html[data-font="mode"] .c-heading__en {
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    html[data-font="mode"] .hero-top__en,
+    html[data-font="mode"] .band-heading,
+    html[data-font="mode"] .contact-heading {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    /* 3) 細身ラグジュアリー (Raleway / Zen Kaku Gothic New) */
+    html[data-font="luxury"] {
+      --font-ja: 'Zen Kaku Gothic New', sans-serif;
+      --font-en: 'Raleway', sans-serif;
+    }
+
+    html[data-font="luxury"] .c-heading__en {
+      font-weight: 200;
+      letter-spacing: 0.16em;
+    }
+
+    html[data-font="luxury"] .hero-top__en,
+    html[data-font="luxury"] .band-heading,
+    html[data-font="luxury"] .contact-heading {
+      font-weight: 300;
+      letter-spacing: 0.18em;
+    }
+
+    /* 4) シャープ・アーバン (Space Grotesk / M PLUS 1) */
+    html[data-font="urban"] {
+      --font-ja: 'M PLUS 1', sans-serif;
+      --font-en: 'Space Grotesk', sans-serif;
+    }
+
+    html[data-font="urban"] .c-heading__en {
+      font-weight: 300;
+      letter-spacing: 0.06em;
+    }
+
+    /* 5) クリア・知的 (Montserrat / Zen Kaku Gothic New) */
+    html[data-font="sharp"] {
+      --font-ja: 'Zen Kaku Gothic New', sans-serif;
+      --font-en: 'Montserrat', sans-serif;
+    }
+
+    html[data-font="sharp"] .c-heading__en {
+      font-weight: 200;
+      letter-spacing: 0.1em;
+    }
+
+    /* 6) モダン・すっきり (Poppins / M PLUS 1) */
+    html[data-font="modern"] {
+      --font-ja: 'M PLUS 1', sans-serif;
+      --font-en: 'Poppins', sans-serif;
+    }
+
+    /* 7) シネマティック明朝 (Cinzel / Zen Old Mincho) */
+    html[data-font="cinematic"] {
+      --font-ja: 'Zen Old Mincho', serif;
+      --font-en: 'Cinzel', 'Zen Old Mincho', serif;
+    }
+
+    html[data-font="cinematic"] .c-heading__en {
+      font-weight: 400;
+      letter-spacing: 0.12em;
+    }
+
+    html[data-font="cinematic"] .hero-top__en,
+    html[data-font="cinematic"] .band-heading,
+    html[data-font="cinematic"] .contact-heading {
+      font-weight: 500;
+      letter-spacing: 0.14em;
+    }
+
+    /* 8) エレガント明朝 (Cormorant Garamond / しっぽり明朝) */
+    html[data-font="serif"] {
+      --font-ja: 'Shippori Mincho', serif;
+      --font-en: 'Cormorant Garamond', 'Shippori Mincho', serif;
+    }
+
+    html[data-font="serif"] .c-heading__en {
+      font-weight: 400;
+      letter-spacing: 0.06em;
+    }
+
+    html[data-font="serif"] .hero-top__en,
+    html[data-font="serif"] .band-heading,
+    html[data-font="serif"] .contact-heading {
+      font-weight: 500;
+      letter-spacing: 0.1em;
+    }
+
+    /* =========================================
+       HEADING VARIATIONS (5 SECTION HEADING STYLES)
+    ========================================= */
+
+    /* 1) 中央エレガント・ダイヤ装飾 ✦ (editorial) */
+    html[data-heading="editorial"] .c-heading {
+      margin-bottom: 42px;
+    }
+
+    html[data-heading="editorial"] .c-heading__row {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    html[data-heading="editorial"] .c-heading__en {
+      font-size: clamp(2.1rem, 4.8vw, 3.9rem);
+      letter-spacing: 0.14em;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 20%, rgba(218, 236, 255, 0.86) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: normal;
+    }
+
+    html[data-theme="pale-ice"][data-heading="editorial"] .c-heading__en {
+      background: linear-gradient(180deg, #102a5c 0%, #2463c7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-heading="editorial"] .c-heading__meta {
+      align-items: center;
+      padding-bottom: 0;
+      width: 100%;
+    }
+
+    html[data-heading="editorial"] .c-heading__line {
+      width: 150px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    html[data-theme="pale-ice"][data-heading="editorial"] .c-heading__line {
+      background: linear-gradient(90deg, transparent 0%, rgba(20, 53, 112, 0.65) 50%, transparent 100%);
+    }
+
+    html[data-heading="editorial"] .c-heading__line::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -52%);
+      font-size: 0.72rem;
+      color: var(--color-lime);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+      line-height: 1;
+    }
+
+    html[data-heading="editorial"] .c-heading__ja {
+      font-size: 0.9rem;
+      letter-spacing: 0.28em;
+      opacity: 0.92;
+    }
+
+    /* 2) すりガラスピル＆フェードライン (glass-pill) */
+    html[data-heading="glass-pill"] .c-heading {
+      margin-bottom: 38px;
+      position: relative;
+      padding-bottom: 18px;
+    }
+
+    html[data-heading="glass-pill"] .c-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--color-lime) 0%, rgba(255, 255, 255, 0.35) 45%, transparent 100%);
+    }
+
+    html[data-theme="pale-ice"][data-heading="glass-pill"] .c-heading::after {
+      background: linear-gradient(90deg, #1b5ec4 0%, rgba(27, 94, 196, 0.22) 55%, transparent 100%);
+    }
+
+    html[data-heading="glass-pill"] .c-heading__row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    html[data-heading="glass-pill"] .c-heading__meta {
+      order: -1;
+      flex: none;
+      padding-bottom: 0;
+    }
+
+    html[data-heading="glass-pill"] .c-heading__line {
+      display: none;
+    }
+
+    html[data-heading="glass-pill"] .c-heading__ja {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 16px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+    }
+
+    html[data-theme="pale-ice"][data-heading="glass-pill"] .c-heading__ja {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(27, 94, 196, 0.32);
+      color: #143570;
+    }
+
+    html[data-heading="glass-pill"] .c-heading__en {
+      font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      white-space: normal;
+    }
+
+    /* 3) 左縦バー＆2段アートギャラリー風 (accent-bar) */
+    html[data-heading="accent-bar"] .c-heading {
+      margin-bottom: 38px;
+    }
+
+    html[data-heading="accent-bar"] .c-heading__row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding-left: 22px;
+      border-left: 3px solid var(--color-lime);
+    }
+
+    html[data-heading="accent-bar"] .c-heading__en {
+      font-size: clamp(2.1rem, 4.8vw, 4rem);
+      letter-spacing: 0.1em;
+      line-height: 1.08;
+      white-space: normal;
+    }
+
+    html[data-heading="accent-bar"] .c-heading__meta {
+      flex: none;
+      padding-bottom: 0;
+    }
+
+    html[data-heading="accent-bar"] .c-heading__line {
+      display: none;
+    }
+
+    html[data-heading="accent-bar"] .c-heading__ja {
+      font-size: 0.88rem;
+      letter-spacing: 0.24em;
+      opacity: 0.88;
+    }
+
+    /* 4) 斜線スラッシュ・都会的モダン (split-slash) */
+    html[data-heading="split-slash"] .c-heading {
+      margin-bottom: 38px;
+    }
+
+    html[data-heading="split-slash"] .c-heading__row {
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+    }
+
+    html[data-heading="split-slash"] .c-heading__en {
+      font-size: clamp(2rem, 4.6vw, 3.8rem);
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+      white-space: normal;
+    }
+
+    html[data-heading="split-slash"] .c-heading__meta {
+      flex: none;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 0;
+    }
+
+    html[data-heading="split-slash"] .c-heading__line {
+      width: 1px;
+      height: 30px;
+      margin-bottom: 0;
+      background: var(--color-lime);
+      transform: rotate(22deg);
+      opacity: 0.85;
+    }
+
+    html[data-heading="split-slash"] .c-heading__ja {
+      font-size: 0.92rem;
+      letter-spacing: 0.2em;
+    }
+
+    /* 5) 現行・シンプル横ライン (classic) -> base .c-heading defaults */
+
+    /* =========================================
+       THEME & FONT SWITCHER (PREVIEW TOOLBAR)
+    ========================================= */
+    .style-switcher {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 1200;
+      font-family: 'M PLUS 1', sans-serif;
+    }
+
+    .switcher-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(12, 22, 46, 0.88);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .switcher-fab:hover {
+      transform: translateY(-2px);
+      background: rgba(18, 34, 70, 0.96);
+    }
+
+    .switcher-panel {
+      display: none;
+      width: 300px;
+      max-width: calc(100vw - 36px);
+      max-height: 74vh;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      padding: 16px 16px 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #14223d;
+      border: 1px solid rgba(20, 34, 61, 0.14);
+      box-shadow: 0 18px 46px rgba(6, 15, 38, 0.32);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .style-switcher.is-open .switcher-panel {
+      display: block;
+    }
+
+    .switcher-panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(20, 34, 61, 0.1);
+    }
+
+    .switcher-panel__title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin: 0;
+    }
+
+    .switcher-close {
+      border: none;
+      background: transparent;
+      color: #5c6b86;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .switcher-close:hover {
+      background: rgba(20, 34, 61, 0.08);
+      color: #14223d;
+    }
+
+    .switcher-group {
+      margin-bottom: 12px;
+    }
+
+    .switcher-group:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    .switcher-group__label {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #5c6b86;
+      margin-bottom: 7px;
+    }
+
+    .switcher-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .switcher-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(20, 34, 61, 0.14);
+      background: #f6f8fc;
+      color: #14223d;
+      font-size: 0.8rem;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .switcher-btn:hover {
+      background: #ebf1fb;
+      border-color: rgba(28, 84, 200, 0.4);
+    }
+
+    .switcher-btn.is-active {
+      background: #142b5c;
+      border-color: #142b5c;
+      color: #ffffff;
+    }
+
+    .swatch-pair {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .swatch-dot + .swatch-dot {
+      margin-left: -4px;
+    }
+
+    .switcher-note {
+      font-size: 0.7rem;
+      color: #6b7a94;
+      margin: 0;
+      line-height: 1.45;
+    }
   </style>
-  
 </head>
 <body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-mesh-tint" aria-hidden="true"></div>
+  <div class="bg-water-surface" aria-hidden="true"></div>
+  <div class="bg-starfield" aria-hidden="true"></div>
 
-<header>
-  <h1>藤沢実穂 Official Website</h1>
-  <p class="subtitle">ナレーター・声優・俳優</p>
-  <div style="height: 20px;"></div>
-  <nav>
-  <a href="#video">ボイスサンプル</a>
-  <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
-  <a href="#history">お仕事の履歴</a>
-  <a href="#contact">お問い合わせ</a>
-</nav>
-  
-  <div style="height: 20px;"></div>
-</header>
-  
-<img src="header-banner.jpg" alt="バナー画像" class="full-width-image" />
+  <!-- 固定ヘッダー -->
+  <header class="site-header">
+    <a href="#hero" class="header-logo">
+      <span class="header-logo__ja">
+        <span class="header-logo__name">藤沢実穂</span>
+        <span class="header-logo__site">Official Website</span>
+      </span>
+      <span class="header-logo__en">ナレーター・声優・俳優</span>
+    </a>
 
-<section id="catchphrase">
+    <div class="header-right">
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="#hero">TOP</a>
+        <a href="#samples">VOICE SAMPLES</a>
+        <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
+        <a href="#history">HISTORY</a>
+        <a href="#profile">PROFILE</a>
+      </nav>
 
-  <p class="intro">テレビ・ラジオCM・オーディオブック・ゲーム・舞台など、幅広いジャンルで活動しています</p>
+      <div class="header-actions">
+        <a href="#contact" class="header-contact-link">CONTACT</a>
+        <div class="header-sns" aria-label="SNSリンク">
+          <a href="https://x.com/fujippoo" target="_blank" rel="noopener noreferrer" class="header-sns-link" aria-label="X (旧Twitter)">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          </a>
+          <a href="https://www.instagram.com/miho0815fujisawa/" target="_blank" rel="noopener noreferrer" class="header-sns-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+          </a>
+        </div>
+        <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" title="音声のON/OFF切り替え">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="soundIconOn">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="soundToggleLabel">ON</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-</section>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="モバイルナビゲーション">
+    <a href="#hero">TOP</a>
+    <a href="#samples">VOICE SAMPLES</a>
+    <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
+    <a href="#history">HISTORY</a>
+    <a href="#profile">PROFILE</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
 
-<section id="video">
-<h2>New voice sample</h2>
-  
-  <div class="video-container">
-    <video controls playsinline preload="metadata" poster="2026summer.jpg">
-      <source src="news-video.mp4" type="video/mp4">
-      お使いのブラウザでは動画を再生できません。
-    </video>
+  <main>
+    <!-- 1. HERO (VOICE SAMPLES) -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-top">
+          <h1 class="hero-top__en">VOICE SAMPLES</h1>
+          <p class="hero-top__ja">ボイスサンプル</p>
+        </div>
+
+        <div class="hero-stage-wrap">
+          <button type="button" class="hero-nav-btn hero-nav-btn--prev" id="heroPrev" aria-label="前のサンプル">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="hero-stage" id="heroStage">
+            <img src="header-banner.jpg" alt="藤沢実穂 メインビジュアル" class="hero-stage__bg" id="heroBgImg" />
+            <video id="heroVideo" class="hero-stage__video" controls playsinline preload="metadata" poster="2026summer.jpg">
+              <source src="news-video.mp4" type="video/mp4" />
+              お使いのブラウザでは動画を再生できません。
+            </video>
+
+            <div class="hero-audio-overlay" id="heroAudioOverlay">
+              <div class="hero-badge-row">
+                <span class="hero-track-pill">
+                  <span class="hero-track-pill__num" id="heroTrackNum">#01</span>
+                  <span id="heroTrackKind">VOICE SAMPLE</span>
+                </span>
+              </div>
+
+              <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="再生または一時停止">
+                <svg viewBox="0 0 24 24" id="heroPlayIcon"><polygon points="8,5 19,12 8,19"></polygon></svg>
+              </button>
+
+              <div class="hero-bottom-bar">
+                <div class="hero-bottom-info">
+                  <div>
+                    <p class="hero-bottom-title" id="heroTrackTitle">フルナレーション</p>
+                    <p class="hero-bottom-sub" id="heroTrackDesc">テレビ・ラジオCM・オーディオブック・ゲーム・舞台など幅広いジャンルで活動しています</p>
+                  </div>
+                  <span class="hero-time" id="heroTime">0:00 / 0:00</span>
+                </div>
+                <div class="hero-progress" id="heroProgress" role="slider" aria-label="再生位置">
+                  <div class="hero-progress__fill" id="heroProgressFill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="hero-nav-btn hero-nav-btn--next" id="heroNext" aria-label="次のサンプル">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <audio id="heroAudio" preload="metadata"></audio>
+
+        <!-- ピル型セレクター -->
+        <div class="hero-pills" id="heroPills" role="tablist" aria-label="ボイスプログラム切り替え">
+          <button type="button" class="hero-pill is-active" data-index="0">
+            <span class="hero-pill__num">#01</span>
+            <span class="hero-pill__label">フルナレーション</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="1">
+            <span class="hero-pill__num">#02</span>
+            <span class="hero-pill__label">New voice sample（動画）</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="2">
+            <span class="hero-pill__num">#03</span>
+            <span class="hero-pill__label">ナレーション① ドキュメンタリー</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="3">
+            <span class="hero-pill__num">#04</span>
+            <span class="hero-pill__label">ナレーション② CM</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="4">
+            <span class="hero-pill__num">#05</span>
+            <span class="hero-pill__label">ナレーション③ バラエティ番組</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="5">
+            <span class="hero-pill__num">#06</span>
+            <span class="hero-pill__label">ナレーション④ 情報番組</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VOICE SAMPLES -->
+    <section id="samples" class="section-block">
+      <div class="container">
+        <div class="c-heading">
+          <div class="c-heading__row">
+            <h2 class="c-heading__en">VOICE SAMPLES</h2>
+            <div class="c-heading__meta">
+              <div class="c-heading__line"></div>
+              <p class="c-heading__ja">ボイスサンプル</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <p class="samples-intro">ジャンル別の声色・トーンをお聴きいただけます</p>
+          <p class="samples-sub">テレビ・ラジオCM・ドキュメンタリー・バラエティ・情報番組など幅広く対応いたします。</p>
+
+          <div class="samples-grid">
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">FULL</span>
+                <h3 class="sample-card__title">フルナレーション</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-full.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">#01</span>
+                <h3 class="sample-card__title">ナレーション①（ドキュメンタリー）</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-d.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">#02</span>
+                <h3 class="sample-card__title">ナレーション②（CM）</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-cm.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">#03</span>
+                <h3 class="sample-card__title">ナレーション③（バラエティ番組）</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-bara.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">#04</span>
+                <h3 class="sample-card__title">ナレーション④（情報番組）</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-pop.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VOICE OVER CATALOG -->
+    <section id="voice-over-catalog" class="section-block">
+      <div class="container">
+        <div class="c-heading">
+          <div class="c-heading__row">
+            <h2 class="c-heading__en">VOICE OVER CATALOG</h2>
+            <div class="c-heading__meta">
+              <div class="c-heading__line"></div>
+              <p class="c-heading__ja">ボイスオーバーカタログ</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <div class="catalog-grid">
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video1.png">
+                <source src="video1.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#01</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video2.png">
+                <source src="video2.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#02</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video3.png">
+                <source src="video3.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#03</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video4.png">
+                <source src="video4.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#04</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video5.png">
+                <source src="video5.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#05</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video6.png">
+                <source src="video6.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#06</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video7.png">
+                <source src="video7.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#07</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video8.png">
+                <source src="video8.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#08</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video9.png">
+                <source src="video9.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#09</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HISTORY -->
+    <section id="history" class="section-block">
+      <div class="container">
+        <div class="c-heading">
+          <div class="c-heading__row">
+            <h2 class="c-heading__en">HISTORY</h2>
+            <div class="c-heading__meta">
+              <div class="c-heading__line"></div>
+              <p class="c-heading__ja">お仕事の履歴</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <div class="history-columns">
+            <div>
+              <div class="history-group">
+                <h3 class="history-group__title">🎙 ナレーション</h3>
+                <ul class="history-list">
+                  <li>ニトリ（TVCM）</li>
+                  <li>アクリア（TVCM）</li>
+                  <li>ヤーマン（R-CM）</li>
+                  <li>AGF（R-CM）</li>
+                  <li>GEORGIA（R-CM）</li>
+                  <li>ユニバーサル・スタジオ・ジャパン（TVCM）</li>
+                  <li>キリン 一番搾り（R-CM）</li>
+                  <li>雲海酒造 Soba&amp;Soda（R-CM）</li>
+                  <li>日本図書普及 図書カード（R-CM）</li>
+                  <li>アサヒ ドライゼロ（R-CM）</li>
+                  <li>昭和電工（R-CM）</li>
+                  <li>その他多数</li>
+                </ul>
+              </div>
+
+              <div class="history-group">
+                <h3 class="history-group__title">📚 オーディオブック</h3>
+                <ul class="history-list">
+                  <li>「レンタルロボット」 著者：滝井幸代</li>
+                </ul>
+              </div>
+
+              <div class="history-group">
+                <h3 class="history-group__title">🎬 外画（吹き替え）</h3>
+                <ul class="history-list">
+                  <li>INDEMNITY</li>
+                  <li>2048</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <div class="history-group">
+                <h3 class="history-group__title">🎮 ゲーム</h3>
+                <ul class="history-list">
+                  <li>雨魂 – AMEDAMA -『ねはん』役（Steam）</li>
+                  <li>龍が如く 維新！極『山本八重』役（PS4/PS5 他）</li>
+                  <li>LOST JUDGMENT：裁かれざる記憶 DLC「海藤正治の事件簿」（PS4/PS5 他）</li>
+                  <li>龍が如くONLINE『タツ姐』役（PC/スマートフォン）</li>
+                  <li>龍が如く0（PS4）</li>
+                  <li>ECHO OF SOUL（PC）</li>
+                  <li>My9Swallows TOPSTARS LEAGUE「母親役」ほか</li>
+                </ul>
+              </div>
+
+              <div class="history-group">
+                <h3 class="history-group__title">🎪 舞台出演</h3>
+                <ul class="history-list">
+                  <li>「Tower of Sugar」 2009年7月23日～26日 @全労済ホール/スペース・ゼロ</li>
+                  <li>「うたかふぇ」2012〜2013年 東京/仙台</li>
+                  <li>「フナバシ TOYS」2013年 東京/仙台</li>
+                  <li>「NO SURPRISE,NO LIFE!」2014年 東京/仙台</li>
+                  <li>「NICE EIJI!～父まるだし～」2015年 東京/横浜/仙台</li>
+                  <li>「うたかふぇ」2015年 サンシャイン劇場</li>
+                  <li>「バカの王様〜the KING of BAKA〜」2015年 東京/仙台</li>
+                  <li>「玉夢温泉・星影楼にまつわる噺〜その壱〜」2016年 東京/仙台</li>
+                  <li>「SOULFUL SOUL」2017年 APOCシアター</li>
+                  <li>「さいごのなみだ〜星影楼にまつわる噺 その弐〜」2018年 東京/仙台</li>
+                  <li>「結婚のススメ～NO SURPRISE,NO LIFE～」2019年 東京/大阪/名古屋</li>
+                  <li>その他多数</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROFILE (他セクションと同じ幅の角丸白カードに統一) -->
+    <section id="profile" class="section-block">
+      <div class="container">
+        <div class="c-heading">
+          <div class="c-heading__row">
+            <h2 class="c-heading__en">PROFILE</h2>
+            <div class="c-heading__meta">
+              <div class="c-heading__line"></div>
+              <p class="c-heading__ja">プロフィール</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <div class="profile-grid">
+            <div class="profile-photo-wrap">
+              <img src="profile.jpg" alt="藤沢実穂 プロフィール写真" />
+            </div>
+            <div>
+              <p class="profile-role">ナレーター・声優・俳優</p>
+              <h3 class="profile-name-ja">藤沢 実穂</h3>
+              <p class="profile-name-en">MIHO FUJISAWA</p>
+              <p class="profile-bio">
+                テレビ・ラジオCM・ドキュメンタリー・情報番組・バラエティのナレーションから、オーディオブック、外画吹き替え、ゲーム、舞台出演まで幅広いジャンルで活動しています。<br />
+                作品や企業の想いに寄り添い、聴く人の心に自然と届く声をお届けします。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="contact-heading">CONTACT</h2>
+        <div class="contact-card">
+          <p class="contact-lead">お仕事のご依頼・ご相談は下記よりお気軽にご連絡ください。</p>
+
+          <div class="contact-field">
+            <span class="contact-label">メールアドレス</span>
+            <div class="contact-box">
+              <a href="mailto:miho.fujisawa.official@gmail.com" class="contact-link">miho.fujisawa.official@gmail.com</a>
+              <button type="button" class="copy-btn" id="copyEmailBtn">コピー</button>
+            </div>
+          </div>
+
+          <div class="contact-field">
+            <span class="contact-label">SNS</span>
+            <div class="contact-box">
+              <div class="contact-sns-links">
+                <a href="https://x.com/fujippoo" target="_blank" rel="noopener noreferrer" class="contact-link">X (@fujippoo)</a>
+                <a href="https://www.instagram.com/miho0815fujisawa/" target="_blank" rel="noopener noreferrer" class="contact-link">Instagram (@miho0815fujisawa)</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-cta-wrap">
+            <a href="mailto:miho.fujisawa.official@gmail.com" class="lime-cta">メールで問い合わせる</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-visual">
+    <img src="footer-banner.jpg" alt="フッタービジュアル" />
   </div>
-</section>  
 
-  
-  <section id="samples">
-  <h2>ボイスサンプル</h2>
-    <div class="audio-sample">
-    <h3>フルナレーション</h3>
-    <audio controls>
-      <source src="sample-full.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-  <div class="audio-sample">
-    <h3>ナレーション①（ドキュメンタリー）</h3>
-    <audio controls>
-      <source src="sample-d.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-  <div class="audio-sample">
-    <h3>ナレーション②（CM）</h3>
-    <audio controls>
-      <source src="sample-cm.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-  <div class="audio-sample">
-    <h3>ナレーション③（バラエティ番組）</h3>
-    <audio controls>
-      <source src="sample-bara.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-  <div class="audio-sample">
-    <h3>ナレーション④（情報番組）</h3>
-    <audio controls>
-      <source src="sample-pop.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-    <p style="text-align: right; margin-top: 30px;">
-  
-</p>
+  <footer class="site-footer">
+    <p>&copy; 2026 MIHO FUJISAWA Official Website.</p>
+  </footer>
 
-</section>
-  
-<!-- ９つの動画ギャラリー -->
-<section id="voice-over-catalog">
-  
-  <h2>VOICE OVER CATALOG</h2>
+  <a href="#hero" class="floating-top-button" id="topButton" aria-label="トップに戻る">
+    <!-- 1. すりガラス丸＋極細上矢印＆TOP -->
+    <span class="topbtn-variant topbtn-variant--glass" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 14 12 8 18 14"></polyline>
+      </svg>
+      <span class="topbtn-label">TOP</span>
+    </span>
+    <!-- 2. ダイヤ・ひし形ボタン -->
+    <span class="topbtn-variant topbtn-variant--diamond" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 14 12 8 18 14"></polyline>
+        <circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </span>
+    <!-- 3. 縦書きスタイリッシュ PAGE TOP -->
+    <span class="topbtn-variant topbtn-variant--rail" aria-hidden="true">
+      <svg class="topbtn-rail-arrow" viewBox="0 0 14 26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="7" y1="24" x2="7" y2="2"></line>
+        <polyline points="2.5 6.5 7 2 11.5 6.5"></polyline>
+      </svg>
+      <span class="topbtn-rail-text">PAGE TOP</span>
+    </span>
+    <!-- 4. ナレーター向け・音波モチーフ＋上矢印 -->
+    <span class="topbtn-variant topbtn-variant--wave" aria-hidden="true">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 9 14 4 19 9"></polyline>
+        <line x1="5" y1="17" x2="5" y2="20"></line>
+        <line x1="9.5" y1="14.5" x2="9.5" y2="22.5"></line>
+        <line x1="14" y1="12.5" x2="14" y2="24"></line>
+        <line x1="18.5" y1="14.5" x2="18.5" y2="22.5"></line>
+        <line x1="23" y1="17" x2="23" y2="20"></line>
+      </svg>
+    </span>
+    <!-- 5. 光沢パール丸ボタン -->
+    <span class="topbtn-variant topbtn-variant--glow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="19" x2="12" y2="6"></line>
+        <polyline points="6 11 12 5 18 11"></polyline>
+      </svg>
+    </span>
+  </a>
 
-  <div class="video-grid">
+  <!-- 検証用 テーマ・フォント切替スイッチャー -->
+  <aside class="style-switcher is-open" id="styleSwitcher" aria-label="デザイン検証切替パネル">
+    <div class="switcher-panel" id="switcherPanel">
+      <div class="switcher-panel__head">
+        <p class="switcher-panel__title">デザイン検証ツール</p>
+        <button type="button" class="switcher-close" id="switcherClose" aria-label="パネルを閉じる">×</button>
+      </div>
 
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video1.png">
-      <source src="video1.mp4" type="video/mp4">
-      </video>
+      <div class="switcher-group">
+        <span class="switcher-group__label">COLOR THEME (8)</span>
+        <div class="switcher-options">
+          <button type="button" class="switcher-btn is-active" data-set-theme="miyako-blue">
+            <span class="swatch-pair">
+              <span class="swatch-dot" style="background:#0052c4"></span>
+              <span class="swatch-dot" style="background:#7cebff"></span>
+            </span>
+            <span>宮古ブルー（海中の光）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-theme="starlight-diamond">
+            <span class="swatch-pair">
+              <span class="swatch-dot" style="background:#0e3266"></span>
+              <span class="swatch-dot" style="background:#dff0ff"></span>
+            </span>
+            <span>満天の星空 × ダイヤモンド 💎</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-theme="starlight-dense">
+            <span class="swatch-pair">
+              <span class="swatch-dot" style="background:#0e3266"></span>
+              <span class="swatch-dot" style="background:#ffffff"></span>
+            </span>
+            <span>満天の星空ブルー × ホワイト ✨</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-theme="starlight-white">
+            <span class="swatch-pair">
+              <span class="swatch-dot" style="background:#13417a"></span>
+              <span class="swatch-dot" style="background:#ffffff"></span>
+            </span>
+            <span>星空ブルー × ホワイト（控えめ）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-theme="navy-gold">
+            <span class="swatch-pair">
+              <span class="swatch-dot" style="background:#2661d4"></span>
+              <span class="swatch-dot" style="background:#f4ead2"></span>
+            </span>
+            <span>ブライトブルー × ホワイトゴールド</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-theme="sapphire-aqua">
+            <span class="swatch-pair">
+              <span class="swatch-dot" style="background:#1c54c8"></span>
+              <span class="swatch-dot" style="background:#5ce1ff"></span>
+            </span>
+            <span>サファイア × アクアブルー</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-theme="pale-ice">
+            <span class="swatch-pair">
+              <span class="swatch-dot" style="background:#cbe7ff"></span>
+              <span class="swatch-dot" style="background:#1b5ec4"></span>
+            </span>
+            <span>ペールアイス × ホワイト</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-theme="royal-classic">
+            <span class="swatch-pair">
+              <span class="swatch-dot" style="background:#1c44b8"></span>
+              <span class="swatch-dot" style="background:#a5d8ff"></span>
+            </span>
+            <span>ロイヤルコバルト × 白</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="switcher-group">
+        <span class="switcher-group__label">FONT STYLE (8 STYLISH)</span>
+        <div class="switcher-options">
+          <button type="button" class="switcher-btn is-active" data-set-font="minimal" style="font-family:'Jost','Noto Sans JP',sans-serif">
+            <span>ウルトラ・スタイリッシュ（Jost / Noto）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-font="mode" style="font-family:'Syne','Zen Kaku Gothic New',sans-serif">
+            <span>モード・ハイセンス（Syne / Zen Kaku）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-font="luxury" style="font-family:'Raleway','Zen Kaku Gothic New',sans-serif">
+            <span>細身ラグジュアリー（Raleway / Zen Kaku）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-font="urban" style="font-family:'Space Grotesk','M PLUS 1',sans-serif">
+            <span>シャープ・アーバン（Space Grotesk）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-font="sharp" style="font-family:'Montserrat','Zen Kaku Gothic New',sans-serif">
+            <span>クリア・知的（Montserrat / Zen Kaku）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-font="modern" style="font-family:'Poppins','M PLUS 1',sans-serif">
+            <span>モダン・すっきり（Poppins / M PLUS 1）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-font="cinematic" style="font-family:'Cinzel','Zen Old Mincho',serif">
+            <span>シネマティック明朝（Cinzel / Zen Old）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-font="serif" style="font-family:'Cormorant Garamond','Shippori Mincho',serif">
+            <span>エレガント明朝（Cormorant / しっぽり）</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="switcher-group">
+        <span class="switcher-group__label">HEADING STYLE (5)</span>
+        <div class="switcher-options">
+          <button type="button" class="switcher-btn is-active" data-set-heading="editorial">
+            <span>✦ 中央エレガント（ダイヤ＆繊細ライン）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-heading="glass-pill">
+            <span>🫧 すりガラスピル＆フェードライン</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-heading="accent-bar">
+            <span>▎ 左縦バー＆2段ギャラリー風</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-heading="split-slash">
+            <span>／ 斜線スラッシュ・都会的モダン</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-heading="classic">
+            <span>— シンプル横ライン（元のスタイル）</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="switcher-group">
+        <span class="switcher-group__label">TOP BUTTON (5)</span>
+        <div class="switcher-options">
+          <button type="button" class="switcher-btn is-active" data-set-topbtn="glass-arrow">
+            <span>○ すりガラス丸（↑ TOP）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-topbtn="diamond">
+            <span>◇ ダイヤ・ひし形ボタン</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-topbtn="vertical-rail">
+            <span>｜ 縦書きスタイリッシュ（PAGE TOP）</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-topbtn="soundwave">
+            <span>〰 音波モチーフ＋上矢印</span>
+          </button>
+          <button type="button" class="switcher-btn" data-set-topbtn="glow-pill">
+            <span>● 光沢パール丸ボタン</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="switcher-group" id="devPreviewLinkGroup">
+        <span class="switcher-group__label">DEVICE VIEW</span>
+        <div class="switcher-options">
+          <a href="preview.html" class="switcher-btn" style="text-decoration:none; justify-content:center; font-weight:600;">
+            <span>📱💻 スマホ / PC 切替ビューを開く</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="switcher-note">※比較用の仮パネルです。決まったパターンだけ残して本番化できます。</p>
     </div>
 
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video2.png">
-  <source src="video2.mp4" type="video/mp4">
-</video>
-    </div>
+    <button type="button" class="switcher-fab" id="switcherFab" aria-expanded="true">
+      <span>🎨 テーマ・フォント切替</span>
+    </button>
+  </aside>
 
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video3.png">
-  <source src="video3.mp4" type="video/mp4">
-</video>
-    </div>
+  <script>
+    // サウンドON/OFF管理と全メディア排他再生
+    let soundEnabled = true;
+    const soundToggle = document.getElementById("soundToggle");
+    const soundToggleLabel = document.getElementById("soundToggleLabel");
 
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video4.png">
-  <source src="video4.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video5.png">
-  <source src="video5.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video6.png">
-  <source src="video6.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video7.png">
-  <source src="video7.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-     <video controls playsinline preload="metadata" poster="video8.png">
-  <source src="video8.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video9.png">
-  <source src="video9.mp4" type="video/mp4">
-</video>
-    </div>
-
-  </div>
-
-</section>
-
-
-<section id="history">
-  <h2>お仕事の履歴</h2>
-  <h3>🎙 ナレーション</h3>
-  <ul>
-    <li>ニトリ（TVCM）</li>
-    <li>アクリア（TVCM）</li>
-    <li>ヤーマン（R-CM）</li>
-    <li>AGF（R-CM）</li>
-    <li>GEORGIA（R-CM）</li>
-    <li>ユニバーサル・スタジオ・ジャパン（TVCM）</li>
-    <li>キリン 一番搾り（R-CM）</li>
-    <li>雲海酒造 Soba&Soda（R-CM）</li>
-    <li>日本図書普及 図書カード（R-CM）</li>
-    <li>アサヒ ドライゼロ（R-CM）</li>
-    <li>昭和電工（R-CM）</li>
-    <li>その他多数</li>
-
-  </ul>
-  <h3>📚 オーディオブック</h3>
-  <ul>
-    <li>「レンタルロボット」 著者：滝井幸代</li>
-  </ul>
-  <h3>🎬 外画（吹き替え）</h3>
-  <ul>
-    <li>INDEMNITY</li>
-    <li>2048</li>
-  </ul>
-  <h3>🎮 ゲーム</h3>
-  <ul>
-    <li>雨魂 – AMEDAMA -『ねはん』役（Steam）</li>
-    <li>龍が如く 維新！極『山本八重』役（PS4/PS5 他）</li>
-    <li>LOST JUDGMENT：裁かれざる記憶 DLC「海藤正治の事件簿」（PS4/PS5 他）</li>
-    <li>龍が如くONLINE『タツ姐』役（PC/スマートフォン）</li>
-    <li>龍が如く0（PS4）</li>
-    <li>ECHO OF SOUL（PC）</li>
-    <li>My9Swallows TOPSTARS LEAGUE「母親役」ほか</li>
-  </ul>
-  <h3>🎪 舞台出演</h3>
-  <ul>
-    <li>「Tower of Sugar」 2009年7月23日～26日 @全労済ホール/スペース・ゼロ</li>
-    <li>「うたかふぇ」2012〜2013年 東京/仙台</li>
-    <li>「フナバシ TOYS」2013年 東京/仙台</li>
-    <li>「NO SURPRISE,NO LIFE!」2014年 東京/仙台</li>
-    <li>「NICE EIJI!～父まるだし～」2015年 東京/横浜/仙台</li>
-    <li>「うたかふぇ」2015年 サンシャイン劇場</li>
-    <li>「バカの王様〜the KING of BAKA〜」2015年 東京/仙台</li>
-    <li>「玉夢温泉・星影楼にまつわる噺〜その壱〜」2016年 東京/仙台</li>
-    <li>「SOULFUL SOUL」2017年 APOCシアター</li>
-    <li>「さいごのなみだ〜星影楼にまつわる噺 その弐〜」2018年 東京/仙台</li>
-    <li>「結婚のススメ～NO SURPRISE,NO LIFE～」2019年 東京/大阪/名古屋</li>
-    <li>その他多数</li>
-
-  </ul>
-  <p style="text-align: right; margin-top: 30px;">
-  
-</p>
-
-</section>
-
-<section id="contact">
-  <h2>お問い合わせ</h2>
-  <p>お仕事のご依頼・ご相談は下記よりお気軽にご連絡ください。</p>
-  <ul>
-    <li>📧 メールアドレス：<a href="mailto:miho.fujisawa.official@gmail.com" class="email">miho.fujisawa.official@gmail.com</a></li>
-    <li>📱 SNS：
-      <a href="https://x.com/fujippoo" target="_blank" class="sns">X</a> /
-      <a href="https://www.instagram.com/miho0815fujisawa/" target="_blank" class="sns">Instagram</a>
-    </li>
-  </ul>
-  <p style="text-align: right; margin-top: 30px;">
-  
-</p>
-
-</section>
-  
-<img src="footer-banner.jpg" alt="フッター上の画像" class="full-width-banner" />
-
-<footer>
-  <p>&copy; 2025 Miho Fujisawa All Rights Reserved.</p>
-</footer>
-  <a href="" class="floating-top-button" id="topButton">
-  <img src="onigiri-icon.png" alt="トップに戻る" />
-</a>
-<script>
-  const topButton = document.getElementById("topButton");
-
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-      topButton.style.display = "flex";
-      topButton.style.opacity = "1";
-      topButton.style.transform = "translateY(0)";
-    } else {
-      topButton.style.opacity = "0";
-      topButton.style.transform = "translateY(20px)";
-      setTimeout(() => {
-        if (window.scrollY <= 300) {
-          topButton.style.display = "none";
-        }
-      }, 300);
+    function getAllMedia() {
+      return Array.from(document.querySelectorAll("audio, video"));
     }
-  });
-</script>
 
+    function pauseOtherMedia(exceptEl) {
+      getAllMedia().forEach((el) => {
+        if (el !== exceptEl && !el.paused) {
+          el.pause();
+        }
+      });
+    }
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.classList.toggle("is-off", !soundEnabled);
+      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+      soundToggleLabel.textContent = soundEnabled ? "ON" : "OFF";
+      getAllMedia().forEach((el) => {
+        el.muted = !soundEnabled;
+        if (!soundEnabled && !el.paused) {
+          el.pause();
+        }
+      });
+    });
+
+    getAllMedia().forEach((el) => {
+      el.addEventListener("play", () => {
+        if (!soundEnabled) {
+          el.muted = true;
+        }
+        pauseOtherMedia(el);
+      });
+    });
+
+    // ヒーロー・ボイスプログラム制御
+    const heroTracks = [
+      {
+        num: "#01",
+        type: "audio",
+        kind: "VOICE SAMPLE",
+        title: "フルナレーション",
+        desc: "テレビ・ラジオCM・オーディオブック・ゲーム・舞台など幅広いジャンルで活動しています",
+        src: "sample-full.mp3",
+        bg: "header-banner.jpg"
+      },
+      {
+        num: "#02",
+        type: "video",
+        kind: "NEW VOICE SAMPLE",
+        title: "New voice sample（動画）",
+        desc: "最新のボイスサンプルムービーをご覧いただけます",
+        src: "news-video.mp4",
+        bg: "2026summer.jpg"
+      },
+      {
+        num: "#03",
+        type: "audio",
+        kind: "DOCUMENTARY",
+        title: "ナレーション①（ドキュメンタリー）",
+        desc: "落ち着きと温かみのある語りで情景を丁寧に伝えます",
+        src: "sample-d.mp3",
+        bg: "footer-banner.jpg"
+      },
+      {
+        num: "#04",
+        type: "audio",
+        kind: "COMMERCIAL",
+        title: "ナレーション②（CM）",
+        desc: "商品やサービスの魅力を印象的に届けるCMナレーション",
+        src: "sample-cm.mp3",
+        bg: "header-banner.jpg"
+      },
+      {
+        num: "#05",
+        type: "audio",
+        kind: "VARIETY",
+        title: "ナレーション③（バラエティ番組）",
+        desc: "テンポ感と親しみやすさで番組を盛り上げます",
+        src: "sample-bara.mp3",
+        bg: "header-banner.jpg"
+      },
+      {
+        num: "#06",
+        type: "audio",
+        kind: "INFORMATION",
+        title: "ナレーション④（情報番組）",
+        desc: "聞き取りやすく明るいトーンで情報をクリアに伝えます",
+        src: "sample-pop.mp3",
+        bg: "footer-banner.jpg"
+      }
+    ];
+
+    let currentHeroIndex = 0;
+    const heroStage = document.getElementById("heroStage");
+    const heroBgImg = document.getElementById("heroBgImg");
+    const heroVideo = document.getElementById("heroVideo");
+    const heroAudio = document.getElementById("heroAudio");
+    const heroTrackNum = document.getElementById("heroTrackNum");
+    const heroTrackKind = document.getElementById("heroTrackKind");
+    const heroTrackTitle = document.getElementById("heroTrackTitle");
+    const heroTrackDesc = document.getElementById("heroTrackDesc");
+    const heroTime = document.getElementById("heroTime");
+    const heroProgress = document.getElementById("heroProgress");
+    const heroProgressFill = document.getElementById("heroProgressFill");
+    const heroPlayBtn = document.getElementById("heroPlayBtn");
+    const heroPlayIcon = document.getElementById("heroPlayIcon");
+    const heroPills = Array.from(document.querySelectorAll(".hero-pill"));
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateHeroPlayIcon(isPlaying) {
+      heroPlayIcon.innerHTML = isPlaying
+        ? '<rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect>'
+        : '<polygon points="8,5 19,12 8,19"></polygon>';
+    }
+
+    function selectHeroTrack(index, autoplay = false) {
+      currentHeroIndex = (index + heroTracks.length) % heroTracks.length;
+      const track = heroTracks[currentHeroIndex];
+
+      heroAudio.pause();
+      heroVideo.pause();
+      updateHeroPlayIcon(false);
+
+      heroPills.forEach((pill, i) => {
+        pill.classList.toggle("is-active", i === currentHeroIndex);
+      });
+
+      if (track.type === "video") {
+        heroStage.classList.add("is-video-mode");
+        if (autoplay && soundEnabled) {
+          heroVideo.play().catch(() => {});
+        }
+      } else {
+        heroStage.classList.remove("is-video-mode");
+        heroBgImg.src = track.bg;
+        heroTrackNum.textContent = track.num;
+        heroTrackKind.textContent = track.kind;
+        heroTrackTitle.textContent = track.title;
+        heroTrackDesc.textContent = track.desc;
+        heroProgressFill.style.width = "0%";
+        heroTime.textContent = "0:00 / 0:00";
+
+        if (heroAudio.getAttribute("src") !== track.src) {
+          heroAudio.src = track.src;
+        }
+        if (autoplay && soundEnabled) {
+          heroAudio.play().catch(() => {});
+        }
+      }
+    }
+
+    heroPlayBtn.addEventListener("click", () => {
+      if (!heroAudio.getAttribute("src")) {
+        heroAudio.src = heroTracks[currentHeroIndex].src;
+      }
+      if (heroAudio.paused) {
+        if (!soundEnabled) {
+          soundToggle.click();
+        }
+        heroAudio.play().catch(() => {});
+      } else {
+        heroAudio.pause();
+      }
+    });
+
+    heroAudio.addEventListener("play", () => updateHeroPlayIcon(true));
+    heroAudio.addEventListener("pause", () => updateHeroPlayIcon(false));
+    heroAudio.addEventListener("ended", () => updateHeroPlayIcon(false));
+    heroAudio.addEventListener("loadedmetadata", () => {
+      heroTime.textContent = `${formatTime(heroAudio.currentTime)} / ${formatTime(heroAudio.duration)}`;
+    });
+    heroAudio.addEventListener("timeupdate", () => {
+      if (heroAudio.duration) {
+        const pct = (heroAudio.currentTime / heroAudio.duration) * 100;
+        heroProgressFill.style.width = `${pct}%`;
+        heroTime.textContent = `${formatTime(heroAudio.currentTime)} / ${formatTime(heroAudio.duration)}`;
+      }
+    });
+
+    heroProgress.addEventListener("click", (e) => {
+      if (!heroAudio.duration) return;
+      const rect = heroProgress.getBoundingClientRect();
+      const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+      heroAudio.currentTime = ratio * heroAudio.duration;
+    });
+
+    heroPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const idx = Number(pill.dataset.index);
+        selectHeroTrack(idx, true);
+      });
+    });
+
+    document.getElementById("heroPrev").addEventListener("click", () => {
+      selectHeroTrack(currentHeroIndex - 1, false);
+    });
+
+    document.getElementById("heroNext").addEventListener("click", () => {
+      selectHeroTrack(currentHeroIndex + 1, false);
+    });
+
+    selectHeroTrack(0, false);
+
+    // VOICE OVER CATALOG オーバーレイ再生制御
+    document.querySelectorAll(".catalog-item").forEach((item) => {
+      const video = item.querySelector("video");
+      const overlay = item.querySelector(".catalog-overlay");
+
+      overlay.addEventListener("click", () => {
+        if (!soundEnabled) {
+          soundToggle.click();
+        }
+        video.controls = true;
+        video.play().catch(() => {});
+      });
+
+      video.addEventListener("play", () => {
+        item.classList.add("is-playing");
+        video.controls = true;
+      });
+
+      video.addEventListener("pause", () => {
+        if (video.currentTime === 0 || video.ended) {
+          item.classList.remove("is-playing");
+        }
+      });
+
+      video.addEventListener("ended", () => {
+        item.classList.remove("is-playing");
+        video.controls = false;
+      });
+    });
+
+    // メールアドレスコピー
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    copyEmailBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText("miho.fujisawa.official@gmail.com").then(() => {
+        copyEmailBtn.textContent = "コピーしました";
+        setTimeout(() => {
+          copyEmailBtn.textContent = "コピー";
+        }, 2000);
+      });
+    });
+
+    // モバイルドロワーメニュー
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // トップに戻るボタン
+    const topButton = document.getElementById("topButton");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        topButton.style.display = "flex";
+        topButton.style.opacity = "1";
+      } else {
+        topButton.style.opacity = "0";
+        setTimeout(() => {
+          if (window.scrollY <= 300) {
+            topButton.style.display = "none";
+          }
+        }, 300);
+      }
+    });
+
+    // テーマ・フォント切替スイッチャー制御
+    const rootEl = document.documentElement;
+    const styleSwitcher = document.getElementById("styleSwitcher");
+    const switcherFab = document.getElementById("switcherFab");
+    const switcherClose = document.getElementById("switcherClose");
+    const themeBtns = Array.from(document.querySelectorAll("[data-set-theme]"));
+    const fontBtns = Array.from(document.querySelectorAll("[data-set-font]"));
+    const headingBtns = Array.from(document.querySelectorAll("[data-set-heading]"));
+    const topbtnBtns = Array.from(document.querySelectorAll("[data-set-topbtn]"));
+
+    function applyTheme(theme) {
+      rootEl.setAttribute("data-theme", theme);
+      themeBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.setTheme === theme);
+      });
+      try { localStorage.setItem("preview_theme_v2", theme); } catch (_) {}
+    }
+
+    function applyFont(font) {
+      rootEl.setAttribute("data-font", font);
+      fontBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.setFont === font);
+      });
+      try { localStorage.setItem("preview_font_v2", font); } catch (_) {}
+    }
+
+    function applyHeading(heading) {
+      rootEl.setAttribute("data-heading", heading);
+      headingBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.setHeading === heading);
+      });
+      try { localStorage.setItem("preview_heading_v1", heading); } catch (_) {}
+    }
+
+    function applyTopBtn(topbtn, previewShow = false) {
+      rootEl.setAttribute("data-topbtn", topbtn);
+      topbtnBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.setTopbtn === topbtn);
+      });
+      if (previewShow) {
+        topButton.style.display = "flex";
+        topButton.style.opacity = "1";
+      }
+      try { localStorage.setItem("preview_topbtn_v1", topbtn); } catch (_) {}
+    }
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+    });
+
+    fontBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyFont(btn.dataset.setFont));
+    });
+
+    headingBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyHeading(btn.dataset.setHeading));
+    });
+
+    topbtnBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyTopBtn(btn.dataset.setTopbtn, true));
+    });
+
+    switcherFab.addEventListener("click", () => {
+      const open = styleSwitcher.classList.toggle("is-open");
+      switcherFab.setAttribute("aria-expanded", String(open));
+    });
+
+    switcherClose.addEventListener("click", () => {
+      styleSwitcher.classList.remove("is-open");
+      switcherFab.setAttribute("aria-expanded", "false");
+    });
+
+    try {
+      if (window.self !== window.top) {
+        const linkGroup = document.getElementById("devPreviewLinkGroup");
+        if (linkGroup) linkGroup.style.display = "none";
+      }
+      const savedTheme = localStorage.getItem("preview_theme_v2");
+      const savedFont = localStorage.getItem("preview_font_v2");
+      const savedHeading = localStorage.getItem("preview_heading_v1");
+      const savedTopBtn = localStorage.getItem("preview_topbtn_v1");
+      if (savedTheme) applyTheme(savedTheme);
+      if (savedFont) applyFont(savedFont);
+      if (savedHeading) applyHeading(savedHeading);
+      if (savedTopBtn) applyTopBtn(savedTopBtn, false);
+    } catch (_) {}
+  </script>
 </body>
 </html>
