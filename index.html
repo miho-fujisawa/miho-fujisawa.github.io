@@ -4,554 +4,2066 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>藤沢実穂 Official Website</title>
-  <!-- Zen Maru Gothic 読み込み -->
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@100;400;500;700&family=Poppins:wght@100;300;400;500;600&display=swap" rel="stylesheet" />
   <style>
-    * {
-      font-family: 'Zen Maru Gothic', sans-serif !important;
+    :root {
+      --color-black: #000000;
+      --color-white: #ffffff;
+      --color-lime: #aced20;
+      --color-lime-text: #5f9400;
+      --color-muted: rgba(0, 0, 0, 0.58);
+      --header-height: 76px;
+      --container-max: 1260px;
+      --radius-card: 40px;
+      --radius-item: 20px;
+      --font-ja: 'M PLUS 1', sans-serif;
+      --font-en: 'Poppins', sans-serif;
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
     }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
     body {
       margin: 0;
       padding: 0;
-      background-color: #ffffff;
-      color: #000000;
+      font-family: var(--font-ja);
+      color: var(--color-black);
+      line-height: 1.75;
+      letter-spacing: 0.04em;
       overflow-x: hidden;
+      background-color: #aeb6a8;
+      position: relative;
     }
 
-    header {
-      background: #ffffff;
-      color: #000000;
-      padding: 10px 15px;
-      text-align: center;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-      border-bottom-left-radius: 0px;
-      border-bottom-right-radius: 0px;
+    /* パステルメッシュグラデーション背景 (.c-gradient 再現) */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #f6f4f8;
+      background-image:
+        radial-gradient(ellipse 68% 58% at 12% 10%, #92c3fe 0%, transparent 65%),
+        radial-gradient(ellipse 64% 56% at 88% 12%, #b7bcff 0%, transparent 64%),
+        radial-gradient(ellipse 65% 58% at 18% 54%, #ffe082 0%, transparent 66%),
+        radial-gradient(ellipse 66% 58% at 86% 58%, #ff80ab 0%, transparent 65%),
+        radial-gradient(ellipse 68% 55% at 22% 94%, #92c3fe 0%, transparent 64%),
+        radial-gradient(ellipse 66% 55% at 84% 92%, #b7bcff 0%, transparent 64%);
+      opacity: 0.92;
+      pointer-events: none;
     }
-    header h1 {
-      font-size: 2.5em;
+
+    .bg-mesh::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #000000;
+      opacity: 0.36;
+      mix-blend-mode: soft-light;
     }
-    nav {
-      margin-top: 20px;
+
+    .bg-mesh-tint {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(20, 24, 38, 0.24) 0%, rgba(20, 24, 38, 0.16) 50%, rgba(20, 24, 38, 0.22) 100%);
+      pointer-events: none;
     }
-    nav a {
-      margin: 0 15px;
-      color: #000000;
+
+    a {
+      color: inherit;
       text-decoration: none;
-      font-weight: bold;
-      font-size: 1.1em;
-      transition: color 0.3s;
     }
-    nav a:hover {
-      color: #e91e63;
+
+    img, video {
+      max-width: 100%;
+      display: block;
     }
-    section {
-      max-width: 900px;
-      margin: 60px auto;
-      padding: 40px 30px;
-      background: #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+
+    /* 固定ヘッダー */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      z-index: 1000;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--color-white);
+      transition: background 0.3s ease;
     }
-    h1, h2 {
-      text-align: center;
-      margin-bottom: 20px;
+
+    .header-logo {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
     }
-    h3 {
-      text-align: left;
-      margin-top: 40px;
+
+    .header-logo__ja {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #b8dcff 0%, #f5c9ff 50%, #ffe699 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .intro {
-      text-align: center;
-      font-size: 1.2em;
-      margin-bottom: 20px;
+
+    .header-logo__en {
+      font-family: var(--font-en);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
     }
-    .audio-sample {
-      margin: 30px 0;
+
+    .header-right {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+      justify-content: flex-end;
     }
-    audio {
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .header-nav a {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--color-white);
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-lime);
+      transition: width 0.25s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--color-lime);
+    }
+
+    .header-nav a:hover::after {
       width: 100%;
     }
-    footer {
-      background: #ffffff;
-      color: #000000;
-      text-align: center;
-      padding: 20px;
-      margin-top: 80px;
-      font-size: 0.9em;
-      border-top: 1px solid #ddd;
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 24px;
+      flex-shrink: 0;
     }
-    ul {
-      list-style: none;
+
+    .header-contact-link {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      transition: color 0.25s ease;
+    }
+
+    .header-contact-link:hover {
+      color: var(--color-lime);
+    }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 102px;
+      height: 32px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      background: var(--color-lime);
+      color: var(--color-black);
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .sound-toggle.is-off {
+      background: var(--color-white);
+      color: var(--color-black);
+    }
+
+    .sound-toggle:hover {
+      transform: scale(1.03);
+    }
+
+    .sound-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 9999px;
+      color: var(--color-white);
+      width: 40px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
       padding: 0;
     }
-    li {
-      margin: 8px 0;
-    }
-    a.email, a.sns {
-      color: #000000;
-      text-decoration: none;
-      font-weight: bold;
-      transition: color 0.3s;
-    }
-    a.email:hover, a.sns:hover {
-      text-decoration: underline;
-      color: #e91e63;
-    }
-    @media (max-width: 600px) {
-      nav a {
-        display: block;
-        margin: 10px 0;
-      }
-      section {
-        margin: 20px 10px;
-        padding: 20px 15px;
-      }
-    }
-    .subtitle {
-  　　　font-size: 1.2em;
- 　　　 margin-top: 10px;
- 　　　 margin-bottom: 20px;
-  　　　color: #555;
-　　 }
 
-     footer {
-       background: #ffffff;
-       color: #000000;
-       text-align: center;
-       padding: 10px;
-       margin: 0 auto 0 auto;
-       font-size: 0.9em;
-       border-top: 1px solid #ddd;
-       width: fit-content;
-    }
-
-   
-   .full-width-image {
-       width: 100%;
-       max-width: 100%;
-       height: auto;
-       display: block;
-       margin: 0 !important;
-    }
-
-   #catchphrase {
-       margin-top: 20px !important;
-       margin-bottom: 0 !important;
-       padding-top: 30px !important;
-   }
-
-
-  .full-width-banner {
-       display: block;
-       width: 100vw;
-       max-width: 100%;
-       height: auto;
-       margin: 0;
-       border-radius: 0;
-    }
-   a.top-link {
-       color: #000000;
-       text-decoration: none;
-       font-size: 0.9em;
-    }
-   a.top-link:hover {
-       text-decoration: underline;
-       color: #e91e63;
-    }
-   a.top-link img {
-       transition: transform 0.3s ease;
-    }
-   a.top-link img:hover {
-       transform: scale(1.2);
-    }
-   .floating-top-button {
+    .mobile-drawer {
+      display: none;
       position: fixed;
-      bottom: 30px;
-      right: 30px;
-      z-index: 1000;
-      width: 80px;
-      height: 60px;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background: rgba(15, 18, 28, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 20px 24px 28px;
+      z-index: 999;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 12px 0;
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      color: var(--color-white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+    }
+
+    /* 共通レイアウト */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    .section-block {
+      padding-top: 84px;
+    }
+
+    /* 巨大細字英語見出し + 水平ライン (.c-heading) */
+    .c-heading {
+      color: var(--color-white);
+      margin-bottom: 36px;
+    }
+
+    .c-heading__row {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+    }
+
+    .c-heading__en {
+      font-family: var(--font-en);
+      font-weight: 100;
+      font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .c-heading__meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      min-width: 120px;
+    }
+
+    .c-heading__line {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.52);
+      margin-bottom: 10px;
+    }
+
+    .c-heading__ja {
+      font-size: clamp(0.88rem, 1.3vw, 1.08rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.95);
+      margin: 0;
+    }
+
+    /* 純白の角丸40pxカード */
+    .white-card {
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 48px 50px;
+      box-shadow: 0 18px 50px rgba(0, 17, 75, 0.14);
+    }
+
+    /* =========================================
+       1. HERO SECTION (VOICE PROGRAMS)
+    ========================================= */
+    #hero {
+      padding-top: calc(var(--header-height) + 32px);
+      padding-bottom: 24px;
+      position: relative;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      color: var(--color-white);
+      margin-bottom: 24px;
+    }
+
+    .hero-top__en {
+      font-family: var(--font-en);
+      font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      margin: 0;
+    }
+
+    .hero-top__ja {
+      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0;
+    }
+
+    .hero-stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      max-width: 960px;
+    }
+
+    .hero-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background-color: white;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      display: none; 
+      border: 1px solid rgba(172, 237, 32, 0.55);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--color-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .hero-nav-btn:hover {
+      background: rgba(0, 0, 0, 0.65);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .hero-nav-btn--prev {
+      left: -24px;
+    }
+
+    .hero-nav-btn--next {
+      right: -24px;
+    }
+
+    .hero-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      background: #0d1220;
+      box-shadow: 0 0 43px rgba(0, 17, 75, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-stage__bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-stage__video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      background: #000;
+    }
+
+    .hero-stage.is-video-mode .hero-stage__bg,
+    .hero-stage.is-video-mode .hero-audio-overlay {
+      display: none;
+    }
+
+    .hero-stage.is-video-mode .hero-stage__video {
+      display: block;
+    }
+
+    .hero-audio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.68) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 26px;
+      color: var(--color-white);
+    }
+
+    .hero-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-track-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 16px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--color-lime);
+      font-size: 0.85rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-track-pill__num {
+      font-family: var(--font-en);
+      color: var(--color-lime);
+      font-weight: 500;
+    }
+
+    .hero-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--color-lime);
+      background: rgba(0, 0, 0, 0.56);
+      color: var(--color-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero-play-btn:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(0, 0, 0, 0.78);
+      box-shadow: 0 0 24px rgba(172, 237, 32, 0.45);
+    }
+
+    .hero-play-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    .hero-bottom-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-bottom-info {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-bottom-title {
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      font-weight: 500;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-bottom-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 2px 0 0;
+    }
+
+    .hero-time {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      color: var(--color-lime);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-progress {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 9999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .hero-progress__fill {
+      width: 0%;
+      height: 100%;
+      background: var(--color-lime);
+      border-radius: 9999px;
+      transition: width 0.1s linear;
+    }
+
+    /* ピル型セレクター (3x2) */
+    .hero-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(0, 0, 0, 0.16);
+      color: var(--color-white);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-ja);
+      font-size: 0.88rem;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+    }
+
+    .hero-pill:hover,
+    .hero-pill.is-active {
+      border-color: var(--color-lime);
+      color: var(--color-lime);
+      background: rgba(0, 0, 0, 0.36);
+    }
+
+    .hero-pill:focus {
+      outline: none;
+    }
+
+    .hero-pill:focus-visible {
+      outline: 2px solid var(--color-lime);
+      outline-offset: 2px;
+    }
+
+    .hero-pill__num {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+
+    .hero-pill__label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       2. VOICE SAMPLES SECTION
+    ========================================= */
+    .samples-intro {
+      text-align: center;
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+
+    .samples-sub {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      margin: 0 0 34px;
+    }
+
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .sample-card {
+      background: rgba(0, 0, 0, 0.025);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 22px;
+      padding: 20px 22px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .sample-card:first-child {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(172, 237, 32, 0.1) 0%, rgba(146, 195, 254, 0.08) 100%);
+      border-color: rgba(132, 195, 0, 0.35);
+    }
+
+    .sample-card:hover {
+      border-color: var(--color-lime);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .sample-card__head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sample-card__tag {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--color-lime);
+      color: var(--color-black);
+      flex-shrink: 0;
+    }
+
+    .sample-card__title {
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0;
+      color: var(--color-black);
+    }
+
+    .sample-card audio {
+      width: 100%;
+      height: 40px;
+    }
+
+    /* =========================================
+       3. VOICE OVER CATALOG (3x3 GRID)
+    ========================================= */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .catalog-item {
+      position: relative;
+      border-radius: var(--radius-item);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #0c0f18;
+      border: 2px solid transparent;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .catalog-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-lime);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    }
+
+    .catalog-item.is-playing {
+      border: 4px solid var(--color-lime);
+      box-shadow: 0 10px 28px rgba(172, 237, 32, 0.28);
+    }
+
+    .catalog-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .catalog-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.25s ease, background 0.25s ease;
+    }
+
+    .catalog-item:hover .catalog-overlay {
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .catalog-item.is-playing .catalog-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .catalog-play-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--color-lime);
+      background: rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-lime);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .catalog-item:hover .catalog-play-circle {
+      transform: scale(1.1);
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .catalog-play-circle svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      margin-left: 3px;
+    }
+
+    .catalog-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--color-lime);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .catalog-item.is-playing .catalog-num {
+      opacity: 0;
+    }
+
+    /* =========================================
+       4. HISTORY (2-COLUMN CARD)
+    ========================================= */
+    .history-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px 48px;
+    }
+
+    .history-group {
+      margin-bottom: 32px;
+    }
+
+    .history-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .history-group__title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-lime);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .history-list li {
+      position: relative;
+      padding-left: 1.15em;
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: #1a1a1a;
+    }
+
+    .history-list li::before {
+      content: "・";
+      position: absolute;
+      left: 0;
+      color: var(--color-lime-text);
+      font-weight: 700;
+    }
+
+    /* =========================================
+       5. PROFILE (FULL-WIDTH WHITE SHEET)
+    ========================================= */
+    .white-band {
+      margin-top: 84px;
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 76px 0 84px;
+      box-shadow: 0 18px 50px rgba(0, 17, 75, 0.12);
+    }
+
+    .band-heading {
+      font-family: var(--font-en);
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-align: center;
+      margin: 0 0 48px;
+      color: var(--color-black);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .profile-photo-wrap {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-photo-wrap img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .profile-role {
+      font-size: 0.92rem;
+      color: var(--color-lime-text);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      margin: 0 0 8px;
+    }
+
+    .profile-name-ja {
+      font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+
+    .profile-name-en {
+      font-family: var(--font-en);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--color-muted);
+      margin: 0 0 28px;
+    }
+
+    .profile-bio {
+      font-size: 0.98rem;
+      line-height: 1.9;
+      margin: 0 0 28px;
+      color: #222;
+    }
+
+    .profile-sns {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .sns-square {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-black);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+    }
+
+    .sns-square:hover {
+      border-color: var(--color-lime);
+      background: var(--color-lime);
+      transform: translateY(-2px);
+    }
+
+    .sns-square svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .lime-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 280px;
+      max-width: 100%;
+      padding: 15px 32px;
+      border-radius: 9999px;
+      background: var(--color-lime);
+      color: var(--color-black);
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .lime-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(172, 237, 32, 0.45);
+      filter: brightness(0.98);
+    }
+
+    /* =========================================
+       6. CONTACT SECTION
+    ========================================= */
+    #contact {
+      padding-top: 84px;
+      padding-bottom: 84px;
+    }
+
+    .contact-heading {
+      font-family: var(--font-en);
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: var(--color-white);
+      margin: 0 0 32px;
+    }
+
+    .contact-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      padding: 48px 56px;
+      box-shadow: 0 18px 50px rgba(0, 17, 75, 0.14);
+    }
+
+    .contact-lead {
+      text-align: center;
+      font-size: 0.96rem;
+      margin: 0 0 32px;
+      color: #222;
+    }
+
+    .contact-field {
+      margin-bottom: 20px;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.032);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-link {
+      font-family: var(--font-en);
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--color-lime-text);
+      word-break: break-all;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .copy-btn {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      background: var(--color-white);
+      font-family: var(--font-ja);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--color-lime);
+      border-color: var(--color-lime);
+    }
+
+    .contact-sns-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .contact-cta-wrap {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    /* =========================================
+       7. FOOTER & TOP BUTTON
+    ========================================= */
+    .footer-visual {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .footer-visual img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .site-footer {
+      background: rgba(0, 0, 0, 0.44);
+      color: var(--color-white);
+      text-align: center;
+      padding: 16px 20px;
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .floating-top-button {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 950;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--color-white);
+      border: 2px solid var(--color-lime);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 10px;
-      transition: opacity 0.4s ease, transform 0.3s ease;
+      transition: opacity 0.35s ease, transform 0.25s ease;
     }
 
-  .floating-top-button img {
+    .floating-top-button img {
       width: 100%;
       height: auto;
-      transition: transform 0.3s ease;
+      transition: transform 0.25s ease;
     }
 
-  .floating-top-button:hover img {
-      transform: scale(1.15);
+    .floating-top-button:hover img {
+      transform: scale(1.12);
     }
-@media (max-width: 600px) {
-  .floating-top-button {
-    width: 60px;
-    height: 60px;
-  }
-}
 
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1024px) {
+      .header-nav {
+        gap: 16px;
+        padding: 0 18px;
+      }
 
-/* 動画セクション */
-#video {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 30px 30px;
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
-}
+      .hero-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
-#video h2 {
-  font-size: 1.8em;
-  margin-bottom: 25px;
-  text-align: center;
-  color: #000000;
-}
+      .hero-nav-btn--prev {
+        left: 10px;
+      }
 
-.video-container {
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
-}
+      .hero-nav-btn--next {
+        right: 10px;
+      }
+    }
 
-.video-container video {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-}
+    @media (max-width: 960px) {
+      .header-logo {
+        padding: 0 18px;
+        border-right: none;
+      }
 
-    
+      .header-nav,
+      .header-contact-link {
+        display: none;
+      }
 
-/* ９つの動画ギャラリー */
-#voice-over-catalog {
-  width: calc(100% - 80px);
-  max-width: 1400px;
-  margin: 90px auto;
-  padding: 70px 65px;
-  background: #ffffff;
-  border-radius: 4px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-}
+      .header-actions {
+        gap: 10px;
+        padding: 0 14px;
+      }
 
-#voice-over-catalog h2 {
-  font-size: 1.6em;
-  font-weight: normal;
-  letter-spacing: 0.12em;
-  text-align: center;
-  margin-bottom: 55px;
-}
-    
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 35px;
-  row-gap: 45px;
-}
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
 
-.video-item {
-  width: 100%;
-  overflow: hidden;
-}
+    @media (max-width: 720px) {
+      :root {
+        --header-height: 60px;
+        --radius-card: 24px;
+      }
 
-.video-item video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-  border-radius: 3px;
-  background: #000;
-}
+      .header-logo {
+        padding: 0 16px;
+      }
 
-/* タブレット */
-@media (max-width: 900px) {
-  #voice-over-catalog {
-    width: calc(100% - 40px);
-    padding: 45px 30px;
-  }
+      .header-logo__ja {
+        font-size: 1rem;
+      }
 
-  .video-grid {
-    gap: 25px;
-  }
-}
+      .sound-toggle {
+        min-width: 80px;
+        padding: 0 12px;
+        font-size: 0.72rem;
+      }
 
-/* スマートフォン */
-@media (max-width: 600px) {
-  #voice-over-catalog {
-    width: calc(100% - 20px);
-    margin: 40px auto;
-    padding: 35px 18px;
-  }
+      .container {
+        padding: 0 16px;
+      }
 
- #voice-over-catalog h2 {
-  font-size: 1.5em;
-  margin-bottom: 30px;
-}
+      .section-block {
+        padding-top: 56px;
+      }
 
-  .video-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px 12px;
-  }
-}
+      .c-heading__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
 
+      .c-heading__meta {
+        width: 100%;
+        padding-bottom: 0;
+      }
+
+      .white-card {
+        padding: 28px 20px;
+      }
+
+      .hero-stage {
+        border-radius: 18px;
+      }
+
+      .hero-play-btn {
+        width: 56px;
+        height: 56px;
+      }
+
+      .hero-pills {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .samples-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .catalog-item {
+        border-radius: 14px;
+      }
+
+      .catalog-play-circle {
+        width: 44px;
+        height: 44px;
+      }
+
+      .history-columns {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .white-band {
+        margin-top: 56px;
+        padding: 48px 0 56px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .lime-cta {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .contact-card {
+        padding: 32px 20px;
+      }
+
+      .floating-top-button {
+        width: 52px;
+        height: 52px;
+        bottom: 16px;
+        right: 16px;
+      }
+    }
   </style>
-  
 </head>
 <body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-mesh-tint" aria-hidden="true"></div>
 
-<header>
-  <h1>藤沢実穂 Official Website</h1>
-  <p class="subtitle">ナレーター・声優・俳優</p>
-  <div style="height: 20px;"></div>
-  <nav>
-  <a href="#video">ボイスサンプル</a>
-  <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
-  <a href="#history">お仕事の履歴</a>
-  <a href="#contact">お問い合わせ</a>
-</nav>
-  
-  <div style="height: 20px;"></div>
-</header>
-  
-<img src="header-banner.jpg" alt="バナー画像" class="full-width-image" />
+  <!-- 固定ヘッダー -->
+  <header class="site-header">
+    <a href="#hero" class="header-logo">
+      <span class="header-logo__ja">ふじさわみほ</span>
+      <span class="header-logo__en">MIHO FUJISAWA</span>
+    </a>
 
-<section id="catchphrase">
+    <div class="header-right">
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="#hero">PROGRAMS</a>
+        <a href="#samples">VOICE SAMPLES</a>
+        <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
+        <a href="#history">HISTORY</a>
+        <a href="#profile">PROFILE</a>
+      </nav>
 
-  <p class="intro">テレビ・ラジオCM・オーディオブック・ゲーム・舞台など、幅広いジャンルで活動しています</p>
+      <div class="header-actions">
+        <a href="#contact" class="header-contact-link">CONTACT</a>
+        <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" title="音声のON/OFF切り替え">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="soundIconOn">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="soundToggleLabel">ON</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-</section>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="モバイルナビゲーション">
+    <a href="#hero">PROGRAMS</a>
+    <a href="#samples">VOICE SAMPLES</a>
+    <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
+    <a href="#history">HISTORY</a>
+    <a href="#profile">PROFILE</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
 
-<section id="video">
-<h2>New voice sample</h2>
-  
-  <div class="video-container">
-    <video controls playsinline preload="metadata" poster="2026summer.jpg">
-      <source src="news-video.mp4" type="video/mp4">
-      お使いのブラウザでは動画を再生できません。
-    </video>
+  <main>
+    <!-- 1. HERO (VOICE PROGRAMS) -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-top">
+          <h1 class="hero-top__en">VOICE PROGRAMS</h1>
+          <p class="hero-top__ja">藤沢実穂 Official Website — ナレーター・声優・俳優</p>
+        </div>
+
+        <div class="hero-stage-wrap">
+          <button type="button" class="hero-nav-btn hero-nav-btn--prev" id="heroPrev" aria-label="前のサンプル">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="hero-stage" id="heroStage">
+            <img src="header-banner.jpg" alt="藤沢実穂 メインビジュアル" class="hero-stage__bg" id="heroBgImg" />
+            <video id="heroVideo" class="hero-stage__video" controls playsinline preload="metadata" poster="2026summer.jpg">
+              <source src="news-video.mp4" type="video/mp4" />
+              お使いのブラウザでは動画を再生できません。
+            </video>
+
+            <div class="hero-audio-overlay" id="heroAudioOverlay">
+              <div class="hero-badge-row">
+                <span class="hero-track-pill">
+                  <span class="hero-track-pill__num" id="heroTrackNum">#01</span>
+                  <span id="heroTrackKind">VOICE SAMPLE</span>
+                </span>
+              </div>
+
+              <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="再生または一時停止">
+                <svg viewBox="0 0 24 24" id="heroPlayIcon"><polygon points="8,5 19,12 8,19"></polygon></svg>
+              </button>
+
+              <div class="hero-bottom-bar">
+                <div class="hero-bottom-info">
+                  <div>
+                    <p class="hero-bottom-title" id="heroTrackTitle">フルナレーション</p>
+                    <p class="hero-bottom-sub" id="heroTrackDesc">テレビ・ラジオCM・オーディオブック・ゲーム・舞台など幅広いジャンルで活動しています</p>
+                  </div>
+                  <span class="hero-time" id="heroTime">0:00 / 0:00</span>
+                </div>
+                <div class="hero-progress" id="heroProgress" role="slider" aria-label="再生位置">
+                  <div class="hero-progress__fill" id="heroProgressFill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="hero-nav-btn hero-nav-btn--next" id="heroNext" aria-label="次のサンプル">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <audio id="heroAudio" preload="metadata"></audio>
+
+        <!-- ピル型セレクター -->
+        <div class="hero-pills" id="heroPills" role="tablist" aria-label="ボイスプログラム切り替え">
+          <button type="button" class="hero-pill is-active" data-index="0">
+            <span class="hero-pill__num">#01</span>
+            <span class="hero-pill__label">フルナレーション</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="1">
+            <span class="hero-pill__num">#02</span>
+            <span class="hero-pill__label">New voice sample（動画）</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="2">
+            <span class="hero-pill__num">#03</span>
+            <span class="hero-pill__label">ナレーション① ドキュメンタリー</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="3">
+            <span class="hero-pill__num">#04</span>
+            <span class="hero-pill__label">ナレーション② CM</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="4">
+            <span class="hero-pill__num">#05</span>
+            <span class="hero-pill__label">ナレーション③ バラエティ番組</span>
+          </button>
+          <button type="button" class="hero-pill" data-index="5">
+            <span class="hero-pill__num">#06</span>
+            <span class="hero-pill__label">ナレーション④ 情報番組</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VOICE SAMPLES -->
+    <section id="samples" class="section-block">
+      <div class="container">
+        <div class="c-heading">
+          <div class="c-heading__row">
+            <h2 class="c-heading__en">VOICE SAMPLES</h2>
+            <div class="c-heading__meta">
+              <div class="c-heading__line"></div>
+              <p class="c-heading__ja">ボイスサンプル</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <p class="samples-intro">ジャンル別の声色・トーンをお聴きいただけます</p>
+          <p class="samples-sub">テレビ・ラジオCM・ドキュメンタリー・バラエティ・情報番組など幅広く対応いたします。</p>
+
+          <div class="samples-grid">
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">FULL</span>
+                <h3 class="sample-card__title">フルナレーション</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-full.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">#01</span>
+                <h3 class="sample-card__title">ナレーション①（ドキュメンタリー）</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-d.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">#02</span>
+                <h3 class="sample-card__title">ナレーション②（CM）</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-cm.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">#03</span>
+                <h3 class="sample-card__title">ナレーション③（バラエティ番組）</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-bara.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+
+            <div class="sample-card">
+              <div class="sample-card__head">
+                <span class="sample-card__tag">#04</span>
+                <h3 class="sample-card__title">ナレーション④（情報番組）</h3>
+              </div>
+              <audio controls preload="metadata">
+                <source src="sample-pop.mp3" type="audio/mpeg" />
+                お使いのブラウザはaudioタグに対応していません。
+              </audio>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VOICE OVER CATALOG -->
+    <section id="voice-over-catalog" class="section-block">
+      <div class="container">
+        <div class="c-heading">
+          <div class="c-heading__row">
+            <h2 class="c-heading__en">VOICE OVER CATALOG</h2>
+            <div class="c-heading__meta">
+              <div class="c-heading__line"></div>
+              <p class="c-heading__ja">ボイスオーバーカタログ</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <div class="catalog-grid">
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video1.png">
+                <source src="video1.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#01</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video2.png">
+                <source src="video2.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#02</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video3.png">
+                <source src="video3.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#03</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video4.png">
+                <source src="video4.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#04</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video5.png">
+                <source src="video5.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#05</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video6.png">
+                <source src="video6.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#06</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video7.png">
+                <source src="video7.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#07</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video8.png">
+                <source src="video8.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#08</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <video playsinline preload="metadata" poster="video9.png">
+                <source src="video9.mp4" type="video/mp4" />
+              </video>
+              <span class="catalog-num">#09</span>
+              <div class="catalog-overlay">
+                <span class="catalog-play-circle"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HISTORY -->
+    <section id="history" class="section-block">
+      <div class="container">
+        <div class="c-heading">
+          <div class="c-heading__row">
+            <h2 class="c-heading__en">HISTORY</h2>
+            <div class="c-heading__meta">
+              <div class="c-heading__line"></div>
+              <p class="c-heading__ja">お仕事の履歴</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <div class="history-columns">
+            <div>
+              <div class="history-group">
+                <h3 class="history-group__title">🎙 ナレーション</h3>
+                <ul class="history-list">
+                  <li>ニトリ（TVCM）</li>
+                  <li>アクリア（TVCM）</li>
+                  <li>ヤーマン（R-CM）</li>
+                  <li>AGF（R-CM）</li>
+                  <li>GEORGIA（R-CM）</li>
+                  <li>ユニバーサル・スタジオ・ジャパン（TVCM）</li>
+                  <li>キリン 一番搾り（R-CM）</li>
+                  <li>雲海酒造 Soba&amp;Soda（R-CM）</li>
+                  <li>日本図書普及 図書カード（R-CM）</li>
+                  <li>アサヒ ドライゼロ（R-CM）</li>
+                  <li>昭和電工（R-CM）</li>
+                  <li>その他多数</li>
+                </ul>
+              </div>
+
+              <div class="history-group">
+                <h3 class="history-group__title">📚 オーディオブック</h3>
+                <ul class="history-list">
+                  <li>「レンタルロボット」 著者：滝井幸代</li>
+                </ul>
+              </div>
+
+              <div class="history-group">
+                <h3 class="history-group__title">🎬 外画（吹き替え）</h3>
+                <ul class="history-list">
+                  <li>INDEMNITY</li>
+                  <li>2048</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <div class="history-group">
+                <h3 class="history-group__title">🎮 ゲーム</h3>
+                <ul class="history-list">
+                  <li>雨魂 – AMEDAMA -『ねはん』役（Steam）</li>
+                  <li>龍が如く 維新！極『山本八重』役（PS4/PS5 他）</li>
+                  <li>LOST JUDGMENT：裁かれざる記憶 DLC「海藤正治の事件簿」（PS4/PS5 他）</li>
+                  <li>龍が如くONLINE『タツ姐』役（PC/スマートフォン）</li>
+                  <li>龍が如く0（PS4）</li>
+                  <li>ECHO OF SOUL（PC）</li>
+                  <li>My9Swallows TOPSTARS LEAGUE「母親役」ほか</li>
+                </ul>
+              </div>
+
+              <div class="history-group">
+                <h3 class="history-group__title">🎪 舞台出演</h3>
+                <ul class="history-list">
+                  <li>「Tower of Sugar」 2009年7月23日～26日 @全労済ホール/スペース・ゼロ</li>
+                  <li>「うたかふぇ」2012〜2013年 東京/仙台</li>
+                  <li>「フナバシ TOYS」2013年 東京/仙台</li>
+                  <li>「NO SURPRISE,NO LIFE!」2014年 東京/仙台</li>
+                  <li>「NICE EIJI!～父まるだし～」2015年 東京/横浜/仙台</li>
+                  <li>「うたかふぇ」2015年 サンシャイン劇場</li>
+                  <li>「バカの王様〜the KING of BAKA〜」2015年 東京/仙台</li>
+                  <li>「玉夢温泉・星影楼にまつわる噺〜その壱〜」2016年 東京/仙台</li>
+                  <li>「SOULFUL SOUL」2017年 APOCシアター</li>
+                  <li>「さいごのなみだ〜星影楼にまつわる噺 その弐〜」2018年 東京/仙台</li>
+                  <li>「結婚のススメ～NO SURPRISE,NO LIFE～」2019年 東京/大阪/名古屋</li>
+                  <li>その他多数</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROFILE (FULL-WIDTH WHITE SHEET) -->
+    <section id="profile" class="white-band">
+      <div class="container">
+        <h2 class="band-heading">PROFILE</h2>
+        <div class="profile-grid">
+          <div class="profile-photo-wrap">
+            <img src="profile.jpg" alt="藤沢実穂 プロフィール写真" />
+          </div>
+          <div>
+            <p class="profile-role">ナレーター・声優・俳優</p>
+            <h3 class="profile-name-ja">藤沢 実穂</h3>
+            <p class="profile-name-en">MIHO FUJISAWA</p>
+            <p class="profile-bio">
+              テレビ・ラジオCM・ドキュメンタリー・情報番組・バラエティのナレーションから、オーディオブック、外画吹き替え、ゲーム、舞台出演まで幅広いジャンルで活動しています。<br />
+              作品や企業の想いに寄り添い、聴く人の心に自然と届く声をお届けします。
+            </p>
+            <div class="profile-sns">
+              <a href="https://x.com/fujippoo" target="_blank" rel="noopener noreferrer" class="sns-square" aria-label="X (旧Twitter)">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              </a>
+              <a href="https://www.instagram.com/miho0815fujisawa/" target="_blank" rel="noopener noreferrer" class="sns-square" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+              </a>
+            </div>
+            <a href="#contact" class="lime-cta">
+              <span>お仕事のご依頼・お問い合わせ</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="contact-heading">CONTACT</h2>
+        <div class="contact-card">
+          <p class="contact-lead">お仕事のご依頼・ご相談は下記よりお気軽にご連絡ください。</p>
+
+          <div class="contact-field">
+            <span class="contact-label">メールアドレス</span>
+            <div class="contact-box">
+              <a href="mailto:miho.fujisawa.official@gmail.com" class="contact-link">miho.fujisawa.official@gmail.com</a>
+              <button type="button" class="copy-btn" id="copyEmailBtn">コピー</button>
+            </div>
+          </div>
+
+          <div class="contact-field">
+            <span class="contact-label">SNS</span>
+            <div class="contact-box">
+              <div class="contact-sns-links">
+                <a href="https://x.com/fujippoo" target="_blank" rel="noopener noreferrer" class="contact-link">X (@fujippoo)</a>
+                <a href="https://www.instagram.com/miho0815fujisawa/" target="_blank" rel="noopener noreferrer" class="contact-link">Instagram (@miho0815fujisawa)</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-cta-wrap">
+            <a href="mailto:miho.fujisawa.official@gmail.com" class="lime-cta">メールで問い合わせる</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-visual">
+    <img src="footer-banner.jpg" alt="フッタービジュアル" />
   </div>
-</section>  
 
-  
-  <section id="samples">
-  <h2>ボイスサンプル</h2>
-    <div class="audio-sample">
-    <h3>フルナレーション</h3>
-    <audio controls>
-      <source src="sample-full.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-  <div class="audio-sample">
-    <h3>ナレーション①（ドキュメンタリー）</h3>
-    <audio controls>
-      <source src="sample-d.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-  <div class="audio-sample">
-    <h3>ナレーション②（CM）</h3>
-    <audio controls>
-      <source src="sample-cm.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-  <div class="audio-sample">
-    <h3>ナレーション③（バラエティ番組）</h3>
-    <audio controls>
-      <source src="sample-bara.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-  <div class="audio-sample">
-    <h3>ナレーション④（情報番組）</h3>
-    <audio controls>
-      <source src="sample-pop.mp3" type="audio/mpeg" />
-      お使いのブラウザはaudioタグに対応していません。
-    </audio>
-  </div>
-    <p style="text-align: right; margin-top: 30px;">
-  
-</p>
+  <footer class="site-footer">
+    <p>&copy; 2026 MIHO FUJISAWA Official Website.</p>
+  </footer>
 
-</section>
-  
-<!-- ９つの動画ギャラリー -->
-<section id="voice-over-catalog">
-  
-  <h2>VOICE OVER CATALOG</h2>
+  <a href="#hero" class="floating-top-button" id="topButton" aria-label="トップに戻る">
+    <img src="onigiri-icon.png" alt="トップに戻る" />
+  </a>
 
-  <div class="video-grid">
+  <script>
+    // サウンドON/OFF管理と全メディア排他再生
+    let soundEnabled = true;
+    const soundToggle = document.getElementById("soundToggle");
+    const soundToggleLabel = document.getElementById("soundToggleLabel");
 
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video1.png">
-      <source src="video1.mp4" type="video/mp4">
-      </video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video2.png">
-  <source src="video2.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video3.png">
-  <source src="video3.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video4.png">
-  <source src="video4.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video5.png">
-  <source src="video5.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video6.png">
-  <source src="video6.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video7.png">
-  <source src="video7.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-     <video controls playsinline preload="metadata" poster="video8.png">
-  <source src="video8.mp4" type="video/mp4">
-</video>
-    </div>
-
-    <div class="video-item">
-      <video controls playsinline preload="metadata" poster="video9.png">
-  <source src="video9.mp4" type="video/mp4">
-</video>
-    </div>
-
-  </div>
-
-</section>
-
-
-<section id="history">
-  <h2>お仕事の履歴</h2>
-  <h3>🎙 ナレーション</h3>
-  <ul>
-    <li>ニトリ（TVCM）</li>
-    <li>アクリア（TVCM）</li>
-    <li>ヤーマン（R-CM）</li>
-    <li>AGF（R-CM）</li>
-    <li>GEORGIA（R-CM）</li>
-    <li>ユニバーサル・スタジオ・ジャパン（TVCM）</li>
-    <li>キリン 一番搾り（R-CM）</li>
-    <li>雲海酒造 Soba&Soda（R-CM）</li>
-    <li>日本図書普及 図書カード（R-CM）</li>
-    <li>アサヒ ドライゼロ（R-CM）</li>
-    <li>昭和電工（R-CM）</li>
-    <li>その他多数</li>
-
-  </ul>
-  <h3>📚 オーディオブック</h3>
-  <ul>
-    <li>「レンタルロボット」 著者：滝井幸代</li>
-  </ul>
-  <h3>🎬 外画（吹き替え）</h3>
-  <ul>
-    <li>INDEMNITY</li>
-    <li>2048</li>
-  </ul>
-  <h3>🎮 ゲーム</h3>
-  <ul>
-    <li>雨魂 – AMEDAMA -『ねはん』役（Steam）</li>
-    <li>龍が如く 維新！極『山本八重』役（PS4/PS5 他）</li>
-    <li>LOST JUDGMENT：裁かれざる記憶 DLC「海藤正治の事件簿」（PS4/PS5 他）</li>
-    <li>龍が如くONLINE『タツ姐』役（PC/スマートフォン）</li>
-    <li>龍が如く0（PS4）</li>
-    <li>ECHO OF SOUL（PC）</li>
-    <li>My9Swallows TOPSTARS LEAGUE「母親役」ほか</li>
-  </ul>
-  <h3>🎪 舞台出演</h3>
-  <ul>
-    <li>「Tower of Sugar」 2009年7月23日～26日 @全労済ホール/スペース・ゼロ</li>
-    <li>「うたかふぇ」2012〜2013年 東京/仙台</li>
-    <li>「フナバシ TOYS」2013年 東京/仙台</li>
-    <li>「NO SURPRISE,NO LIFE!」2014年 東京/仙台</li>
-    <li>「NICE EIJI!～父まるだし～」2015年 東京/横浜/仙台</li>
-    <li>「うたかふぇ」2015年 サンシャイン劇場</li>
-    <li>「バカの王様〜the KING of BAKA〜」2015年 東京/仙台</li>
-    <li>「玉夢温泉・星影楼にまつわる噺〜その壱〜」2016年 東京/仙台</li>
-    <li>「SOULFUL SOUL」2017年 APOCシアター</li>
-    <li>「さいごのなみだ〜星影楼にまつわる噺 その弐〜」2018年 東京/仙台</li>
-    <li>「結婚のススメ～NO SURPRISE,NO LIFE～」2019年 東京/大阪/名古屋</li>
-    <li>その他多数</li>
-
-  </ul>
-  <p style="text-align: right; margin-top: 30px;">
-  
-</p>
-
-</section>
-
-<section id="contact">
-  <h2>お問い合わせ</h2>
-  <p>お仕事のご依頼・ご相談は下記よりお気軽にご連絡ください。</p>
-  <ul>
-    <li>📧 メールアドレス：<a href="mailto:miho.fujisawa.official@gmail.com" class="email">miho.fujisawa.official@gmail.com</a></li>
-    <li>📱 SNS：
-      <a href="https://x.com/fujippoo" target="_blank" class="sns">X</a> /
-      <a href="https://www.instagram.com/miho0815fujisawa/" target="_blank" class="sns">Instagram</a>
-    </li>
-  </ul>
-  <p style="text-align: right; margin-top: 30px;">
-  
-</p>
-
-</section>
-  
-<img src="footer-banner.jpg" alt="フッター上の画像" class="full-width-banner" />
-
-<footer>
-  <p>&copy; 2025 Miho Fujisawa All Rights Reserved.</p>
-</footer>
-  <a href="" class="floating-top-button" id="topButton">
-  <img src="onigiri-icon.png" alt="トップに戻る" />
-</a>
-<script>
-  const topButton = document.getElementById("topButton");
-
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-      topButton.style.display = "flex";
-      topButton.style.opacity = "1";
-      topButton.style.transform = "translateY(0)";
-    } else {
-      topButton.style.opacity = "0";
-      topButton.style.transform = "translateY(20px)";
-      setTimeout(() => {
-        if (window.scrollY <= 300) {
-          topButton.style.display = "none";
-        }
-      }, 300);
+    function getAllMedia() {
+      return Array.from(document.querySelectorAll("audio, video"));
     }
-  });
-</script>
 
+    function pauseOtherMedia(exceptEl) {
+      getAllMedia().forEach((el) => {
+        if (el !== exceptEl && !el.paused) {
+          el.pause();
+        }
+      });
+    }
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.classList.toggle("is-off", !soundEnabled);
+      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+      soundToggleLabel.textContent = soundEnabled ? "ON" : "OFF";
+      getAllMedia().forEach((el) => {
+        el.muted = !soundEnabled;
+        if (!soundEnabled && !el.paused) {
+          el.pause();
+        }
+      });
+    });
+
+    getAllMedia().forEach((el) => {
+      el.addEventListener("play", () => {
+        if (!soundEnabled) {
+          el.muted = true;
+        }
+        pauseOtherMedia(el);
+      });
+    });
+
+    // ヒーロー・ボイスプログラム制御
+    const heroTracks = [
+      {
+        num: "#01",
+        type: "audio",
+        kind: "VOICE SAMPLE",
+        title: "フルナレーション",
+        desc: "テレビ・ラジオCM・オーディオブック・ゲーム・舞台など幅広いジャンルで活動しています",
+        src: "sample-full.mp3",
+        bg: "header-banner.jpg"
+      },
+      {
+        num: "#02",
+        type: "video",
+        kind: "NEW VOICE SAMPLE",
+        title: "New voice sample（動画）",
+        desc: "最新のボイスサンプルムービーをご覧いただけます",
+        src: "news-video.mp4",
+        bg: "2026summer.jpg"
+      },
+      {
+        num: "#03",
+        type: "audio",
+        kind: "DOCUMENTARY",
+        title: "ナレーション①（ドキュメンタリー）",
+        desc: "落ち着きと温かみのある語りで情景を丁寧に伝えます",
+        src: "sample-d.mp3",
+        bg: "footer-banner.jpg"
+      },
+      {
+        num: "#04",
+        type: "audio",
+        kind: "COMMERCIAL",
+        title: "ナレーション②（CM）",
+        desc: "商品やサービスの魅力を印象的に届けるCMナレーション",
+        src: "sample-cm.mp3",
+        bg: "header-banner.jpg"
+      },
+      {
+        num: "#05",
+        type: "audio",
+        kind: "VARIETY",
+        title: "ナレーション③（バラエティ番組）",
+        desc: "テンポ感と親しみやすさで番組を盛り上げます",
+        src: "sample-bara.mp3",
+        bg: "header-banner.jpg"
+      },
+      {
+        num: "#06",
+        type: "audio",
+        kind: "INFORMATION",
+        title: "ナレーション④（情報番組）",
+        desc: "聞き取りやすく明るいトーンで情報をクリアに伝えます",
+        src: "sample-pop.mp3",
+        bg: "footer-banner.jpg"
+      }
+    ];
+
+    let currentHeroIndex = 0;
+    const heroStage = document.getElementById("heroStage");
+    const heroBgImg = document.getElementById("heroBgImg");
+    const heroVideo = document.getElementById("heroVideo");
+    const heroAudio = document.getElementById("heroAudio");
+    const heroTrackNum = document.getElementById("heroTrackNum");
+    const heroTrackKind = document.getElementById("heroTrackKind");
+    const heroTrackTitle = document.getElementById("heroTrackTitle");
+    const heroTrackDesc = document.getElementById("heroTrackDesc");
+    const heroTime = document.getElementById("heroTime");
+    const heroProgress = document.getElementById("heroProgress");
+    const heroProgressFill = document.getElementById("heroProgressFill");
+    const heroPlayBtn = document.getElementById("heroPlayBtn");
+    const heroPlayIcon = document.getElementById("heroPlayIcon");
+    const heroPills = Array.from(document.querySelectorAll(".hero-pill"));
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateHeroPlayIcon(isPlaying) {
+      heroPlayIcon.innerHTML = isPlaying
+        ? '<rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect>'
+        : '<polygon points="8,5 19,12 8,19"></polygon>';
+    }
+
+    function selectHeroTrack(index, autoplay = false) {
+      currentHeroIndex = (index + heroTracks.length) % heroTracks.length;
+      const track = heroTracks[currentHeroIndex];
+
+      heroAudio.pause();
+      heroVideo.pause();
+      updateHeroPlayIcon(false);
+
+      heroPills.forEach((pill, i) => {
+        pill.classList.toggle("is-active", i === currentHeroIndex);
+      });
+
+      if (track.type === "video") {
+        heroStage.classList.add("is-video-mode");
+        if (autoplay && soundEnabled) {
+          heroVideo.play().catch(() => {});
+        }
+      } else {
+        heroStage.classList.remove("is-video-mode");
+        heroBgImg.src = track.bg;
+        heroTrackNum.textContent = track.num;
+        heroTrackKind.textContent = track.kind;
+        heroTrackTitle.textContent = track.title;
+        heroTrackDesc.textContent = track.desc;
+        heroProgressFill.style.width = "0%";
+        heroTime.textContent = "0:00 / 0:00";
+
+        if (heroAudio.getAttribute("src") !== track.src) {
+          heroAudio.src = track.src;
+        }
+        if (autoplay && soundEnabled) {
+          heroAudio.play().catch(() => {});
+        }
+      }
+    }
+
+    heroPlayBtn.addEventListener("click", () => {
+      if (!heroAudio.getAttribute("src")) {
+        heroAudio.src = heroTracks[currentHeroIndex].src;
+      }
+      if (heroAudio.paused) {
+        if (!soundEnabled) {
+          soundToggle.click();
+        }
+        heroAudio.play().catch(() => {});
+      } else {
+        heroAudio.pause();
+      }
+    });
+
+    heroAudio.addEventListener("play", () => updateHeroPlayIcon(true));
+    heroAudio.addEventListener("pause", () => updateHeroPlayIcon(false));
+    heroAudio.addEventListener("ended", () => updateHeroPlayIcon(false));
+    heroAudio.addEventListener("loadedmetadata", () => {
+      heroTime.textContent = `${formatTime(heroAudio.currentTime)} / ${formatTime(heroAudio.duration)}`;
+    });
+    heroAudio.addEventListener("timeupdate", () => {
+      if (heroAudio.duration) {
+        const pct = (heroAudio.currentTime / heroAudio.duration) * 100;
+        heroProgressFill.style.width = `${pct}%`;
+        heroTime.textContent = `${formatTime(heroAudio.currentTime)} / ${formatTime(heroAudio.duration)}`;
+      }
+    });
+
+    heroProgress.addEventListener("click", (e) => {
+      if (!heroAudio.duration) return;
+      const rect = heroProgress.getBoundingClientRect();
+      const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+      heroAudio.currentTime = ratio * heroAudio.duration;
+    });
+
+    heroPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const idx = Number(pill.dataset.index);
+        selectHeroTrack(idx, true);
+      });
+    });
+
+    document.getElementById("heroPrev").addEventListener("click", () => {
+      selectHeroTrack(currentHeroIndex - 1, false);
+    });
+
+    document.getElementById("heroNext").addEventListener("click", () => {
+      selectHeroTrack(currentHeroIndex + 1, false);
+    });
+
+    selectHeroTrack(0, false);
+
+    // VOICE OVER CATALOG オーバーレイ再生制御
+    document.querySelectorAll(".catalog-item").forEach((item) => {
+      const video = item.querySelector("video");
+      const overlay = item.querySelector(".catalog-overlay");
+
+      overlay.addEventListener("click", () => {
+        if (!soundEnabled) {
+          soundToggle.click();
+        }
+        video.controls = true;
+        video.play().catch(() => {});
+      });
+
+      video.addEventListener("play", () => {
+        item.classList.add("is-playing");
+        video.controls = true;
+      });
+
+      video.addEventListener("pause", () => {
+        if (video.currentTime === 0 || video.ended) {
+          item.classList.remove("is-playing");
+        }
+      });
+
+      video.addEventListener("ended", () => {
+        item.classList.remove("is-playing");
+        video.controls = false;
+      });
+    });
+
+    // メールアドレスコピー
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    copyEmailBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText("miho.fujisawa.official@gmail.com").then(() => {
+        copyEmailBtn.textContent = "コピーしました";
+        setTimeout(() => {
+          copyEmailBtn.textContent = "コピー";
+        }, 2000);
+      });
+    });
+
+    // モバイルドロワーメニュー
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // トップに戻るボタン
+    const topButton = document.getElementById("topButton");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        topButton.style.display = "flex";
+        topButton.style.opacity = "1";
+        topButton.style.transform = "translateY(0)";
+      } else {
+        topButton.style.opacity = "0";
+        topButton.style.transform = "translateY(20px)";
+        setTimeout(() => {
+          if (window.scrollY <= 300) {
+            topButton.style.display = "none";
+          }
+        }, 300);
+      }
+    });
+  </script>
 </body>
 </html>
