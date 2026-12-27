@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="miyako-blue" data-font="minimal" data-heading="editorial" data-topbtn="glass-arrow">
+<html lang="ja" data-theme="sheer-starry-blue" data-header="slate-blue-42" data-dl-style="pill-inside-divider" data-bar-color="bar-sheer-starry" data-font="serif" data-heading="accent-bar" data-topbtn="glass-arrow" data-opening="en-brush-eyesome" data-opening-height="pc-82" data-opening-pos="pos-0" data-opening-fit="fit-wide" data-opening-zoom="out-2" data-opening-veil="veil-soft-left" data-contact="studio-split">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>藤沢実穂 Official Website</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@200;300;400;500&family=M+PLUS+1:wght@100;300;400;500;700&family=Montserrat:wght@200;300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Poppins:wght@100;300;400;500;600&family=Raleway:wght@200;300;400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: 'Eyesome Script';
+      src: url('eyesome-script.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --color-black: #10203a;
       --color-white: #ffffff;
@@ -262,8 +270,8 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 20px;
-      padding: 0 24px;
+      gap: 16px;
+      padding: 0 16px;
       flex-shrink: 0;
     }
 
@@ -282,7 +290,7 @@
     .header-sns {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 16px;
     }
 
     .header-sns-link {
@@ -471,11 +479,630 @@
     }
 
     /* =========================================
+       0. OPENING SECTION (only-no.co.jp 風タイポグラフィ・リビール)
+    ========================================= */
+    #opening {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--header-height) + 88px) 0 44px;
+      color: var(--color-white);
+      overflow: hidden;
+      background-image: url("opening-bg.jpg?v=5");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    /* 背景写真レイヤー（拡大ズーム用：#opening の背景・位置を自動継承） */
+    #opening::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: inherit;
+      background-position: inherit;
+      background-size: cover;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      transform: scale(1);
+      transform-origin: 95% 44%;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-position 0.32s ease;
+      will-change: transform;
+    }
+
+    html[data-opening-zoom="zoom-0"] #opening::after { transform: scale(1); transform-origin: 95% 66%; }
+    html[data-opening-zoom="zoom-1"] #opening::after { transform: scale(1.12); transform-origin: 95% 66%; }
+    html[data-opening-zoom="zoom-2"] #opening::after { transform: scale(1.25); transform-origin: 96% 68%; }
+    html[data-opening-zoom="zoom-3"] #opening::after { transform: scale(1.40); transform-origin: 97% 70%; }
+    html[data-opening-zoom="zoom-4"] #opening::after { transform: scale(1.56); transform-origin: 98% 72%; }
+    html[data-opening-zoom="zoom-5"] #opening::after { transform: scale(1.74); transform-origin: 99% 72%; }
+    html[data-opening-zoom^="out-"] #opening::after { transform: scale(1); transform-origin: 95% 66%; }
+
+    /* 縮小（引き）5パターン：どんどん人物が小さく・ゆったり映る */
+    html[data-opening-fit][data-opening-zoom="out-1"] #opening,
+    html[data-opening-zoom="out-1"] #opening { background-image: url("opening-bg-out1.jpg?v=2"); }
+    html[data-opening-fit][data-opening-zoom="out-2"] #opening,
+    html[data-opening-zoom="out-2"] #opening { background-image: url("opening-bg-out2.jpg?v=2"); }
+    html[data-opening-fit][data-opening-zoom="out-3"] #opening,
+    html[data-opening-zoom="out-3"] #opening { background-image: url("opening-bg-out3.jpg?v=2"); }
+    html[data-opening-fit][data-opening-zoom="out-4"] #opening,
+    html[data-opening-zoom="out-4"] #opening { background-image: url("opening-bg-out4.jpg?v=2"); }
+    html[data-opening-fit][data-opening-zoom="out-5"] #opening,
+    html[data-opening-zoom="out-5"] #opening { background-image: url("opening-bg-out5.jpg?v=2"); }
+
+    /* 背景写真の上の明るさ・ベール切替 (5パターン) */
+    #opening::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(6, 16, 36, 0.56) 0%, rgba(6, 16, 36, 0.34) 48%, rgba(6, 16, 36, 0.14) 100%),
+        linear-gradient(180deg, rgba(6, 16, 36, 0.24) 0%, transparent 24%, transparent 78%, rgba(8, 24, 58, 0.68) 100%);
+      pointer-events: none;
+      transition: background 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* ① ベールなし（元の写真そのまま 100%） */
+    html[data-theme][data-opening-veil="veil-none"] #opening::before,
+    html[data-opening-veil="veil-none"] #opening::before {
+      background: none;
+      opacity: 0;
+    }
+
+    html[data-opening-veil="veil-none"] .opening-en,
+    html[data-opening-veil="veil-none"] .opening-ja {
+      text-shadow: 0 2px 18px rgba(10, 18, 32, 0.58), 0 1px 4px rgba(10, 18, 32, 0.45);
+    }
+
+    /* ② お顔そのまま(0%)・左の文字側だけうっすら */
+    html[data-theme][data-opening-veil="veil-soft-left"] #opening::before,
+    html[data-opening-veil="veil-soft-left"] #opening::before {
+      background:
+        linear-gradient(90deg, rgba(12, 18, 30, 0.26) 0%, rgba(12, 18, 30, 0.12) 34%, transparent 56%),
+        linear-gradient(180deg, transparent 0%, transparent 76%, rgba(12, 18, 30, 0.2) 100%);
+      opacity: 1;
+    }
+
+    html[data-opening-veil="veil-soft-left"] .opening-en,
+    html[data-opening-veil="veil-soft-left"] .opening-ja {
+      text-shadow: 0 2px 16px rgba(10, 18, 32, 0.44), 0 1px 3px rgba(10, 18, 32, 0.34);
+    }
+
+    /* ③ 全体にうっすら透明ベール（軽め） */
+    html[data-theme][data-opening-veil="veil-whisper"] #opening::before,
+    html[data-opening-veil="veil-whisper"] #opening::before {
+      background:
+        linear-gradient(90deg, rgba(12, 20, 36, 0.34) 0%, rgba(12, 20, 36, 0.14) 48%, transparent 82%),
+        linear-gradient(180deg, rgba(12, 20, 36, 0.1) 0%, transparent 25%, transparent 78%, rgba(12, 20, 36, 0.28) 100%);
+      opacity: 1;
+    }
+
+    /* ④ ふんわり温かみブライト（お顔側ほんのり明るく＋左側うっすら） */
+    html[data-theme][data-opening-veil="veil-warm-bright"] #opening::before,
+    html[data-opening-veil="veil-warm-bright"] #opening::before {
+      background:
+        linear-gradient(90deg, rgba(14, 20, 32, 0.22) 0%, transparent 44%, rgba(255, 248, 240, 0.1) 100%);
+      opacity: 1;
+    }
+
+    html[data-opening-veil="veil-warm-bright"] .opening-en,
+    html[data-opening-veil="veil-warm-bright"] .opening-ja {
+      text-shadow: 0 2px 16px rgba(10, 18, 32, 0.48), 0 1px 3px rgba(10, 18, 32, 0.36);
+    }
+
+    /* ⑤ 前の暗めベール（比較用） */
+    html[data-theme][data-opening-veil="veil-original"] #opening::before,
+    html[data-opening-veil="veil-original"] #opening::before {
+      background:
+        linear-gradient(90deg, rgba(6, 16, 36, 0.56) 0%, rgba(6, 16, 36, 0.34) 48%, rgba(6, 16, 36, 0.14) 100%),
+        linear-gradient(180deg, rgba(6, 16, 36, 0.24) 0%, transparent 24%, transparent 78%, rgba(8, 24, 58, 0.68) 100%);
+      opacity: 1;
+    }
+
+    #opening > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* オープニング高さ切替：3分の2サイズ（two-thirds）＋PC縦長3パターン */
+    html[data-opening-height="two-thirds"] #opening {
+      min-height: 67vh;
+      padding: calc(var(--header-height) + 64px) 0 42px;
+      transition: background-position 0.32s ease, min-height 0.28s ease;
+    }
+
+    html[data-opening-height="pc-75"] #opening {
+      min-height: 75vh;
+      padding: calc(var(--header-height) + 74px) 0 42px;
+      transition: background-position 0.32s ease, min-height 0.28s ease;
+    }
+
+    html[data-opening-height="pc-82"] #opening {
+      min-height: 82vh;
+      padding: calc(var(--header-height) + 84px) 0 42px;
+      transition: background-position 0.32s ease, min-height 0.28s ease;
+    }
+
+    html[data-opening-height="pc-90"] #opening {
+      min-height: 90vh;
+      padding: calc(var(--header-height) + 96px) 0 44px;
+      transition: background-position 0.32s ease, min-height 0.28s ease;
+    }
+
+    /* Chrome・横長PC画面での見え方調整 (案A: 横長ワイド / 案B: 縦横比キープ) */
+    html[data-opening-fit="fit-wide"] #opening {
+      background-image: url("opening-bg-wide.jpg?v=2");
+    }
+
+    html[data-opening-fit="fit-tall"] #opening {
+      background-image: url("opening-bg.jpg?v=5");
+    }
+
+    @media (min-width: 721px) {
+      html[data-opening-fit="fit-tall"][data-opening-height="two-thirds"] #opening {
+        min-height: max(67vh, min(44vw, 680px));
+      }
+    }
+
+    /* オープニング背景写真の縦位置バリエーション（セーター側〜頭側まで比較） */
+    html[data-opening-height][data-opening-pos="pos-100"] #opening,
+    html[data-opening-pos="pos-100"] #opening { background-position: center 100%; }
+    html[data-opening-height][data-opening-pos="pos-82"] #opening,
+    html[data-opening-pos="pos-82"] #opening { background-position: center 82%; }
+    html[data-opening-height][data-opening-pos="pos-66"] #opening,
+    html[data-opening-pos="pos-66"] #opening { background-position: center 66%; }
+    html[data-opening-height][data-opening-pos="pos-52"] #opening,
+    html[data-opening-pos="pos-52"] #opening { background-position: center 52%; }
+    html[data-opening-height][data-opening-pos="pos-36"] #opening,
+    html[data-opening-pos="pos-36"] #opening { background-position: center 36%; }
+    html[data-opening-height][data-opening-pos="pos-24"] #opening,
+    html[data-opening-pos="pos-24"] #opening { background-position: center 24%; }
+    html[data-opening-height][data-opening-pos="pos-15"] #opening,
+    html[data-opening-pos="pos-15"] #opening { background-position: center 15%; }
+    html[data-opening-height][data-opening-pos="pos-6"] #opening,
+    html[data-opening-pos="pos-6"] #opening { background-position: center 6%; }
+    html[data-opening-height][data-opening-pos="pos-0"] #opening,
+    html[data-opening-pos="pos-0"] #opening { background-position: center 0%; }
+
+    /* オープニング高さ切替：半分サイズ（half） */
+    html[data-opening-height="half"] #opening {
+      min-height: 48vh;
+      padding: calc(var(--header-height) + 30px) 0 42px;
+    }
+
+    .opening-inner {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 3.2% 0 7.2%;
+    }
+
+    .opening-copy-wrap {
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .opening-en {
+      font-family: var(--font-en);
+      font-size: clamp(1.35rem, 3vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.85;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin: 0 0 22px;
+      text-align: left;
+      color: #ffffff;
+      text-shadow: 0 2px 18px rgba(4, 16, 48, 0.32);
+    }
+
+    .opening-en__line {
+      display: block;
+    }
+
+    .opening-en__line:nth-child(2) {
+      padding-left: clamp(2.1rem, 6.5vw, 5.2rem);
+    }
+
+    .opening-ja {
+      font-family: var(--font-ja);
+      font-size: clamp(0.84rem, 1.35vw, 1.12rem);
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      line-height: 2;
+      margin: 0;
+      padding-left: 0.34em;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 2px 14px rgba(4, 16, 48, 0.3);
+    }
+
+    /* オープニング表現バリエーション (6パターン) */
+    html[data-opening^="ja-"] .opening-en {
+      display: none;
+    }
+
+    html[data-opening^="ja-"] .opening-ja {
+      font-size: clamp(1.25rem, 2.6vw, 2.35rem);
+      letter-spacing: 0.2em;
+      line-height: 1.9;
+      text-align: left;
+    }
+
+    /* 1) 繊細ペン手書き・日本語のみ (Zen Kurenaido) */
+    html[data-opening="ja-kurenaido"] .opening-ja {
+      font-family: 'Zen Kurenaido', sans-serif;
+      font-size: clamp(1.32rem, 2.8vw, 2.5rem);
+      letter-spacing: 0.22em;
+    }
+
+    /* 2) 上品硬筆手書き・日本語のみ (Klee One) */
+    html[data-opening="ja-klee"] .opening-ja {
+      font-family: 'Klee One', cursive, serif;
+      font-size: clamp(1.22rem, 2.5vw, 2.25rem);
+      letter-spacing: 0.24em;
+    }
+
+    /* 3) やわらか細字手書き・日本語のみ (Yomogi) */
+    html[data-opening="ja-yomogi"] .opening-ja {
+      font-family: 'Yomogi', cursive, sans-serif;
+      font-size: clamp(1.28rem, 2.7vw, 2.4rem);
+      letter-spacing: 0.2em;
+    }
+
+    /* 4) 筆文字アート・日本語のみ (Yuji Syuku) */
+    html[data-opening="ja-yuji"] .opening-ja {
+      font-family: 'Yuji Syuku', serif;
+      font-size: clamp(1.32rem, 2.8vw, 2.55rem);
+      letter-spacing: 0.22em;
+    }
+
+    /* 5) 流れる英語サイン筆記体バリエーション（つながりを保ったまま1字1字ゆっくり浮かび上がる） */
+    html[data-opening^="en-brush-"] .opening-en {
+      text-transform: none;
+      letter-spacing: 0.03em;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .char-brush {
+      display: inline;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    .char-brush.is-shown {
+      opacity: 1;
+    }
+
+    html[data-opening^="en-brush-"] .opening-ja {
+      font-family: 'Zen Kurenaido', var(--font-ja);
+      font-size: clamp(0.9rem, 1.45vw, 1.2rem);
+      letter-spacing: 0.28em;
+    }
+
+    /* 5-000) Eyesome Script（ローカルOTFフォント） */
+    html[data-opening="en-brush-eyesome"] .opening-en {
+      font-family: 'Eyesome Script', cursive;
+      font-size: clamp(2.4rem, 5.4vw, 4.8rem);
+      line-height: 1.28;
+      letter-spacing: 0.02em;
+    }
+
+    /* 5-00a) 縦長細身サインペン (Kristi — 画像の縦長シルエットに近い細ペン) */
+    html[data-opening="en-brush-kristi"] .opening-en {
+      font-family: 'Kristi', cursive;
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      line-height: 1.16;
+      letter-spacing: 0.04em;
+    }
+
+    /* 5-00b) 細身モノライン流れ文字 (Sacramento — 均等な細線の洗練筆記体) */
+    html[data-opening="en-brush-sacramento"] .opening-en {
+      font-family: 'Sacramento', cursive;
+      font-size: clamp(2.25rem, 5.1vw, 4.5rem);
+      line-height: 1.3;
+      letter-spacing: 0.03em;
+    }
+
+    /* 5-00c) 軽やか手書き流れ文字 (Moon Dance — 自然で優しい細筆流れ) */
+    html[data-opening="en-brush-moondance"] .opening-en {
+      font-family: 'Moon Dance', cursive;
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 1.28;
+      letter-spacing: 0.03em;
+    }
+
+    /* 5-00d) 繊細細ペンサイン (La Belle Aurore — さらさら細ペン手書き) */
+    html[data-opening="en-brush-labelle"] .opening-en {
+      font-family: 'La Belle Aurore', cursive;
+      font-size: clamp(1.85rem, 4.2vw, 3.6rem);
+      line-height: 1.48;
+      letter-spacing: 0.04em;
+    }
+
+    /* 5-0a) 細筆エレガントサイン (Water Brush — 細身で繊細な筆の流れ) */
+    html[data-opening="en-brush-water"] .opening-en {
+      font-family: 'Water Brush', cursive;
+      font-size: clamp(2.15rem, 5vw, 4.4rem);
+      line-height: 1.28;
+    }
+
+    /* 5-0b) 細身サイン筆記体 (Comforter — Comforter Brush の細いエレガント版) */
+    html[data-opening="en-brush-comforter-thin"] .opening-en {
+      font-family: 'Comforter', cursive;
+      font-size: clamp(2.35rem, 5.4vw, 4.8rem);
+      line-height: 1.22;
+    }
+
+    /* 5-0c) 繊細モダンサイン (Ms Madi — 細身で洗練された流れる筆記体) */
+    html[data-opening="en-brush-msmadi"] .opening-en {
+      font-family: 'Ms Madi', cursive;
+      font-size: clamp(2.25rem, 5.1vw, 4.5rem);
+      line-height: 1.26;
+    }
+
+    /* 5-0d) 極細エレガント流れ文字 (Whisper — 繊細で上品なサイン体) */
+    html[data-opening="en-brush-whisper"] .opening-en {
+      font-family: 'Whisper', cursive;
+      font-size: clamp(2.45rem, 5.6vw, 4.9rem);
+      line-height: 1.18;
+    }
+
+    /* 5-a) 筆かすれサイン筆記体 (Comforter Brush — 力強いドライブラシ) */
+    html[data-opening="en-brush-comforter"] .opening-en {
+      font-family: 'Comforter Brush', cursive;
+      font-size: clamp(2.2rem, 5.2vw, 4.6rem);
+      line-height: 1.28;
+    }
+
+    /* 5-b) 伸びやか流麗サイン (WindSong — 優雅な長い払い) */
+    html[data-opening="en-brush-windsong"] .opening-en {
+      font-family: 'WindSong', cursive;
+      font-size: clamp(1.85rem, 4.2vw, 3.7rem);
+      line-height: 1.52;
+    }
+
+    /* 5-c) 縦長シャープ筆記体 (Qwigley — 細身で勢いのある縦長サイン) */
+    html[data-opening="en-brush-qwigley"] .opening-en {
+      font-family: 'Qwigley', cursive;
+      font-size: clamp(2.5rem, 5.8vw, 5.1rem);
+      line-height: 1.18;
+    }
+
+    /* 5-d) 王道エレガント筆記体 (Alex Brush — 読みやすく滑らか) */
+    html[data-opening="en-brush-alex"] .opening-en {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2rem, 4.6vw, 4.1rem);
+      line-height: 1.38;
+    }
+
+    /* 5-e) カジュアル筆記体・英語＋日本語 (Caveat / Zen Kurenaido) */
+    html[data-opening="en-ja-script"] .opening-en {
+      font-family: 'Caveat', cursive;
+      text-transform: none;
+      font-size: clamp(1.75rem, 3.8vw, 3.4rem);
+      letter-spacing: 0.06em;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    html[data-opening="en-ja-script"] .opening-ja {
+      font-family: 'Zen Kurenaido', sans-serif;
+      font-size: clamp(0.98rem, 1.6vw, 1.35rem);
+      letter-spacing: 0.26em;
+    }
+
+    /* 6) 英日スタイリッシュ (en-ja-classic) -> base .opening-en / .opening-ja */
+
+    .char-reveal {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(7px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .char-reveal.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .char-space {
+      display: inline-block;
+      width: 0.42em;
+    }
+
+    .char-fullspace {
+      display: inline-block;
+      width: 0.95em;
+    }
+
+    @media (max-width: 720px) {
+      #opening {
+        min-height: 100vh;
+        min-height: 100svh;
+        align-items: flex-end;
+        padding: calc(var(--header-height) + 36px) 0 12px;
+        background-position: 81% 0%;
+      }
+
+      html[data-opening-height="two-thirds"] #opening,
+      html[data-opening-height^="pc-"] #opening {
+        min-height: 46vh;
+        padding: calc(var(--header-height) + 24px) 0 7px;
+      }
+
+      html[data-opening-height][data-opening-pos="pos-100"] #opening { background-position: 82% 100%; }
+      html[data-opening-height][data-opening-pos="pos-82"] #opening { background-position: 82% 82%; }
+      html[data-opening-height][data-opening-pos="pos-66"] #opening { background-position: 82% 66%; }
+      html[data-opening-height][data-opening-pos="pos-52"] #opening { background-position: 82% 52%; }
+      html[data-opening-height][data-opening-pos="pos-36"] #opening { background-position: 82% 36%; }
+      html[data-opening-height][data-opening-pos="pos-24"] #opening { background-position: 82% 24%; }
+      html[data-opening-height][data-opening-pos="pos-15"] #opening { background-position: 82% 15%; }
+      html[data-opening-height][data-opening-pos="pos-6"] #opening { background-position: 82% 6%; }
+      html[data-opening-height][data-opening-pos="pos-0"] #opening { background-position: 82% 0%; }
+
+      html[data-opening-fit="fit-wide"][data-opening-height][data-opening-pos="pos-100"] #opening { background-position: 92% 100%; }
+      html[data-opening-fit="fit-wide"][data-opening-height][data-opening-pos="pos-82"] #opening { background-position: 92% 82%; }
+      html[data-opening-fit="fit-wide"][data-opening-height][data-opening-pos="pos-66"] #opening { background-position: 92% 66%; }
+      html[data-opening-fit="fit-wide"][data-opening-height][data-opening-pos="pos-52"] #opening { background-position: 92% 52%; }
+      html[data-opening-fit="fit-wide"][data-opening-height][data-opening-pos="pos-36"] #opening { background-position: 92% 36%; }
+      html[data-opening-fit="fit-wide"][data-opening-height][data-opening-pos="pos-24"] #opening { background-position: 92% 24%; }
+      html[data-opening-fit="fit-wide"][data-opening-height][data-opening-pos="pos-15"] #opening { background-position: 92% 15%; }
+      html[data-opening-fit="fit-wide"][data-opening-height][data-opening-pos="pos-6"] #opening { background-position: 92% 6%; }
+      html[data-opening-fit="fit-wide"][data-opening-height][data-opening-pos="pos-0"] #opening { background-position: 92% 0%; }
+
+      html[data-opening-zoom^="out-"][data-opening-height][data-opening-pos="pos-100"] #opening { background-position: 82% 100%; }
+      html[data-opening-zoom^="out-"][data-opening-height][data-opening-pos="pos-82"] #opening { background-position: 82% 82%; }
+      html[data-opening-zoom^="out-"][data-opening-height][data-opening-pos="pos-66"] #opening { background-position: 82% 66%; }
+      html[data-opening-zoom^="out-"][data-opening-height][data-opening-pos="pos-52"] #opening { background-position: 82% 52%; }
+      html[data-opening-zoom^="out-"][data-opening-height][data-opening-pos="pos-36"] #opening { background-position: 82% 36%; }
+      html[data-opening-zoom^="out-"][data-opening-height][data-opening-pos="pos-24"] #opening { background-position: 82% 24%; }
+      html[data-opening-zoom^="out-"][data-opening-height][data-opening-pos="pos-15"] #opening { background-position: 82% 15%; }
+      html[data-opening-zoom^="out-"][data-opening-height][data-opening-pos="pos-6"] #opening { background-position: 82% 6%; }
+      html[data-opening-zoom^="out-"][data-opening-height][data-opening-pos="pos-0"] #opening { background-position: 82% 0%; }
+
+      /* スマホ専用：#3 ゆったり引き（68%・胸元まで）を下にずらし、頭が全部きれいに収まる位置＆右寄りに固定 */
+      html[data-opening-fit][data-opening-zoom][data-opening-height][data-opening-pos] #opening,
+      html[data-opening-zoom] #opening,
+      #opening {
+        background-image: url("opening-bg-out3-sp.jpg?v=2");
+        background-position: 81% 0%;
+      }
+
+      html[data-opening-fit][data-opening-zoom][data-opening-height][data-opening-pos] #opening::after,
+      html[data-opening-zoom] #opening::after,
+      #opening::after {
+        background-image: url("opening-bg-out3-sp.jpg?v=2");
+        background-position: 81% 0%;
+        transform: scale(1);
+        transform-origin: 81% 42%;
+      }
+
+      html[data-opening-height="half"] #opening {
+        min-height: 40vh;
+        padding: calc(var(--header-height) + 24px) 0 7px;
+      }
+
+      .opening-inner {
+        padding: 0 16px;
+      }
+
+      .opening-en {
+        font-size: 0.96rem;
+        line-height: 1.85;
+        letter-spacing: 0.12em;
+        margin-bottom: 10px;
+      }
+
+      .opening-en__line:nth-child(2) {
+        padding-left: 1.5rem;
+      }
+
+      .opening-ja,
+      html[data-opening^="en-brush-"] .opening-ja,
+      html[data-opening="en-ja-script"] .opening-ja,
+      html[data-opening="en-ja-classic"] .opening-ja {
+        font-size: clamp(0.58rem, 2.55vw, 0.68rem);
+        letter-spacing: 0.06em;
+        line-height: 1.45;
+        padding-left: 0.06em;
+        white-space: nowrap;
+      }
+
+      html[data-opening^="ja-"] .opening-ja {
+        font-size: clamp(0.66rem, 2.9vw, 0.82rem);
+        letter-spacing: 0.05em;
+        line-height: 1.8;
+        white-space: nowrap;
+      }
+
+      .opening-ja .char-fullspace {
+        width: 0.55em;
+      }
+
+      html[data-opening="en-brush-eyesome"] .opening-en {
+        font-size: 1.52rem;
+        line-height: 1.16;
+        margin-bottom: 4px;
+      }
+
+      html[data-opening="en-brush-kristi"] .opening-en {
+        font-size: 2.35rem;
+        line-height: 1.14;
+      }
+
+      html[data-opening="en-brush-sacramento"] .opening-en {
+        font-size: 2.05rem;
+        line-height: 1.28;
+      }
+
+      html[data-opening="en-brush-moondance"] .opening-en {
+        font-size: 2rem;
+        line-height: 1.26;
+      }
+
+      html[data-opening="en-brush-labelle"] .opening-en {
+        font-size: 1.65rem;
+        line-height: 1.45;
+      }
+
+      html[data-opening="en-brush-water"] .opening-en {
+        font-size: 2rem;
+        line-height: 1.26;
+      }
+
+      html[data-opening="en-brush-comforter-thin"] .opening-en {
+        font-size: 2.15rem;
+        line-height: 1.22;
+      }
+
+      html[data-opening="en-brush-msmadi"] .opening-en {
+        font-size: 2.05rem;
+        line-height: 1.24;
+      }
+
+      html[data-opening="en-brush-whisper"] .opening-en {
+        font-size: 2.25rem;
+        line-height: 1.18;
+      }
+
+      html[data-opening="en-brush-comforter"] .opening-en {
+        font-size: 2.05rem;
+        line-height: 1.25;
+      }
+
+      html[data-opening="en-brush-windsong"] .opening-en {
+        font-size: 1.65rem;
+        line-height: 1.5;
+      }
+
+      html[data-opening="en-brush-qwigley"] .opening-en {
+        font-size: 2.25rem;
+        line-height: 1.18;
+      }
+
+      html[data-opening="en-brush-alex"] .opening-en {
+        font-size: 1.85rem;
+        line-height: 1.35;
+      }
+
+      html[data-opening="en-ja-script"] .opening-en {
+        font-size: 1.55rem;
+        line-height: 1.4;
+      }
+    }
+
+    /* =========================================
        1. HERO SECTION (VOICE PROGRAMS)
     ========================================= */
     #hero {
-      padding-top: calc(var(--header-height) + 32px);
-      padding-bottom: 24px;
+      padding-top: 68px;
+      padding-bottom: 36px;
       position: relative;
     }
 
@@ -560,6 +1187,105 @@
       transition: transform 0.6s ease;
     }
 
+    .hero-stage__bg.is-zoom-portrait {
+      transform: scale(1.4);
+      transform-origin: 68% 3%;
+    }
+
+    /* #01 フルナレーション専用：右配置 2027 筆記体カバー文字（Eyesome Script） */
+    .hero-cover-script {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      display: none;
+      color: #ffffff;
+      font-family: 'Eyesome Script', 'Alex Brush', cursive;
+      font-weight: 400;
+      text-shadow: 0 2px 18px rgba(6, 18, 42, 0.45), 0 1px 4px rgba(6, 18, 42, 0.32);
+    }
+
+    .hero-stage.is-winter-cover .hero-cover-script {
+      display: block;
+    }
+
+    .hero-cover-script__stack {
+      position: absolute;
+      right: 7.8%;
+      top: 47%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.08;
+    }
+
+    .hero-cover-script__name {
+      font-size: clamp(1.6rem, 3.8vw, 3.65rem);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .hero-cover-script__year {
+      font-size: clamp(1.2rem, 2.6vw, 2.55rem);
+      margin: 0.24em 0 0.16em;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-cover-script__sample {
+      font-size: clamp(1.65rem, 3.9vw, 3.75rem);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* #01 カバー文字フォント切替（Soul Adventures 風・縦長細身スクリプト 7種） */
+    html[data-cover-font="cover-kristi"] .hero-cover-script {
+      font-family: 'Kristi', cursive;
+    }
+    html[data-cover-font="cover-kristi"] .hero-cover-script__name { font-size: clamp(2.2rem, 5.2vw, 4.95rem); }
+    html[data-cover-font="cover-kristi"] .hero-cover-script__year { font-size: clamp(1.45rem, 3.3vw, 3.2rem); margin: 0.16em 0 0.1em; }
+    html[data-cover-font="cover-kristi"] .hero-cover-script__sample { font-size: clamp(2.25rem, 5.4vw, 5.1rem); }
+
+    html[data-cover-font="cover-whisper"] .hero-cover-script {
+      font-family: 'Whisper', cursive;
+    }
+    html[data-cover-font="cover-whisper"] .hero-cover-script__name { font-size: clamp(1.95rem, 4.6vw, 4.4rem); }
+    html[data-cover-font="cover-whisper"] .hero-cover-script__year { font-size: clamp(1.35rem, 3vw, 2.95rem); margin: 0.18em 0 0.12em; }
+    html[data-cover-font="cover-whisper"] .hero-cover-script__sample { font-size: clamp(2rem, 4.8vw, 4.55rem); }
+
+    html[data-cover-font="cover-msmadi"] .hero-cover-script {
+      font-family: 'Ms Madi', cursive;
+    }
+    html[data-cover-font="cover-msmadi"] .hero-cover-script__name { font-size: clamp(1.85rem, 4.4vw, 4.2rem); }
+    html[data-cover-font="cover-msmadi"] .hero-cover-script__year { font-size: clamp(1.3rem, 2.9vw, 2.85rem); margin: 0.2em 0 0.14em; }
+    html[data-cover-font="cover-msmadi"] .hero-cover-script__sample { font-size: clamp(1.9rem, 4.5vw, 4.35rem); }
+
+    html[data-cover-font="cover-qwigley"] .hero-cover-script {
+      font-family: 'Qwigley', cursive;
+    }
+    html[data-cover-font="cover-qwigley"] .hero-cover-script__name { font-size: clamp(2.1rem, 5vw, 4.75rem); }
+    html[data-cover-font="cover-qwigley"] .hero-cover-script__year { font-size: clamp(1.4rem, 3.2vw, 3.1rem); margin: 0.14em 0 0.08em; }
+    html[data-cover-font="cover-qwigley"] .hero-cover-script__sample { font-size: clamp(2.15rem, 5.1vw, 4.85rem); }
+
+    html[data-cover-font="cover-sacramento"] .hero-cover-script {
+      font-family: 'Sacramento', cursive;
+    }
+    html[data-cover-font="cover-sacramento"] .hero-cover-script__name { font-size: clamp(1.75rem, 4.2vw, 4rem); }
+    html[data-cover-font="cover-sacramento"] .hero-cover-script__year { font-size: clamp(1.25rem, 2.8vw, 2.7rem); margin: 0.2em 0 0.14em; }
+    html[data-cover-font="cover-sacramento"] .hero-cover-script__sample { font-size: clamp(1.8rem, 4.3vw, 4.1rem); }
+
+    html[data-cover-font="cover-moondance"] .hero-cover-script {
+      font-family: 'Moon Dance', cursive;
+    }
+    html[data-cover-font="cover-moondance"] .hero-cover-script__name { font-size: clamp(1.8rem, 4.3vw, 4.1rem); }
+    html[data-cover-font="cover-moondance"] .hero-cover-script__year { font-size: clamp(1.25rem, 2.8vw, 2.75rem); margin: 0.2em 0 0.14em; }
+    html[data-cover-font="cover-moondance"] .hero-cover-script__sample { font-size: clamp(1.85rem, 4.4vw, 4.2rem); }
+
+    html[data-cover-font="cover-eyesome"] .hero-cover-script {
+      font-family: 'Eyesome Script', 'Alex Brush', cursive;
+    }
+
     .hero-stage__video {
       width: 100%;
       height: 100%;
@@ -577,10 +1303,26 @@
       display: block;
     }
 
+    .hero-stage.is-coming-soon .hero-play-btn,
+    .hero-stage.is-coming-soon .hero-bottom-bar {
+      display: none !important;
+    }
+
+    .hero-pill.is-coming-soon .hero-pill__label {
+      font-family: var(--font-en);
+      letter-spacing: 0.12em;
+      font-size: 0.82rem;
+      opacity: 0.82;
+    }
+
+    .hero-pill.is-coming-soon.is-active .hero-pill__label {
+      opacity: 1;
+    }
+
     .hero-audio-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.68) 100%);
+      background: none;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -652,22 +1394,29 @@
     .hero-bottom-info {
       display: flex;
       align-items: flex-end;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 16px;
       flex-wrap: wrap;
+    }
+
+    .hero-bottom-info > div,
+    .hero-bottom-title,
+    .hero-bottom-sub {
+      display: none !important;
     }
 
     .hero-bottom-title {
       font-size: clamp(1.05rem, 1.8vw, 1.35rem);
       font-weight: 500;
       margin: 0;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.62), 0 1px 3px rgba(0, 0, 0, 0.45);
     }
 
     .hero-bottom-sub {
       font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.9);
       margin: 2px 0 0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
     }
 
     .hero-time {
@@ -675,15 +1424,17 @@
       font-size: 0.8rem;
       color: var(--color-lime);
       letter-spacing: 0.05em;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
     }
 
     .hero-progress {
       width: 100%;
       height: 6px;
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.34);
       border-radius: 9999px;
       overflow: hidden;
       cursor: pointer;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
     }
 
     .hero-progress__fill {
@@ -749,6 +1500,23 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-pill.is-active::after {
+      content: "▶";
+      font-size: 0.66rem;
+      opacity: 0.85;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .hero-pill.is-playing::after {
+      content: "❚❚";
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      opacity: 0.95;
     }
 
     /* =========================================
@@ -837,7 +1605,7 @@
       position: relative;
       border-radius: var(--radius-item);
       overflow: hidden;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 5 / 4;
       background: #0c0f18;
       border: 2px solid transparent;
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
@@ -859,6 +1627,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
       display: block;
     }
 
@@ -1046,10 +1815,21 @@
     }
 
     .profile-bio {
-      font-size: 0.98rem;
-      line-height: 1.9;
+      font-size: 0.96rem;
+      line-height: 1.95;
       margin: 0;
       color: #222;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      line-break: strict;
+    }
+
+    .profile-bio p {
+      margin: 0 0 16px;
+    }
+
+    .profile-bio p:last-child {
+      margin-bottom: 0;
     }
 
     .profile-sns {
@@ -1110,102 +1890,325 @@
     }
 
     /* =========================================
-       6. CONTACT SECTION
+       6. CONTACT SECTION (3 DESIGN PATTERNS)
     ========================================= */
     #contact {
       padding-top: 84px;
       padding-bottom: 84px;
     }
 
-    .contact-heading {
-      font-family: var(--font-en);
-      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      text-align: center;
-      color: var(--color-white);
-      margin: 0 0 32px;
+    .contact-card {
+      width: 100%;
+      margin: 0 auto;
+      border-radius: var(--radius-card);
+      padding: 58px 56px;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .contact-card {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--color-white);
-      border-radius: var(--radius-card);
-      padding: 48px 56px;
-      box-shadow: 0 18px 50px rgba(0, 17, 75, 0.14);
+    .contact-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .contact-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .contact-icon svg {
+      width: 21px;
+      height: 21px;
     }
 
     .contact-lead {
-      text-align: center;
       font-size: 0.96rem;
-      margin: 0 0 32px;
-      color: #222;
+      line-height: 1.9;
+      margin: 0;
     }
 
-    .contact-field {
-      margin-bottom: 20px;
+    .contact-sub-note {
+      display: none;
+      font-size: 0.84rem;
+      line-height: 1.8;
+      margin: 0;
+      opacity: 0.78;
     }
 
-    .contact-label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 8px;
-      color: #333;
+    .contact-email-display {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: clamp(1.08rem, 2.3vw, 1.62rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      padding: 6px 2px;
+      word-break: break-all;
+      transition: opacity 0.25s ease;
     }
 
-    .contact-box {
+    .contact-email-display:hover {
+      opacity: 0.78;
+    }
+
+    .contact-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      gap: 14px;
       flex-wrap: wrap;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.032);
-      border: 1px solid rgba(0, 0, 0, 0.1);
+      margin-top: 10px;
     }
 
-    .contact-link {
-      font-family: var(--font-en);
-      font-size: 0.98rem;
+    .contact-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 240px;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      font-size: 0.92rem;
       font-weight: 500;
-      color: var(--color-lime-text);
-      word-break: break-all;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
     }
 
-    .contact-link:hover {
-      text-decoration: underline;
+    .contact-primary-btn:hover {
+      transform: translateY(-2px);
     }
 
     .copy-btn {
-      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 22px;
       border-radius: 9999px;
-      border: 1px solid rgba(0, 0, 0, 0.18);
-      background: var(--color-white);
       font-family: var(--font-ja);
-      font-size: 0.78rem;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
     }
 
     .copy-btn:hover {
-      background: var(--color-lime-text);
-      border-color: var(--color-lime-text);
-      color: var(--color-white);
+      transform: translateY(-1px);
     }
 
-    .contact-sns-links {
-      display: flex;
+    /* パターン1: 星空ブルー・シネマティックカード (starlight-card) */
+    html[data-contact="starlight-card"] .contact-card {
+      background:
+        radial-gradient(1.2px 1.2px at 14% 24%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 84% 28%, rgba(235, 245, 255, 0.65) 0%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 26% 78%, rgba(255, 255, 255, 0.65) 0%, transparent 100%),
+        radial-gradient(1.1px 1.1px at 76% 74%, rgba(220, 238, 255, 0.6) 0%, transparent 100%),
+        radial-gradient(ellipse 64% 58% at 22% 18%, rgba(45, 110, 188, 0.42) 0%, transparent 65%),
+        linear-gradient(135deg, #0b234a 0%, #143f7a 52%, #0c2754 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: 0 20px 54px rgba(10, 30, 68, 0.26) !important;
+      color: #ffffff;
+    }
+
+    html[data-contact="starlight-card"] .contact-icon {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #e6f2ff;
+    }
+
+    html[data-contact="starlight-card"] .contact-lead {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    html[data-contact="starlight-card"] .contact-email-display {
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+      padding-bottom: 10px;
+    }
+
+    html[data-contact="starlight-card"] .contact-primary-btn {
+      background: linear-gradient(135deg, #ffffff 0%, #e4f1ff 55%, #c5dcff 100%);
+      color: #0d2f63;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 8px 24px rgba(6, 20, 48, 0.32);
+    }
+
+    html[data-contact="starlight-card"] .contact-primary-btn:hover {
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.98), 0 12px 28px rgba(200, 226, 255, 0.38);
+    }
+
+    html[data-contact="starlight-card"] .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+    }
+
+    html[data-contact="starlight-card"] .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    /* パターン2: 招待状・ミニマル白カード (letter-minimal) */
+    html[data-contact="letter-minimal"] .contact-card {
+      max-width: 820px;
+      background: #ffffff;
+      border: 1px solid rgba(14, 49, 104, 0.16);
+      box-shadow: 0 16px 46px rgba(12, 43, 89, 0.08);
+      position: relative;
+      color: #0f2442;
+    }
+
+    html[data-contact="letter-minimal"] .contact-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: calc(var(--radius-card) - 10px);
+      border: 1px solid rgba(14, 49, 104, 0.08);
+      pointer-events: none;
+    }
+
+    html[data-contact="letter-minimal"] .contact-icon {
+      background: #f2f6fc;
+      border: 1px solid rgba(14, 49, 104, 0.16);
+      color: #164c8c;
+    }
+
+    html[data-contact="letter-minimal"] .contact-lead {
+      color: rgba(15, 36, 66, 0.78);
+    }
+
+    html[data-contact="letter-minimal"] .contact-email-display {
+      color: #0e3168;
+      border-bottom: 1px solid rgba(22, 76, 140, 0.24);
+      padding-bottom: 10px;
+    }
+
+    html[data-contact="letter-minimal"] .contact-primary-btn {
+      background: linear-gradient(135deg, #0d2b57 0%, #1d5aa0 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(13, 43, 87, 0.22);
+    }
+
+    html[data-contact="letter-minimal"] .copy-btn {
+      background: #f5f8fd;
+      border: 1px solid rgba(14, 49, 104, 0.22);
+      color: #0e3168;
+    }
+
+    html[data-contact="letter-minimal"] .copy-btn:hover {
+      background: #0e3168;
+      border-color: #0e3168;
+      color: #ffffff;
+    }
+
+    /* パターン3: スタジオ風・2カラム (studio-split) */
+    html[data-contact="studio-split"] .contact-card {
+      background: #ffffff;
+      border: 1px solid rgba(14, 49, 104, 0.12);
+      box-shadow: 0 14px 42px rgba(12, 43, 89, 0.07);
+      padding: 50px 54px;
+      color: #0f2442;
+    }
+
+    html[data-contact="studio-split"] .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
+      text-align: left;
+      gap: 24px 48px;
     }
 
-    .contact-cta-wrap {
-      margin-top: 30px;
-      text-align: center;
+    html[data-contact="studio-split"] .contact-icon {
+      display: none;
+    }
+
+    html[data-contact="studio-split"] .contact-copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    html[data-contact="studio-split"] .contact-lead {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: #0e3168;
+    }
+
+    html[data-contact="studio-split"] .contact-sub-note {
+      display: block;
+      color: rgba(15, 36, 66, 0.68);
+    }
+
+    html[data-contact="studio-split"] .contact-action-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    html[data-contact="studio-split"] .contact-email-display {
+      color: #0e3168;
+      font-size: clamp(1rem, 1.7vw, 1.28rem);
+      border-bottom: 1px solid rgba(22, 76, 140, 0.25);
+      padding-bottom: 6px;
+    }
+
+    html[data-contact="studio-split"] .contact-actions {
+      justify-content: flex-end;
+      margin-top: 2px;
+    }
+
+    html[data-contact="studio-split"] .contact-primary-btn {
+      min-width: 210px;
+      background: linear-gradient(135deg, #0d2b57 0%, #1d5aa0 100%);
+      color: #ffffff;
+    }
+
+    html[data-contact="studio-split"] .copy-btn {
+      background: #f5f8fd;
+      border: 1px solid rgba(14, 49, 104, 0.22);
+      color: #0e3168;
+    }
+
+    html[data-contact="studio-split"] .copy-btn:hover {
+      background: #0e3168;
+      border-color: #0e3168;
+      color: #ffffff;
+    }
+
+    @media (max-width: 820px) {
+      html[data-contact="studio-split"] .contact-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      html[data-contact="studio-split"] .contact-action-col {
+        align-items: center;
+      }
+
+      html[data-contact="studio-split"] .contact-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .contact-card,
+      html[data-contact="studio-split"] .contact-card {
+        padding: 36px 22px;
+      }
+
+      .contact-primary-btn,
+      .copy-btn {
+        width: 100%;
+        min-width: 0;
+      }
     }
 
     /* =========================================
@@ -1487,8 +2490,12 @@
       }
 
       .header-actions {
-        gap: 10px;
-        padding: 0 14px;
+        gap: 12px;
+        padding: 0 12px;
+      }
+
+      .header-sns {
+        gap: 12px;
       }
 
       .menu-toggle {
@@ -1524,11 +2531,11 @@
 
       .header-actions {
         gap: 6px;
-        padding: 0 10px 0 4px;
+        padding: 0 6px;
       }
 
       .header-sns {
-        gap: 5px;
+        gap: 6px;
       }
 
       .header-sns-link {
@@ -1581,9 +2588,121 @@
         border-radius: 18px;
       }
 
+      .hero-audio-overlay {
+        padding: 10px 12px;
+      }
+
+      .hero-track-pill {
+        padding: 2px 9px;
+        gap: 5px;
+        font-size: 0.6rem;
+        letter-spacing: 0.04em;
+      }
+
+      .hero-track-pill__num {
+        font-size: 0.58rem;
+      }
+
       .hero-play-btn {
-        width: 56px;
-        height: 56px;
+        width: 42px;
+        height: 42px;
+        top: 46%;
+        border-width: 1.5px;
+      }
+
+      .hero-play-btn svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .hero-nav-btn {
+        width: 30px;
+        height: 30px;
+        top: 46%;
+      }
+
+      .hero-nav-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .hero-nav-btn--prev {
+        left: 6px;
+      }
+
+      .hero-nav-btn--next {
+        right: 6px;
+      }
+
+      .hero-bottom-bar {
+        gap: 5px;
+      }
+
+      .hero-bottom-info {
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        gap: 8px;
+      }
+
+      .hero-bottom-info > div {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .hero-bottom-title {
+        font-size: 0.78rem;
+        line-height: 1.25;
+      }
+
+      .hero-bottom-sub {
+        font-size: 0.58rem;
+        line-height: 1.3;
+        margin-top: 1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hero-time {
+        font-size: 0.6rem;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .hero-progress {
+        height: 4px;
+      }
+
+      .hero-cover-script__stack {
+        right: 11%;
+        top: 46%;
+      }
+
+      html[data-cover-font] .hero-cover-script__name,
+      .hero-cover-script__name {
+        font-size: 1.32rem;
+      }
+
+      html[data-cover-font] .hero-cover-script__year,
+      .hero-cover-script__year {
+        font-size: 0.98rem;
+      }
+
+      html[data-cover-font] .hero-cover-script__sample,
+      .hero-cover-script__sample {
+        font-size: 1.36rem;
+      }
+
+      html[data-cover-font="cover-kristi"] .hero-cover-script__name,
+      html[data-cover-font="cover-kristi"] .hero-cover-script__sample,
+      html[data-cover-font="cover-qwigley"] .hero-cover-script__name,
+      html[data-cover-font="cover-qwigley"] .hero-cover-script__sample {
+        font-size: 1.65rem;
+      }
+
+      html[data-cover-font="cover-kristi"] .hero-cover-script__year,
+      html[data-cover-font="cover-qwigley"] .hero-cover-script__year {
+        font-size: 1.15rem;
       }
 
       .hero-pills {
@@ -1647,8 +2766,223 @@
     }
 
     /* =========================================
-       THEME VARIATIONS (6 BLUE PALETTES)
+       THEME VARIATIONS (9 PALETTES)
     ========================================= */
+
+    /* -2) ホワイト背景 × 星空ブルーバナー (clean-white) */
+    html[data-theme="clean-white"] {
+      --color-black: #0f2442;
+      --color-lime: #184f96;
+      --color-lime-text: #164c8c;
+      --color-blue-deep: #0c2b59;
+      --color-muted: rgba(15, 36, 66, 0.62);
+    }
+
+    html[data-theme="clean-white"] body {
+      background-color: #ffffff;
+    }
+
+    html[data-theme="clean-white"] .bg-mesh {
+      background-color: #ffffff;
+      background-image: linear-gradient(180deg, #ffffff 0%, #f7faff 50%, #ffffff 100%);
+      opacity: 1;
+    }
+
+    html[data-theme="clean-white"] .bg-mesh::after,
+    html[data-theme="clean-white"] .bg-mesh-tint {
+      opacity: 0;
+      background: transparent;
+    }
+
+    /* 上部バナー（ヘッダー）は星空ブルー */
+    html[data-theme="clean-white"] .site-header {
+      background:
+        radial-gradient(1.2px 1.2px at 18% 35%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 46% 65%, rgba(235, 245, 255, 0.65) 0%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 74% 30%, rgba(255, 255, 255, 0.75) 0%, transparent 100%),
+        linear-gradient(90deg, rgba(11, 34, 72, 0.94) 0%, rgba(20, 62, 118, 0.94) 55%, rgba(11, 34, 72, 0.94) 100%);
+      border-bottom-color: rgba(255, 255, 255, 0.28);
+    }
+
+    html[data-theme="clean-white"] .header-logo,
+    html[data-theme="clean-white"] .header-nav {
+      border-right-color: rgba(255, 255, 255, 0.24);
+    }
+
+    html[data-theme="clean-white"] .header-logo__ja {
+      background: linear-gradient(90deg, #ffffff 0%, #e4f0ff 55%, #ccdfff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="clean-white"] .header-nav a:hover,
+    html[data-theme="clean-white"] .header-sns-link:hover {
+      color: #d6e9ff;
+      border-color: #d6e9ff;
+    }
+
+    html[data-theme="clean-white"] .header-nav a::after {
+      background: #d6e9ff;
+    }
+
+    html[data-theme="clean-white"] .sound-toggle:not(.is-off) {
+      background: linear-gradient(135deg, #ffffff 0%, #e6f1ff 55%, #c8dcff 100%);
+      color: #0d2f63;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 0 18px rgba(208, 228, 255, 0.42);
+    }
+
+    html[data-theme="clean-white"] .sound-toggle.is-off {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    /* 白背景上の見出し・テキストを上品な星空ブルーへ */
+    html[data-theme="clean-white"] .hero-top,
+    html[data-theme="clean-white"] .hero-top__en,
+    html[data-theme="clean-white"] .hero-top__ja,
+    html[data-theme="clean-white"] .c-heading,
+    html[data-theme="clean-white"] .c-heading__en,
+    html[data-theme="clean-white"] .c-heading__ja,
+    html[data-theme="clean-white"] .contact-heading {
+      color: #0e3168;
+      text-shadow: none;
+    }
+
+    html[data-theme="clean-white"] .hero-top__ja,
+    html[data-theme="clean-white"] .c-heading__ja {
+      color: rgba(14, 49, 104, 0.78);
+    }
+
+    html[data-theme="clean-white"] .c-heading__line {
+      background: rgba(14, 49, 104, 0.28);
+    }
+
+    html[data-theme="clean-white"][data-heading="editorial"] .c-heading__en {
+      background: linear-gradient(180deg, #0c2b59 0%, #2361ad 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="clean-white"][data-heading="editorial"] .c-heading__line {
+      background: linear-gradient(90deg, transparent 0%, rgba(14, 49, 104, 0.55) 50%, transparent 100%);
+    }
+
+    html[data-theme="clean-white"][data-heading="editorial"] .c-heading__line::after {
+      color: #1a549c;
+      text-shadow: none;
+    }
+
+    html[data-theme="clean-white"][data-heading="glass-pill"] .c-heading::after {
+      background: linear-gradient(90deg, #164c8c 0%, rgba(22, 76, 140, 0.2) 55%, transparent 100%);
+    }
+
+    html[data-theme="clean-white"][data-heading="glass-pill"] .c-heading__ja {
+      background: #f0f5fc;
+      border-color: rgba(22, 76, 140, 0.25);
+      color: #0e3168;
+    }
+
+    /* ヒーローのステージ＆ピル（白背景仕様） */
+    html[data-theme="clean-white"] .hero-stage {
+      border-color: rgba(14, 49, 104, 0.14);
+      box-shadow: 0 18px 46px rgba(12, 43, 89, 0.14);
+    }
+
+    html[data-theme="clean-white"] .hero-nav-btn {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(14, 49, 104, 0.25);
+      color: #0e3168;
+      box-shadow: 0 6px 18px rgba(12, 43, 89, 0.14);
+    }
+
+    html[data-theme="clean-white"] .hero-nav-btn:hover {
+      background: #0e3168;
+      color: #ffffff;
+    }
+
+    html[data-theme="clean-white"] .hero-track-pill,
+    html[data-theme="clean-white"] .hero-play-btn {
+      border-color: rgba(235, 245, 255, 0.9);
+      color: #ffffff;
+    }
+
+    html[data-theme="clean-white"] .hero-track-pill__num,
+    html[data-theme="clean-white"] .hero-time {
+      color: #d8ebff;
+    }
+
+    html[data-theme="clean-white"] .hero-progress__fill {
+      background: linear-gradient(90deg, #ffffff 0%, #b8d8ff 100%);
+    }
+
+    html[data-theme="clean-white"] .hero-pill {
+      background: #f5f8fd;
+      border-color: rgba(14, 49, 104, 0.18);
+      color: #0e3168;
+    }
+
+    html[data-theme="clean-white"] .hero-pill:hover,
+    html[data-theme="clean-white"] .hero-pill.is-active {
+      background: linear-gradient(135deg, #0d2b57 0%, #1d5aa0 100%);
+      border-color: #0d2b57;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(13, 43, 87, 0.22);
+    }
+
+    /* 白背景上のカードに上品な境界と柔らかな影 */
+    html[data-theme="clean-white"] .white-card,
+    html[data-theme="clean-white"] .contact-card {
+      background: #ffffff;
+      border: 1px solid rgba(14, 49, 104, 0.1);
+      box-shadow: 0 14px 40px rgba(12, 43, 89, 0.06);
+    }
+
+    html[data-theme="clean-white"] .sample-card:first-child {
+      background: linear-gradient(135deg, rgba(22, 76, 140, 0.06) 0%, rgba(168, 208, 255, 0.14) 100%);
+      border-color: rgba(22, 76, 140, 0.22);
+    }
+
+    html[data-theme="clean-white"] .sample-card__tag {
+      background: linear-gradient(135deg, #103970 0%, #2467b0 100%);
+      color: #ffffff;
+    }
+
+    html[data-theme="clean-white"] .catalog-play-circle {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    html[data-theme="clean-white"] .catalog-num {
+      color: #e4f1ff;
+    }
+
+    html[data-theme="clean-white"] .catalog-item.is-playing {
+      border-color: #164c8c;
+      box-shadow: 0 10px 26px rgba(22, 76, 140, 0.25);
+    }
+
+    html[data-theme="clean-white"] .history-group__title {
+      border-bottom-color: #1c5aa3;
+      color: #0e2f60;
+    }
+
+    html[data-theme="clean-white"] .history-list li::before {
+      color: #2467b0;
+    }
+
+    html[data-theme="clean-white"] .lime-cta {
+      background: linear-gradient(135deg, #103970 0%, #256ab5 100%);
+      color: #ffffff;
+    }
+
+    /* 下部バナー（フッター）も星空ブルー */
+    html[data-theme="clean-white"] .site-footer {
+      background: linear-gradient(90deg, #0b2248 0%, #143e76 55%, #0b2248 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
 
     /* -1) 宮古ブルー・海中の光 (miyako-blue) */
     html[data-theme="miyako-blue"] {
@@ -2559,11 +3893,58 @@
     }
 
     html[data-heading="accent-bar"] .c-heading__row {
+      position: relative;
       flex-direction: column;
       align-items: flex-start;
       gap: 8px;
       padding-left: 22px;
-      border-left: 3px solid var(--color-lime);
+      border-left: none;
+    }
+
+    html[data-heading="accent-bar"] .c-heading__row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      border-radius: 999px;
+      background: var(--color-lime);
+      transition: background 0.25s ease;
+    }
+
+    /* 見出し縦バー カラーバリエーション (6パターン) */
+    html[data-heading="accent-bar"][data-bar-color="bar-sheer-starry"] .c-heading__row::before {
+      background: linear-gradient(180deg, rgba(14, 46, 98, 0.62) 0%, rgba(28, 78, 146, 0.44) 100%);
+    }
+
+    html[data-heading="accent-bar"][data-bar-color="bar-sheer-black"] .c-heading__row::before {
+      background: rgba(16, 18, 24, 0.52);
+    }
+
+    html[data-heading="accent-bar"][data-bar-color="bar-ink-fade"] .c-heading__row::before {
+      background: linear-gradient(180deg, #1a1c22 0%, rgba(16, 18, 24, 0.52) 58%, rgba(16, 18, 24, 0.08) 100%);
+    }
+
+    html[data-heading="accent-bar"][data-bar-color="bar-charcoal"] .c-heading__row::before {
+      background: #1a1c22;
+    }
+
+    html[data-heading="accent-bar"][data-bar-color="bar-smoky-blue"] .c-heading__row::before {
+      background: linear-gradient(180deg, #2f4b6c 0%, #7d96b3 100%);
+    }
+
+    html[data-heading="accent-bar"][data-bar-color="bar-champagne"] .c-heading__row::before {
+      background: linear-gradient(180deg, #968770 0%, #ccc0ab 100%);
+    }
+
+    /* 斜線スラッシュも白背景テーマで見やすく */
+    html[data-theme="sheer-black"][data-heading="split-slash"] .c-heading__line {
+      background: rgba(16, 18, 24, 0.45);
+    }
+
+    html[data-theme="clean-white"][data-heading="split-slash"] .c-heading__line {
+      background: rgba(14, 49, 104, 0.48);
     }
 
     html[data-heading="accent-bar"] .c-heading__en {
@@ -2792,6 +4173,1368 @@
       margin: 0;
       line-height: 1.45;
     }
+
+    /* =========================================
+       HEADER COLOR & OPACITY VARIATIONS
+    ========================================= */
+    html[data-header^="black-"] .site-header,
+    html[data-header="charcoal-92"] .site-header {
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    html[data-header^="black-"] .header-logo,
+    html[data-header^="black-"] .header-nav,
+    html[data-header="charcoal-92"] .header-logo,
+    html[data-header="charcoal-92"] .header-nav {
+      border-right-color: rgba(255, 255, 255, 0.16);
+    }
+
+    html[data-header^="black-"] .header-logo__ja,
+    html[data-header="charcoal-92"] .header-logo__ja {
+      background: linear-gradient(90deg, #ffffff 0%, #f3f4f6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-header^="black-"] .header-logo__en,
+    html[data-header="charcoal-92"] .header-logo__en {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    html[data-header^="black-"] .header-nav a:hover,
+    html[data-header^="black-"] .header-sns-link:hover,
+    html[data-header="charcoal-92"] .header-nav a:hover,
+    html[data-header="charcoal-92"] .header-sns-link:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    html[data-header^="black-"] .header-nav a::after,
+    html[data-header="charcoal-92"] .header-nav a::after {
+      background: #ffffff;
+    }
+
+    html[data-header^="black-"] .sound-toggle:not(.is-off),
+    html[data-header="charcoal-92"] .sound-toggle:not(.is-off) {
+      background: linear-gradient(135deg, #ffffff 0%, #eceef2 100%);
+      color: #111318;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 0 16px rgba(255, 255, 255, 0.25);
+    }
+
+    html[data-header^="black-"] .sound-toggle.is-off,
+    html[data-header="charcoal-92"] .sound-toggle.is-off {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+    }
+
+    /* 1) 漆黒ソリッド 100%（完全不透明） */
+    html[data-theme][data-header="black-100"] .site-header,
+    html[data-header="black-100"] .site-header {
+      background: #0b0c10;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    /* 2) ディープブラック 88%（重厚・わずかに透過） */
+    html[data-theme][data-header="black-88"] .site-header,
+    html[data-header="black-88"] .site-header {
+      background: rgba(12, 13, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* 3) スモークブラック 72%（ほどよい透け感） */
+    html[data-theme][data-header="black-72"] .site-header,
+    html[data-header="black-72"] .site-header {
+      background: rgba(14, 16, 22, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* 4) シアーブラック 52%（軽やかな半透明ガラス） */
+    html[data-theme][data-header="black-52"] .site-header,
+    html[data-header="black-52"] .site-header {
+      background: linear-gradient(90deg, rgba(16, 18, 24, 0.54) 0%, rgba(36, 40, 50, 0.50) 55%, rgba(16, 18, 24, 0.54) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    html[data-theme][data-header="black-52"] .hero-pill:hover,
+    html[data-theme][data-header="black-52"] .hero-pill.is-active {
+      background: linear-gradient(125deg, rgba(14, 16, 22, 0.66) 0%, rgba(44, 48, 58, 0.54) 55%, rgba(84, 90, 104, 0.44) 100%);
+      border-color: rgba(16, 18, 24, 0.46);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 22px rgba(16, 18, 24, 0.16);
+    }
+
+    /* 4b) シアーブラック 42%（ほんのり薄い透け黒・グラデ付き） */
+    html[data-theme][data-header="black-42"] .site-header,
+    html[data-header="black-42"] .site-header {
+      background: linear-gradient(90deg, rgba(16, 18, 24, 0.44) 0%, rgba(38, 42, 52, 0.40) 55%, rgba(16, 18, 24, 0.44) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: rgba(255, 255, 255, 0.24);
+      text-shadow: 0 1px 4px rgba(10, 12, 18, 0.24);
+    }
+
+    html[data-theme][data-header="black-42"] .site-footer {
+      background: linear-gradient(90deg, rgba(16, 18, 24, 0.44) 0%, rgba(38, 42, 52, 0.40) 55%, rgba(16, 18, 24, 0.44) 100%);
+      text-shadow: 0 1px 4px rgba(10, 12, 18, 0.22);
+    }
+
+    html[data-theme][data-header="black-42"] .hero-pill:hover,
+    html[data-theme][data-header="black-42"] .hero-pill.is-active {
+      background: linear-gradient(125deg, rgba(16, 18, 24, 0.58) 0%, rgba(50, 54, 66, 0.44) 55%, rgba(98, 104, 118, 0.36) 100%);
+      border-color: rgba(16, 18, 24, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(16, 18, 24, 0.14);
+    }
+
+    html[data-theme][data-header="black-42"] .floating-top-button {
+      background: linear-gradient(135deg, rgba(16, 18, 24, 0.48) 0%, rgba(62, 68, 80, 0.38) 100%);
+    }
+
+    html[data-theme][data-contact="letter-minimal"][data-header="black-42"] .contact-primary-btn,
+    html[data-theme][data-contact="studio-split"][data-header="black-42"] .contact-primary-btn {
+      background: linear-gradient(125deg, rgba(16, 18, 24, 0.58) 0%, rgba(54, 58, 70, 0.44) 55%, rgba(96, 102, 116, 0.38) 100%);
+    }
+
+    /* 4c) シアーブラック 34%（さらに淡いミストブラック・グラデ付き） */
+    html[data-theme][data-header="black-34"] .site-header,
+    html[data-header="black-34"] .site-header {
+      background: linear-gradient(90deg, rgba(18, 20, 26, 0.36) 0%, rgba(44, 48, 58, 0.32) 55%, rgba(18, 20, 26, 0.36) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: rgba(255, 255, 255, 0.28);
+      text-shadow: 0 1px 5px rgba(10, 12, 18, 0.32);
+    }
+
+    html[data-theme][data-header="black-34"] .site-footer {
+      background: linear-gradient(90deg, rgba(18, 20, 26, 0.36) 0%, rgba(44, 48, 58, 0.32) 55%, rgba(18, 20, 26, 0.36) 100%);
+      text-shadow: 0 1px 4px rgba(10, 12, 18, 0.28);
+    }
+
+    html[data-theme][data-header="black-34"] .hero-pill:hover,
+    html[data-theme][data-header="black-34"] .hero-pill.is-active {
+      background: linear-gradient(125deg, rgba(18, 20, 26, 0.50) 0%, rgba(56, 60, 72, 0.38) 55%, rgba(108, 114, 128, 0.30) 100%);
+      border-color: rgba(18, 20, 26, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 8px 20px rgba(16, 18, 24, 0.12);
+    }
+
+    html[data-theme][data-header="black-34"] .floating-top-button {
+      background: linear-gradient(135deg, rgba(18, 20, 26, 0.42) 0%, rgba(72, 78, 90, 0.32) 100%);
+    }
+
+    html[data-theme][data-contact="letter-minimal"][data-header="black-34"] .contact-primary-btn,
+    html[data-theme][data-contact="studio-split"][data-header="black-34"] .contact-primary-btn {
+      background: linear-gradient(125deg, rgba(18, 20, 26, 0.52) 0%, rgba(60, 64, 76, 0.40) 55%, rgba(106, 112, 126, 0.34) 100%);
+    }
+
+    /* 5) チャコールグレー 92%（少しやわらかい黒） */
+    html[data-theme][data-header="charcoal-92"] .site-header,
+    html[data-header="charcoal-92"] .site-header {
+      background: rgba(34, 36, 42, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* 6) シアーブルー 44%（星空なし・ほんのり薄い透けブルー） */
+    html[data-theme][data-header="blue-44"] .site-header,
+    html[data-header="blue-44"] .site-header {
+      background: linear-gradient(90deg, rgba(16, 48, 96, 0.44) 0%, rgba(28, 76, 138, 0.44) 55%, rgba(16, 48, 96, 0.44) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: rgba(255, 255, 255, 0.24);
+      text-shadow: 0 1px 4px rgba(10, 28, 60, 0.22);
+    }
+
+    html[data-theme][data-header="blue-44"] .site-footer {
+      background: linear-gradient(90deg, rgba(16, 48, 96, 0.44) 0%, rgba(28, 76, 138, 0.44) 55%, rgba(16, 48, 96, 0.44) 100%);
+    }
+
+    html[data-theme][data-header="blue-44"] .hero-pill:hover,
+    html[data-theme][data-header="blue-44"] .hero-pill.is-active {
+      background: linear-gradient(135deg, rgba(16, 48, 96, 0.54) 0%, rgba(28, 76, 138, 0.5) 100%);
+      border-color: rgba(16, 48, 96, 0.44);
+    }
+
+    html[data-theme][data-header="blue-44"] .floating-top-button {
+      background: linear-gradient(135deg, rgba(16, 48, 96, 0.46) 0%, rgba(28, 76, 138, 0.44) 100%);
+    }
+
+    /* 7) シアーブルー 36%（星空なし・さらに軽やかな透明感） */
+    html[data-theme][data-header="blue-36"] .site-header,
+    html[data-header="blue-36"] .site-header {
+      background: linear-gradient(90deg, rgba(18, 52, 102, 0.36) 0%, rgba(32, 82, 144, 0.36) 55%, rgba(18, 52, 102, 0.36) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: rgba(255, 255, 255, 0.28);
+      text-shadow: 0 1px 5px rgba(10, 28, 60, 0.32);
+    }
+
+    html[data-theme][data-header="blue-36"] .site-footer {
+      background: linear-gradient(90deg, rgba(18, 52, 102, 0.38) 0%, rgba(32, 82, 144, 0.38) 55%, rgba(18, 52, 102, 0.38) 100%);
+      text-shadow: 0 1px 4px rgba(10, 28, 60, 0.25);
+    }
+
+    html[data-theme][data-header="blue-36"] .hero-pill:hover,
+    html[data-theme][data-header="blue-36"] .hero-pill.is-active {
+      background: linear-gradient(135deg, rgba(18, 52, 102, 0.46) 0%, rgba(32, 82, 144, 0.44) 100%);
+      border-color: rgba(18, 52, 102, 0.38);
+    }
+
+    html[data-theme][data-header="blue-36"] .floating-top-button {
+      background: linear-gradient(135deg, rgba(18, 52, 102, 0.4) 0%, rgba(32, 82, 144, 0.38) 100%);
+    }
+
+    /* 8) ミストブルー 46%（星空なし・青みを和らげた淡い水色寄り） */
+    html[data-theme][data-header="mist-blue-46"] .site-header,
+    html[data-header="mist-blue-46"] .site-header {
+      background: linear-gradient(90deg, rgba(44, 82, 132, 0.46) 0%, rgba(68, 112, 164, 0.44) 55%, rgba(44, 82, 132, 0.46) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: rgba(255, 255, 255, 0.26);
+      text-shadow: 0 1px 4px rgba(18, 40, 72, 0.24);
+    }
+
+    html[data-theme][data-header="mist-blue-46"] .site-footer {
+      background: linear-gradient(90deg, rgba(44, 82, 132, 0.46) 0%, rgba(68, 112, 164, 0.44) 55%, rgba(44, 82, 132, 0.46) 100%);
+    }
+
+    html[data-theme][data-header="mist-blue-46"] .hero-pill:hover,
+    html[data-theme][data-header="mist-blue-46"] .hero-pill.is-active {
+      background: linear-gradient(135deg, rgba(44, 82, 132, 0.58) 0%, rgba(68, 112, 164, 0.54) 100%);
+      border-color: rgba(44, 82, 132, 0.46);
+    }
+
+    html[data-theme][data-header="mist-blue-46"] .floating-top-button {
+      background: linear-gradient(135deg, rgba(44, 82, 132, 0.5) 0%, rgba(68, 112, 164, 0.46) 100%);
+    }
+
+    /* 9) アイススレート 42%（星空なし・黒とブルーの中間の淡い青グレー＋ピル内グラデーション） */
+    html[data-theme][data-header="slate-blue-42"] .site-header,
+    html[data-header="slate-blue-42"] .site-header {
+      background: linear-gradient(90deg, rgba(28, 44, 68, 0.46) 0%, rgba(62, 86, 118, 0.38) 55%, rgba(28, 44, 68, 0.46) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: rgba(255, 255, 255, 0.26);
+      text-shadow: 0 1px 4px rgba(14, 24, 42, 0.26);
+    }
+
+    html[data-theme][data-header="slate-blue-42"] .site-footer {
+      background: linear-gradient(90deg, rgba(28, 44, 68, 0.46) 0%, rgba(62, 86, 118, 0.38) 55%, rgba(28, 44, 68, 0.46) 100%);
+    }
+
+    html[data-theme][data-header="slate-blue-42"] .hero-pill:hover,
+    html[data-theme][data-header="slate-blue-42"] .hero-pill.is-active {
+      background: linear-gradient(122deg, rgba(24, 40, 64, 0.66) 0%, rgba(60, 84, 116, 0.48) 52%, rgba(118, 142, 172, 0.36) 100%);
+      border-color: rgba(36, 56, 84, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 8px 22px rgba(24, 40, 64, 0.16);
+    }
+
+    html[data-theme][data-header="slate-blue-42"] .floating-top-button {
+      background: linear-gradient(135deg, rgba(24, 40, 64, 0.56) 0%, rgba(92, 116, 148, 0.38) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 24px rgba(24, 40, 64, 0.2);
+    }
+
+    html[data-theme][data-contact="letter-minimal"][data-header="slate-blue-42"] .contact-primary-btn,
+    html[data-theme][data-contact="studio-split"][data-header="slate-blue-42"] .contact-primary-btn {
+      background: linear-gradient(122deg, rgba(24, 40, 64, 0.66) 0%, rgba(60, 84, 116, 0.48) 52%, rgba(114, 138, 168, 0.38) 100%);
+    }
+
+    /* 10) シアーブルー 52%（星空なし・標準シアーブルー） */
+    html[data-theme][data-header="starry-52"] .site-header,
+    html[data-header="starry-52"] .site-header {
+      background: linear-gradient(90deg, rgba(11, 34, 72, 0.52) 0%, rgba(20, 62, 118, 0.52) 55%, rgba(11, 34, 72, 0.52) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(255, 255, 255, 0.24);
+    }
+
+    /* 11) シアーブルー 64%（星空なし・少し深め） */
+    html[data-theme][data-header="starry-64"] .site-header,
+    html[data-header="starry-64"] .site-header {
+      background: linear-gradient(90deg, rgba(11, 34, 72, 0.64) 0%, rgba(20, 62, 118, 0.64) 55%, rgba(11, 34, 72, 0.64) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: rgba(255, 255, 255, 0.26);
+    }
+
+    /* 12) 元の星空ブルー 94%（星あり・不透明に近い重厚ブルー） */
+    html[data-theme][data-header="starry-blue"] .site-header,
+    html[data-header="starry-blue"] .site-header {
+      background:
+        radial-gradient(1.2px 1.2px at 18% 35%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 46% 65%, rgba(235, 245, 255, 0.65) 0%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 74% 30%, rgba(255, 255, 255, 0.75) 0%, transparent 100%),
+        linear-gradient(90deg, rgba(11, 34, 72, 0.94) 0%, rgba(20, 62, 118, 0.94) 55%, rgba(11, 34, 72, 0.94) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* =========================================
+       SHEER STARRY BLUE UNIFIED THEME (sheer-starry-blue)
+       白背景 × シアー星空ブルー52%の軽やかな透明感統一
+    ========================================= */
+    html[data-theme="sheer-starry-blue"] {
+      --color-black: #132540;
+      --color-lime: #ffffff;
+      --color-lime-text: #2a4f82;
+      --color-blue-deep: #0e2d5c;
+      --color-muted: rgba(19, 37, 64, 0.62);
+    }
+
+    html[data-theme="sheer-starry-blue"] body {
+      background-color: #ffffff;
+      color: #132540;
+    }
+
+    html[data-theme="sheer-starry-blue"] .bg-mesh {
+      background-color: #ffffff;
+      background-image: linear-gradient(180deg, #ffffff 0%, #f7faff 50%, #ffffff 100%);
+      opacity: 1;
+    }
+
+    html[data-theme="sheer-starry-blue"] .bg-mesh::after,
+    html[data-theme="sheer-starry-blue"] .bg-mesh-tint {
+      opacity: 0;
+      background: transparent;
+    }
+
+    html[data-theme="sheer-starry-blue"] .mobile-drawer {
+      background: linear-gradient(180deg, rgba(11, 34, 72, 0.78) 0%, rgba(20, 62, 118, 0.76) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: rgba(255, 255, 255, 0.22);
+    }
+
+    html[data-theme="sheer-starry-blue"] .header-logo,
+    html[data-theme="sheer-starry-blue"] .header-nav {
+      border-right-color: rgba(255, 255, 255, 0.22);
+    }
+
+    html[data-theme="sheer-starry-blue"] .header-logo__ja {
+      background: linear-gradient(90deg, #ffffff 0%, #eaf3ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="sheer-starry-blue"] .header-logo__en {
+      color: rgba(235, 244, 255, 0.8);
+    }
+
+    html[data-theme="sheer-starry-blue"] .header-nav a:hover,
+    html[data-theme="sheer-starry-blue"] .header-sns-link:hover {
+      color: #d6e9ff;
+      border-color: #d6e9ff;
+    }
+
+    html[data-theme="sheer-starry-blue"] .header-nav a::after {
+      background: #d6e9ff;
+    }
+
+    html[data-theme="sheer-starry-blue"] .sound-toggle:not(.is-off) {
+      background: linear-gradient(135deg, #ffffff 0%, #ebf3ff 55%, #d6e6ff 100%);
+      color: #0e3168;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 0 16px rgba(208, 228, 255, 0.36);
+    }
+
+    html[data-theme="sheer-starry-blue"] .sound-toggle.is-off {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-top,
+    html[data-theme="sheer-starry-blue"] .hero-top__en,
+    html[data-theme="sheer-starry-blue"] .hero-top__ja,
+    html[data-theme="sheer-starry-blue"] .c-heading,
+    html[data-theme="sheer-starry-blue"] .c-heading__en,
+    html[data-theme="sheer-starry-blue"] .c-heading__ja,
+    html[data-theme="sheer-starry-blue"] .contact-heading {
+      color: #103160;
+      text-shadow: none;
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-top__ja,
+    html[data-theme="sheer-starry-blue"] .c-heading__ja {
+      color: rgba(16, 49, 96, 0.66);
+    }
+
+    html[data-theme="sheer-starry-blue"] .c-heading__line {
+      background: rgba(16, 49, 96, 0.24);
+    }
+
+    html[data-theme="sheer-starry-blue"][data-heading="editorial"] .c-heading__en {
+      background: linear-gradient(180deg, #0d2b59 0%, #3768a8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="sheer-starry-blue"][data-heading="editorial"] .c-heading__line {
+      background: linear-gradient(90deg, transparent 0%, rgba(16, 49, 96, 0.48) 50%, transparent 100%);
+    }
+
+    html[data-theme="sheer-starry-blue"][data-heading="editorial"] .c-heading__line::after {
+      color: rgba(20, 62, 118, 0.62);
+      text-shadow: none;
+    }
+
+    html[data-theme="sheer-starry-blue"][data-heading="split-slash"] .c-heading__line {
+      background: rgba(16, 49, 96, 0.45);
+    }
+
+    html[data-theme="sheer-starry-blue"][data-heading="glass-pill"] .c-heading::after {
+      background: linear-gradient(90deg, rgba(16, 49, 96, 0.52) 0%, rgba(16, 49, 96, 0.14) 55%, transparent 100%);
+    }
+
+    html[data-theme="sheer-starry-blue"][data-heading="glass-pill"] .c-heading__ja {
+      background: rgba(16, 49, 96, 0.05);
+      border-color: rgba(16, 49, 96, 0.2);
+      color: #103160;
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-stage {
+      border-color: rgba(16, 49, 96, 0.12);
+      box-shadow: 0 18px 46px rgba(14, 46, 98, 0.14);
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-nav-btn {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(16, 49, 96, 0.22);
+      color: #103160;
+      box-shadow: 0 6px 18px rgba(14, 46, 98, 0.12);
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-nav-btn:hover {
+      background: rgba(16, 52, 108, 0.64);
+      border-color: rgba(16, 52, 108, 0.52);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-track-pill,
+    html[data-theme="sheer-starry-blue"] .hero-play-btn {
+      border-color: rgba(235, 245, 255, 0.9);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-track-pill__num,
+    html[data-theme="sheer-starry-blue"] .hero-time {
+      color: #dcecff;
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-progress__fill {
+      background: linear-gradient(90deg, #ffffff 0%, #bddaff 100%);
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-pill {
+      background: rgba(16, 52, 108, 0.035);
+      border-color: rgba(16, 52, 108, 0.18);
+      color: #132d56;
+    }
+
+    html[data-theme="sheer-starry-blue"] .hero-pill:hover,
+    html[data-theme="sheer-starry-blue"] .hero-pill.is-active {
+      background: linear-gradient(135deg, rgba(11, 34, 72, 0.62) 0%, rgba(24, 72, 134, 0.58) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(16, 52, 108, 0.52);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(14, 46, 98, 0.18);
+    }
+
+    html[data-theme="sheer-starry-blue"] .white-card,
+    html[data-theme="sheer-starry-blue"] .contact-card {
+      background: #ffffff;
+      border: 1px solid rgba(16, 49, 96, 0.1);
+      box-shadow: 0 14px 40px rgba(14, 46, 98, 0.06);
+    }
+
+    html[data-theme="sheer-starry-blue"] .catalog-play-circle {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-starry-blue"] .catalog-num {
+      color: #e4f1ff;
+    }
+
+    html[data-theme="sheer-starry-blue"] .catalog-item.is-playing {
+      border-color: rgba(16, 52, 108, 0.6);
+      box-shadow: 0 10px 26px rgba(16, 52, 108, 0.22);
+    }
+
+    html[data-theme="sheer-starry-blue"] .history-group__title {
+      border-bottom-color: rgba(16, 52, 108, 0.52);
+      color: #103160;
+    }
+
+    html[data-theme="sheer-starry-blue"] .history-list li::before {
+      color: rgba(24, 72, 134, 0.62);
+    }
+
+    html[data-theme="sheer-starry-blue"][data-contact="starlight-card"] .contact-card {
+      background: linear-gradient(135deg, rgba(16, 48, 96, 0.54) 0%, rgba(28, 76, 138, 0.5) 55%, rgba(16, 48, 96, 0.56) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(16, 52, 108, 0.2) !important;
+      box-shadow: 0 20px 50px rgba(14, 46, 98, 0.14) !important;
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-starry-blue"][data-contact="letter-minimal"] .contact-primary-btn,
+    html[data-theme="sheer-starry-blue"][data-contact="studio-split"] .contact-primary-btn {
+      background: linear-gradient(135deg, rgba(16, 48, 96, 0.56) 0%, rgba(28, 76, 138, 0.52) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(14, 46, 98, 0.14);
+    }
+
+    html[data-theme="sheer-starry-blue"][data-contact="letter-minimal"] .contact-primary-btn:hover,
+    html[data-theme="sheer-starry-blue"][data-contact="studio-split"] .contact-primary-btn:hover {
+      background: linear-gradient(135deg, rgba(16, 48, 96, 0.76) 0%, rgba(28, 76, 138, 0.72) 100%);
+    }
+
+    html[data-theme="sheer-starry-blue"] .site-footer {
+      background: linear-gradient(90deg, rgba(16, 48, 96, 0.44) 0%, rgba(28, 76, 138, 0.44) 55%, rgba(16, 48, 96, 0.44) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-starry-blue"] .floating-top-button {
+      background: linear-gradient(135deg, rgba(11, 34, 72, 0.54) 0%, rgba(22, 66, 126, 0.5) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(255, 255, 255, 0.46);
+      box-shadow: 0 8px 24px rgba(14, 46, 98, 0.22);
+    }
+
+    html[data-theme="sheer-starry-blue"] .floating-top-button:hover {
+      background: linear-gradient(135deg, rgba(11, 34, 72, 0.76) 0%, rgba(22, 66, 126, 0.72) 100%);
+      border-color: #ffffff;
+    }
+
+    html[data-theme="sheer-starry-blue"][data-topbtn="diamond"] .floating-top-button {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    html[data-theme="sheer-starry-blue"][data-topbtn="diamond"] .floating-top-button::before {
+      background: linear-gradient(135deg, rgba(11, 34, 72, 0.54) 0%, rgba(22, 66, 126, 0.5) 100%);
+      border-color: rgba(255, 255, 255, 0.46);
+    }
+
+    /* =========================================
+       SHEER BLACK 52% UNIFIED THEME (sheer-black)
+       白背景 × シアーブラック52%の軽やかなモノトーン統一
+    ========================================= */
+    html[data-theme="sheer-black"] {
+      --color-black: #1a1c22;
+      --color-lime: #ffffff;
+      --color-lime-text: #4c515d;
+      --color-blue-deep: #16181e;
+      --color-muted: rgba(26, 28, 34, 0.62);
+    }
+
+    html[data-theme="sheer-black"] body {
+      background-color: #ffffff;
+      color: #1a1c22;
+    }
+
+    html[data-theme="sheer-black"] .bg-mesh {
+      background-color: #ffffff;
+      background-image: linear-gradient(180deg, #ffffff 0%, #f8f8fa 50%, #ffffff 100%);
+      opacity: 1;
+    }
+
+    html[data-theme="sheer-black"] .bg-mesh::after,
+    html[data-theme="sheer-black"] .bg-mesh-tint {
+      opacity: 0;
+      background: transparent;
+    }
+
+    /* ヘッダー＆モバイルドロワー：シアーブラック 52% */
+    html[data-theme="sheer-black"] .site-header {
+      background: rgba(16, 18, 24, 0.52);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-black"] .mobile-drawer {
+      background: rgba(16, 18, 24, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+    }
+
+    html[data-theme="sheer-black"] .header-logo,
+    html[data-theme="sheer-black"] .header-nav {
+      border-right-color: rgba(255, 255, 255, 0.18);
+    }
+
+    html[data-theme="sheer-black"] .header-logo__ja {
+      background: linear-gradient(90deg, #ffffff 0%, #f2f3f6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="sheer-black"] .header-logo__en {
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    html[data-theme="sheer-black"] .header-nav a:hover,
+    html[data-theme="sheer-black"] .header-sns-link:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    html[data-theme="sheer-black"] .header-nav a::after {
+      background: #ffffff;
+    }
+
+    html[data-theme="sheer-black"] .sound-toggle:not(.is-off) {
+      background: linear-gradient(135deg, #ffffff 0%, #eff1f5 100%);
+      color: #14161c;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 0 16px rgba(255, 255, 255, 0.26);
+    }
+
+    html[data-theme="sheer-black"] .sound-toggle.is-off {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.44);
+    }
+
+    /* オープニングのベールもニュートラルなシアーブラック調へ */
+    html[data-theme="sheer-black"] #opening::before {
+      background:
+        linear-gradient(90deg, rgba(12, 14, 18, 0.54) 0%, rgba(12, 14, 18, 0.32) 48%, rgba(12, 14, 18, 0.12) 100%),
+        linear-gradient(180deg, rgba(12, 14, 18, 0.2) 0%, transparent 24%, transparent 78%, rgba(16, 18, 24, 0.56) 100%);
+    }
+
+    /* 見出し・ラインを洗練されたシアーブラック＆スモークグレーへ */
+    html[data-theme="sheer-black"] .hero-top,
+    html[data-theme="sheer-black"] .hero-top__en,
+    html[data-theme="sheer-black"] .hero-top__ja,
+    html[data-theme="sheer-black"] .c-heading,
+    html[data-theme="sheer-black"] .c-heading__en,
+    html[data-theme="sheer-black"] .c-heading__ja,
+    html[data-theme="sheer-black"] .contact-heading {
+      color: #1a1c22;
+      text-shadow: none;
+    }
+
+    html[data-theme="sheer-black"] .hero-top__ja,
+    html[data-theme="sheer-black"] .c-heading__ja {
+      color: rgba(26, 28, 34, 0.62);
+    }
+
+    html[data-theme="sheer-black"] .c-heading__line {
+      background: rgba(16, 18, 24, 0.22);
+    }
+
+    html[data-theme="sheer-black"][data-heading="editorial"] .c-heading__en {
+      background: linear-gradient(180deg, #16181e 0%, #4b505d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[data-theme="sheer-black"][data-heading="editorial"] .c-heading__line {
+      background: linear-gradient(90deg, transparent 0%, rgba(16, 18, 24, 0.44) 50%, transparent 100%);
+    }
+
+    html[data-theme="sheer-black"][data-heading="editorial"] .c-heading__line::after {
+      color: rgba(16, 18, 24, 0.52);
+      text-shadow: none;
+    }
+
+    html[data-theme="sheer-black"][data-heading="glass-pill"] .c-heading::after {
+      background: linear-gradient(90deg, rgba(16, 18, 24, 0.52) 0%, rgba(16, 18, 24, 0.14) 55%, transparent 100%);
+    }
+
+    html[data-theme="sheer-black"][data-heading="glass-pill"] .c-heading__ja {
+      background: rgba(16, 18, 24, 0.05);
+      border-color: rgba(16, 18, 24, 0.2);
+      color: #1a1c22;
+    }
+
+    /* ヒーローのステージ・矢印・6ピル */
+    html[data-theme="sheer-black"] .hero-stage {
+      border-color: rgba(16, 18, 24, 0.12);
+      box-shadow: 0 18px 46px rgba(16, 18, 24, 0.14);
+    }
+
+    html[data-theme="sheer-black"] .hero-nav-btn {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(16, 18, 24, 0.2);
+      color: #1a1c22;
+      box-shadow: 0 6px 18px rgba(16, 18, 24, 0.12);
+    }
+
+    html[data-theme="sheer-black"] .hero-nav-btn:hover {
+      background: rgba(16, 18, 24, 0.62);
+      border-color: rgba(16, 18, 24, 0.52);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-black"] .hero-track-pill,
+    html[data-theme="sheer-black"] .hero-play-btn {
+      border-color: rgba(255, 255, 255, 0.86);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-black"] .hero-track-pill__num,
+    html[data-theme="sheer-black"] .hero-time {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    html[data-theme="sheer-black"] .hero-progress__fill {
+      background: linear-gradient(90deg, #ffffff 0%, #d4d7df 100%);
+    }
+
+    html[data-theme="sheer-black"] .hero-pill {
+      background: rgba(16, 18, 24, 0.035);
+      border-color: rgba(16, 18, 24, 0.16);
+      color: #1e2028;
+    }
+
+    html[data-theme="sheer-black"] .hero-pill:hover,
+    html[data-theme="sheer-black"] .hero-pill.is-active {
+      background: rgba(16, 18, 24, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(16, 18, 24, 0.52);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(16, 18, 24, 0.16);
+    }
+
+    /* カード・ボイスサンプル・カタログ・経歴・プロフィール */
+    html[data-theme="sheer-black"] .white-card,
+    html[data-theme="sheer-black"] .contact-card {
+      background: #ffffff;
+      border: 1px solid rgba(16, 18, 24, 0.09);
+      box-shadow: 0 14px 40px rgba(16, 18, 24, 0.06);
+    }
+
+    html[data-theme="sheer-black"] .sample-card:first-child {
+      background: linear-gradient(135deg, rgba(16, 18, 24, 0.03) 0%, rgba(16, 18, 24, 0.075) 100%);
+      border-color: rgba(16, 18, 24, 0.16);
+    }
+
+    html[data-theme="sheer-black"] .sample-card__tag {
+      background: rgba(16, 18, 24, 0.58);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-black"] .catalog-play-circle {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-black"] .catalog-num {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    html[data-theme="sheer-black"] .catalog-item.is-playing {
+      border-color: rgba(16, 18, 24, 0.58);
+      box-shadow: 0 10px 26px rgba(16, 18, 24, 0.22);
+    }
+
+    html[data-theme="sheer-black"] .history-group__title {
+      border-bottom-color: rgba(16, 18, 24, 0.52);
+      color: #1a1c22;
+    }
+
+    html[data-theme="sheer-black"] .history-list li::before {
+      color: rgba(16, 18, 24, 0.52);
+    }
+
+    html[data-theme="sheer-black"] .lime-cta {
+      background: rgba(16, 18, 24, 0.62);
+      color: #ffffff;
+    }
+
+    /* CONTACT 3パターンすべてをシアーブラック統一へ */
+    html[data-theme="sheer-black"][data-contact="starlight-card"] .contact-card {
+      background:
+        linear-gradient(135deg, rgba(16, 18, 24, 0.58) 0%, rgba(28, 31, 40, 0.54) 55%, rgba(16, 18, 24, 0.62) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(16, 18, 24, 0.2) !important;
+      box-shadow: 0 20px 50px rgba(16, 18, 24, 0.16) !important;
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-black"][data-contact="starlight-card"] .contact-icon {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-black"][data-contact="starlight-card"] .contact-primary-btn {
+      background: linear-gradient(135deg, #ffffff 0%, #eff1f5 100%);
+      color: #16181e;
+      box-shadow: 0 8px 22px rgba(16, 18, 24, 0.24);
+    }
+
+    html[data-theme="sheer-black"][data-contact="starlight-card"] .contact-primary-btn:hover {
+      box-shadow: 0 12px 26px rgba(16, 18, 24, 0.3);
+    }
+
+    html[data-theme="sheer-black"][data-contact="letter-minimal"] .contact-card {
+      border-color: rgba(16, 18, 24, 0.14);
+      box-shadow: 0 16px 46px rgba(16, 18, 24, 0.06);
+      color: #1a1c22;
+    }
+
+    html[data-theme="sheer-black"][data-contact="letter-minimal"] .contact-card::before {
+      border-color: rgba(16, 18, 24, 0.08);
+    }
+
+    html[data-theme="sheer-black"][data-contact="letter-minimal"] .contact-icon {
+      background: rgba(16, 18, 24, 0.05);
+      border-color: rgba(16, 18, 24, 0.14);
+      color: rgba(16, 18, 24, 0.72);
+    }
+
+    html[data-theme="sheer-black"][data-contact="letter-minimal"] .contact-lead {
+      color: rgba(26, 28, 34, 0.74);
+    }
+
+    html[data-theme="sheer-black"][data-contact="letter-minimal"] .contact-email-display {
+      color: #1a1c22;
+      border-bottom-color: rgba(16, 18, 24, 0.22);
+    }
+
+    html[data-theme="sheer-black"][data-contact="letter-minimal"] .contact-primary-btn,
+    html[data-theme="sheer-black"][data-contact="studio-split"] .contact-primary-btn {
+      background: rgba(16, 18, 24, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(16, 18, 24, 0.16);
+    }
+
+    html[data-theme="sheer-black"][data-contact="letter-minimal"] .contact-primary-btn:hover,
+    html[data-theme="sheer-black"][data-contact="studio-split"] .contact-primary-btn:hover {
+      background: rgba(16, 18, 24, 0.76);
+    }
+
+    html[data-theme="sheer-black"][data-contact="letter-minimal"] .copy-btn,
+    html[data-theme="sheer-black"][data-contact="studio-split"] .copy-btn {
+      background: rgba(16, 18, 24, 0.04);
+      border-color: rgba(16, 18, 24, 0.2);
+      color: #1a1c22;
+    }
+
+    html[data-theme="sheer-black"][data-contact="letter-minimal"] .copy-btn:hover,
+    html[data-theme="sheer-black"][data-contact="studio-split"] .copy-btn:hover {
+      background: rgba(16, 18, 24, 0.62);
+      border-color: rgba(16, 18, 24, 0.62);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-black"][data-contact="studio-split"] .contact-card {
+      border-color: rgba(16, 18, 24, 0.12);
+      box-shadow: 0 14px 42px rgba(16, 18, 24, 0.06);
+      color: #1a1c22;
+    }
+
+    html[data-theme="sheer-black"][data-contact="studio-split"] .contact-lead,
+    html[data-theme="sheer-black"][data-contact="studio-split"] .contact-email-display {
+      color: #1a1c22;
+      border-bottom-color: rgba(16, 18, 24, 0.22);
+    }
+
+    html[data-theme="sheer-black"][data-contact="studio-split"] .contact-sub-note {
+      color: rgba(26, 28, 34, 0.62);
+    }
+
+    /* フッター＆トップへ戻るボタンもシアーブラック 52% */
+    html[data-theme="sheer-black"] .site-footer {
+      background: rgba(16, 18, 24, 0.52);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    html[data-theme="sheer-black"] .floating-top-button {
+      background: rgba(16, 18, 24, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 24px rgba(16, 18, 24, 0.22);
+    }
+
+    html[data-theme="sheer-black"] .floating-top-button:hover {
+      background: rgba(16, 18, 24, 0.72);
+      border-color: #ffffff;
+      box-shadow: 0 10px 28px rgba(16, 18, 24, 0.3);
+    }
+
+    html[data-theme="sheer-black"][data-topbtn="diamond"] .floating-top-button {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    html[data-theme="sheer-black"][data-topbtn="diamond"] .floating-top-button::before {
+      background: rgba(16, 18, 24, 0.52);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* =========================================
+       PILL PLAY & DOWNLOAD UI VARIATIONS (6)
+       ピル内蔵（再生＋ダウンロード）4パターン ＋ 動画エリア2パターン
+    ========================================= */
+    .hero-pill {
+      padding: 0;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .hero-pill__trigger {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hero-pill__trigger:focus {
+      outline: none;
+    }
+
+    .hero-pill__trigger:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+      border-radius: 9999px;
+    }
+
+    .hero-pill__play {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: auto;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-pill__play svg {
+      width: 11px;
+      height: 11px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .hero-pill__play .icon-pause {
+      display: none;
+    }
+
+    .hero-pill.is-playing .hero-pill__play .icon-play {
+      display: none;
+    }
+
+    .hero-pill.is-playing .hero-pill__play .icon-pause {
+      display: block;
+    }
+
+    .hero-pill__dl {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-pill__dl svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .hero-pill__dl-tag {
+      display: none;
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    /* ピル内蔵モードでは従来の擬似要素 ▶/❚❚ を消す */
+    html[data-dl-style^="pill-inside-"] .hero-pill.is-active::after,
+    html[data-dl-style^="pill-inside-"] .hero-pill.is-playing::after {
+      content: none;
+      display: none;
+    }
+
+    /* ── パターン①: ピル内蔵・丸アイコン並列 [▶] [↓]（全6本） ── */
+    html[data-dl-style="pill-inside-icons"] .hero-pill,
+    html[data-dl-style="pill-inside-video-only"] .hero-pill {
+      padding-right: 7px;
+      gap: 6px;
+    }
+
+    html[data-dl-style="pill-inside-icons"] .hero-pill__trigger,
+    html[data-dl-style="pill-inside-video-only"] .hero-pill__trigger {
+      padding: 7px 0 7px 14px;
+      gap: 9px;
+      font-size: 0.84rem;
+    }
+
+    html[data-dl-style="pill-inside-icons"] .hero-pill__play,
+    html[data-dl-style="pill-inside-video-only"] .hero-pill__play {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      background: rgba(16, 18, 24, 0.05);
+    }
+
+    html[data-dl-style="pill-inside-icons"] .hero-pill.is-active .hero-pill__play,
+    html[data-dl-style="pill-inside-video-only"] .hero-pill.is-active .hero-pill__play {
+      background: rgba(128, 136, 152, 0.16);
+      border-color: currentColor;
+      color: inherit;
+    }
+
+    html[data-dl-style="pill-inside-icons"] .hero-pill__dl,
+    html[data-dl-style="pill-inside-video-only"] .hero-pill[data-index="1"] .hero-pill__dl {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      background: rgba(16, 18, 24, 0.05);
+    }
+
+    html[data-dl-style="pill-inside-icons"] .hero-pill__dl:hover,
+    html[data-dl-style="pill-inside-video-only"] .hero-pill[data-index="1"] .hero-pill__dl:hover {
+      background: rgba(16, 18, 24, 0.76);
+      border-color: rgba(16, 18, 24, 0.76);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    html[data-dl-style="pill-inside-icons"] .hero-pill.is-active .hero-pill__dl,
+    html[data-dl-style="pill-inside-video-only"] .hero-pill.is-active .hero-pill__dl {
+      background: rgba(128, 136, 152, 0.16);
+      border-color: currentColor;
+      color: inherit;
+    }
+
+    html[data-dl-style="pill-inside-icons"] .hero-pill.is-active .hero-pill__dl:hover,
+    html[data-dl-style="pill-inside-video-only"] .hero-pill.is-active .hero-pill__dl:hover {
+      background: rgba(128, 136, 152, 0.28);
+      border-color: currentColor;
+      color: inherit;
+    }
+
+    html[data-theme="sheer-black"][data-dl-style="pill-inside-icons"] .hero-pill.is-active .hero-pill__dl:hover,
+    html[data-theme="sheer-black"][data-dl-style="pill-inside-video-only"] .hero-pill.is-active .hero-pill__dl:hover,
+    html[data-theme="clean-white"][data-dl-style="pill-inside-icons"] .hero-pill.is-active .hero-pill__dl:hover,
+    html[data-theme="clean-white"][data-dl-style="pill-inside-video-only"] .hero-pill.is-active .hero-pill__dl:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #14161c;
+    }
+
+    /* ── パターン②: ピル内蔵・縦ライン区切り ▶ | ↓（ミニマル高級感） ── */
+    html[data-dl-style="pill-inside-divider"] .hero-pill {
+      padding-right: 6px;
+    }
+
+    html[data-dl-style="pill-inside-divider"] .hero-pill__trigger {
+      padding: 9px 6px 9px 13px;
+      gap: 8px;
+      font-size: 0.83rem;
+    }
+
+    html[data-dl-style="pill-inside-divider"] .hero-pill__play {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      opacity: 0.86;
+    }
+
+    html[data-dl-style="pill-inside-divider"] .hero-pill__play svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    html[data-dl-style="pill-inside-divider"] .hero-pill.is-active .hero-pill__play,
+    html[data-dl-style="pill-inside-divider"] .hero-pill:hover .hero-pill__play {
+      opacity: 1;
+    }
+
+    html[data-dl-style="pill-inside-divider"] .hero-pill__dl {
+      position: relative;
+      display: inline-flex;
+      width: 36px;
+      height: 32px;
+      padding-left: 5px;
+      border-radius: 9999px;
+      opacity: 0.86;
+    }
+
+    html[data-dl-style="pill-inside-divider"] .hero-pill__dl svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    html[data-dl-style="pill-inside-divider"] .hero-pill__dl::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 18px;
+      background: currentColor;
+      opacity: 0.3;
+    }
+
+    html[data-dl-style="pill-inside-divider"] .hero-pill__dl:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    /* ── パターン③: ピル内蔵・右端スプリット ▶ | ↓MP3（超わかりやすい） ── */
+    html[data-dl-style="pill-inside-mp3-cap"] .hero-pill__trigger {
+      padding: 9px 10px 9px 14px;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    html[data-dl-style="pill-inside-mp3-cap"] .hero-pill__play {
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      opacity: 0.78;
+    }
+
+    html[data-dl-style="pill-inside-mp3-cap"] .hero-pill__dl {
+      display: inline-flex;
+      align-self: stretch;
+      gap: 4px;
+      padding: 0 12px 0 11px;
+      background: rgba(16, 18, 24, 0.07);
+      border-left: 1px solid rgba(16, 18, 24, 0.14);
+    }
+
+    html[data-dl-style="pill-inside-mp3-cap"] .hero-pill__dl-tag {
+      display: inline;
+    }
+
+    html[data-dl-style="pill-inside-mp3-cap"] .hero-pill__dl:hover {
+      background: rgba(16, 18, 24, 0.72);
+      color: #ffffff;
+    }
+
+    html[data-dl-style="pill-inside-mp3-cap"] .hero-pill.is-active .hero-pill__dl {
+      background: rgba(128, 136, 152, 0.16);
+      border-left-color: currentColor;
+      color: inherit;
+    }
+
+    html[data-theme="sheer-black"][data-dl-style="pill-inside-mp3-cap"] .hero-pill.is-active .hero-pill__dl:hover,
+    html[data-theme="clean-white"][data-dl-style="pill-inside-mp3-cap"] .hero-pill.is-active .hero-pill__dl:hover {
+      background: #ffffff;
+      color: #14161c;
+    }
+
+    /* 比較用（動画右上 / 動画直下）時はピルに元の余白を維持 */
+    html[data-dl-style="stage-top-right"] .hero-pill.is-active::after,
+    html[data-dl-style="under-stage-dock"] .hero-pill.is-active::after {
+      margin-right: 14px;
+    }
+
+    /* 動画オーバーレイ＆ドックは選択時のみ表示 */
+    .hero-video-dl-overlay,
+    .hero-video-dl-dock {
+      display: none;
+    }
+
+    /* パターン⑤: 動画右上・シアーガラスピル (stage-top-right) */
+    html[data-dl-style="stage-top-right"] .hero-stage.is-video-mode .hero-video-dl-overlay {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background: rgba(16, 18, 24, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.46);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-ja);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    html[data-dl-style="stage-top-right"] .hero-stage.is-video-mode .hero-video-dl-overlay:hover {
+      background: #ffffff;
+      color: #14161c;
+      border-color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+    }
+
+    .hero-video-dl-overlay__icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .hero-video-dl-overlay__badge {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      border: 1px solid currentColor;
+      opacity: 0.92;
+      flex-shrink: 0;
+    }
+
+    .hero-video-dl-overlay__label {
+      white-space: nowrap;
+    }
+
+    /* パターン⑥: 動画直下・専用ダウンロードバー (under-stage-dock) */
+    html[data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 960px;
+      margin: -14px auto 22px;
+      padding: 12px 22px;
+      border-radius: 18px;
+      background: rgba(16, 18, 24, 0.045);
+      border: 1px solid rgba(16, 18, 24, 0.14);
+      color: #1a1c22;
+      flex-wrap: wrap;
+    }
+
+    html[data-theme="clean-white"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock {
+      background: #f5f8fd;
+      border-color: rgba(14, 49, 104, 0.16);
+      color: #0e3168;
+    }
+
+    html[data-theme^="starlight-"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock,
+    html[data-theme="miyako-blue"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock,
+    html[data-theme="navy-gold"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock,
+    html[data-theme="royal-classic"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .hero-video-dl-dock__info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .hero-video-dl-dock__tag {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: rgba(16, 18, 24, 0.58);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="clean-white"] .hero-video-dl-dock__tag {
+      background: #0e3168;
+    }
+
+    .hero-video-dl-dock__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      background: rgba(16, 18, 24, 0.62);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-video-dl-dock__btn:hover {
+      background: rgba(16, 18, 24, 0.84);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 18, 24, 0.2);
+    }
+
+    html[data-theme="clean-white"] .hero-video-dl-dock__btn {
+      background: linear-gradient(135deg, #0d2b57 0%, #1d5aa0 100%);
+    }
+
+    @media (max-width: 680px) {
+      html[data-dl-style="stage-top-right"] .hero-stage.is-video-mode .hero-video-dl-overlay {
+        top: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 0.72rem;
+        gap: 6px;
+      }
+
+      html[data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock {
+        padding: 12px 14px;
+        margin-top: -10px;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero-video-dl-dock__btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2802,7 +5545,7 @@
 
   <!-- 固定ヘッダー -->
   <header class="site-header">
-    <a href="#hero" class="header-logo">
+    <a href="#opening" class="header-logo">
       <span class="header-logo__ja">
         <span class="header-logo__name">藤沢実穂</span>
         <span class="header-logo__site">Official Website</span>
@@ -2812,15 +5555,15 @@
 
     <div class="header-right">
       <nav class="header-nav" aria-label="メインナビゲーション">
-        <a href="#hero">TOP</a>
-        <a href="#samples">VOICE SAMPLES</a>
+        <a href="#opening">TOP</a>
+        <a href="#hero">VOICE SAMPLES</a>
         <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
         <a href="#history">HISTORY</a>
         <a href="#profile">PROFILE</a>
+        <a href="#contact">CONTACT</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#contact" class="header-contact-link">CONTACT</a>
         <div class="header-sns" aria-label="SNSリンク">
           <a href="https://x.com/fujippoo" target="_blank" rel="noopener noreferrer" class="header-sns-link" aria-label="X (旧Twitter)">
             <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
@@ -2849,8 +5592,8 @@
   </header>
 
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="モバイルナビゲーション">
-    <a href="#hero">TOP</a>
-    <a href="#samples">VOICE SAMPLES</a>
+    <a href="#opening">TOP</a>
+    <a href="#hero">VOICE SAMPLES</a>
     <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
     <a href="#history">HISTORY</a>
     <a href="#profile">PROFILE</a>
@@ -2858,12 +5601,30 @@
   </nav>
 
   <main>
+    <!-- 0. OPENING SECTION -->
+    <section id="opening" aria-label="オープニングメッセージ">
+      <div class="opening-inner">
+        <div class="opening-copy-wrap">
+          <h1 class="opening-en" id="openingEn" aria-label="Reborn a million times to become this voice">
+            <span class="opening-en__line" data-reveal-text="Reborn a million times">Reborn a million times</span>
+            <span class="opening-en__line" data-reveal-text="to become this voice">to become this voice</span>
+          </h1>
+          <p class="opening-ja" id="openingJa" data-reveal-text="１００万回生まれ変わって　この声になりました">１００万回生まれ変わって　この声になりました</p>
+        </div>
+      </div>
+    </section>
+
     <!-- 1. HERO (VOICE SAMPLES) -->
     <section id="hero">
       <div class="container">
-        <div class="hero-top">
-          <h1 class="hero-top__en">VOICE SAMPLES</h1>
-          <p class="hero-top__ja">ボイスサンプル</p>
+        <div class="c-heading">
+          <div class="c-heading__row">
+            <h2 class="c-heading__en">VOICE SAMPLES</h2>
+            <div class="c-heading__meta">
+              <div class="c-heading__line"></div>
+              <p class="c-heading__ja">ボイスサンプル</p>
+            </div>
+          </div>
         </div>
 
         <div class="hero-stage-wrap">
@@ -2874,17 +5635,34 @@
           </button>
 
           <div class="hero-stage" id="heroStage">
-            <img src="header-banner.jpg" alt="藤沢実穂 メインビジュアル" class="hero-stage__bg" id="heroBgImg" />
-            <video id="heroVideo" class="hero-stage__video" controls playsinline preload="metadata" poster="2026summer.jpg">
+            <img src="sample-full-bg.jpg?v=8" alt="藤沢実穂 情報・報道" class="hero-stage__bg" id="heroBgImg" />
+            <div class="hero-cover-script" aria-hidden="true">
+              <div class="hero-cover-script__stack">
+                <span class="hero-cover-script__name">Miho Fujisawa</span>
+                <span class="hero-cover-script__year">2027</span>
+                <span class="hero-cover-script__sample">Voice Sample</span>
+              </div>
+            </div>
+            <video id="heroVideo" class="hero-stage__video" controls controlsList="nodownload" playsinline preload="metadata" poster="sample-cm-bg.jpg?v=1">
               <source src="news-video.mp4" type="video/mp4" />
               お使いのブラウザでは動画を再生できません。
             </video>
+
+            <a href="sample-cm-new.mp3?v=1" download="藤沢実穂_CM.mp3" class="hero-video-dl-overlay" id="heroVideoDlOverlay" aria-label="CMをMP3でダウンロード">
+              <svg class="hero-video-dl-overlay__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="hero-video-dl-overlay__badge">MP3</span>
+              <span class="hero-video-dl-overlay__label">ダウンロード</span>
+            </a>
 
             <div class="hero-audio-overlay" id="heroAudioOverlay">
               <div class="hero-badge-row">
                 <span class="hero-track-pill">
                   <span class="hero-track-pill__num" id="heroTrackNum">#01</span>
-                  <span id="heroTrackKind">VOICE SAMPLE</span>
+                  <span id="heroTrackKind">情報・報道</span>
                 </span>
               </div>
 
@@ -2895,8 +5673,8 @@
               <div class="hero-bottom-bar">
                 <div class="hero-bottom-info">
                   <div>
-                    <p class="hero-bottom-title" id="heroTrackTitle">フルナレーション</p>
-                    <p class="hero-bottom-sub" id="heroTrackDesc">テレビ・ラジオCM・オーディオブック・ゲーム・舞台など幅広いジャンルで活動しています</p>
+                    <p class="hero-bottom-title" id="heroTrackTitle">情報・報道</p>
+                    <p class="hero-bottom-sub" id="heroTrackDesc" style="display:none;"></p>
                   </div>
                   <span class="hero-time" id="heroTime">0:00 / 0:00</span>
                 </div>
@@ -2916,114 +5694,86 @@
 
         <audio id="heroAudio" preload="metadata"></audio>
 
-        <!-- ピル型セレクター -->
+        <!-- パターン2用：動画直下のMP3ダウンロードバー -->
+        <div class="hero-video-dl-dock" id="heroVideoDlDock">
+          <div class="hero-video-dl-dock__info">
+            <span class="hero-video-dl-dock__tag">MP3</span>
+            <span>このボイスサンプル（CM）の音声データをMP3で保存できます</span>
+          </div>
+          <a href="sample-cm-new.mp3?v=1" download="藤沢実穂_CM.mp3" class="hero-video-dl-dock__btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>MP3をダウンロード</span>
+          </a>
+        </div>
+
+        <!-- ピル型セレクター（再生＋MP3ダウンロード内蔵） -->
         <div class="hero-pills" id="heroPills" role="tablist" aria-label="ボイスプログラム切り替え">
-          <button type="button" class="hero-pill is-active" data-index="0">
-            <span class="hero-pill__num">#01</span>
-            <span class="hero-pill__label">フルナレーション</span>
-          </button>
-          <button type="button" class="hero-pill" data-index="1">
-            <span class="hero-pill__num">#02</span>
-            <span class="hero-pill__label">New voice sample（動画）</span>
-          </button>
-          <button type="button" class="hero-pill" data-index="2">
-            <span class="hero-pill__num">#03</span>
-            <span class="hero-pill__label">ナレーション① ドキュメンタリー</span>
-          </button>
-          <button type="button" class="hero-pill" data-index="3">
-            <span class="hero-pill__num">#04</span>
-            <span class="hero-pill__label">ナレーション② CM</span>
-          </button>
-          <button type="button" class="hero-pill" data-index="4">
-            <span class="hero-pill__num">#05</span>
-            <span class="hero-pill__label">ナレーション③ バラエティ番組</span>
-          </button>
-          <button type="button" class="hero-pill" data-index="5">
-            <span class="hero-pill__num">#06</span>
-            <span class="hero-pill__label">ナレーション④ 情報番組</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. VOICE SAMPLES -->
-    <section id="samples" class="section-block">
-      <div class="container">
-        <div class="c-heading">
-          <div class="c-heading__row">
-            <h2 class="c-heading__en">VOICE SAMPLES</h2>
-            <div class="c-heading__meta">
-              <div class="c-heading__line"></div>
-              <p class="c-heading__ja">ボイスサンプル</p>
-            </div>
+          <div class="hero-pill is-active" data-index="0">
+            <button type="button" class="hero-pill__trigger" data-index="0">
+              <span class="hero-pill__num">#01</span>
+              <span class="hero-pill__label">情報・報道</span>
+              <span class="hero-pill__play" aria-hidden="true">
+                <svg class="icon-play" viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"></polygon></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>
+              </span>
+            </button>
+            <a href="sample-full.mp3?v=2" download="藤沢実穂_情報・報道.mp3" class="hero-pill__dl" aria-label="情報・報道をMP3でダウンロード" title="MP3をダウンロード">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span class="hero-pill__dl-tag">MP3</span>
+            </a>
           </div>
-        </div>
 
-        <div class="white-card">
-          <p class="samples-intro">ジャンル別の声色・トーンをお聴きいただけます</p>
-          <p class="samples-sub">テレビ・ラジオCM・ドキュメンタリー・バラエティ・情報番組など幅広く対応いたします。</p>
+          <div class="hero-pill" data-index="1">
+            <button type="button" class="hero-pill__trigger" data-index="1">
+              <span class="hero-pill__num">#02</span>
+              <span class="hero-pill__label">CM</span>
+              <span class="hero-pill__play" aria-hidden="true">
+                <svg class="icon-play" viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"></polygon></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>
+              </span>
+            </button>
+            <a href="sample-cm-new.mp3?v=1" download="藤沢実穂_CM.mp3" class="hero-pill__dl" aria-label="CMをMP3でダウンロード" title="MP3をダウンロード">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span class="hero-pill__dl-tag">MP3</span>
+            </a>
+          </div>
 
-          <div class="samples-grid">
-            <div class="sample-card">
-              <div class="sample-card__head">
-                <span class="sample-card__tag">FULL</span>
-                <h3 class="sample-card__title">フルナレーション</h3>
-              </div>
-              <audio controls preload="metadata">
-                <source src="sample-full.mp3" type="audio/mpeg" />
-                お使いのブラウザはaudioタグに対応していません。
-              </audio>
-            </div>
+          <div class="hero-pill is-coming-soon" data-index="2">
+            <button type="button" class="hero-pill__trigger" data-index="2">
+              <span class="hero-pill__num">#03</span>
+              <span class="hero-pill__label">COMING SOON</span>
+            </button>
+          </div>
 
-            <div class="sample-card">
-              <div class="sample-card__head">
-                <span class="sample-card__tag">#01</span>
-                <h3 class="sample-card__title">ナレーション①（ドキュメンタリー）</h3>
-              </div>
-              <audio controls preload="metadata">
-                <source src="sample-d.mp3" type="audio/mpeg" />
-                お使いのブラウザはaudioタグに対応していません。
-              </audio>
-            </div>
+          <div class="hero-pill is-coming-soon" data-index="3">
+            <button type="button" class="hero-pill__trigger" data-index="3">
+              <span class="hero-pill__num">#04</span>
+              <span class="hero-pill__label">COMING SOON</span>
+            </button>
+          </div>
 
-            <div class="sample-card">
-              <div class="sample-card__head">
-                <span class="sample-card__tag">#02</span>
-                <h3 class="sample-card__title">ナレーション②（CM）</h3>
-              </div>
-              <audio controls preload="metadata">
-                <source src="sample-cm.mp3" type="audio/mpeg" />
-                お使いのブラウザはaudioタグに対応していません。
-              </audio>
-            </div>
+          <div class="hero-pill is-coming-soon" data-index="4">
+            <button type="button" class="hero-pill__trigger" data-index="4">
+              <span class="hero-pill__num">#05</span>
+              <span class="hero-pill__label">COMING SOON</span>
+            </button>
+          </div>
 
-            <div class="sample-card">
-              <div class="sample-card__head">
-                <span class="sample-card__tag">#03</span>
-                <h3 class="sample-card__title">ナレーション③（バラエティ番組）</h3>
-              </div>
-              <audio controls preload="metadata">
-                <source src="sample-bara.mp3" type="audio/mpeg" />
-                お使いのブラウザはaudioタグに対応していません。
-              </audio>
-            </div>
-
-            <div class="sample-card">
-              <div class="sample-card__head">
-                <span class="sample-card__tag">#04</span>
-                <h3 class="sample-card__title">ナレーション④（情報番組）</h3>
-              </div>
-              <audio controls preload="metadata">
-                <source src="sample-pop.mp3" type="audio/mpeg" />
-                お使いのブラウザはaudioタグに対応していません。
-              </audio>
-            </div>
+          <div class="hero-pill is-coming-soon" data-index="5">
+            <button type="button" class="hero-pill__trigger" data-index="5">
+              <span class="hero-pill__num">#06</span>
+              <span class="hero-pill__label">COMING SOON</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. VOICE OVER CATALOG -->
+    <!-- 2. VOICE OVER CATALOG -->
     <section id="voice-over-catalog" class="section-block">
       <div class="container">
         <div class="c-heading">
@@ -3154,10 +5904,12 @@
                   <li>ニトリ（TVCM）</li>
                   <li>アクリア（TVCM）</li>
                   <li>ヤーマン（R-CM）</li>
+                  <li>アンカー（WEB）</li>
                   <li>AGF（R-CM）</li>
                   <li>GEORGIA（R-CM）</li>
                   <li>ユニバーサル・スタジオ・ジャパン（TVCM）</li>
                   <li>キリン 一番搾り（R-CM）</li>
+                  <li>第一三共胃腸薬（R-CM）</li>
                   <li>雲海酒造 Soba&amp;Soda（R-CM）</li>
                   <li>日本図書普及 図書カード（R-CM）</li>
                   <li>アサヒ ドライゼロ（R-CM）</li>
@@ -3167,17 +5919,16 @@
               </div>
 
               <div class="history-group">
-                <h3 class="history-group__title">📚 オーディオブック</h3>
+                <h3 class="history-group__title">🎧 ボイスオーバー</h3>
                 <ul class="history-list">
-                  <li>「レンタルロボット」 著者：滝井幸代</li>
+                  <li>日テレ「追跡取材 news LOG」</li>
                 </ul>
               </div>
 
               <div class="history-group">
-                <h3 class="history-group__title">🎬 外画（吹き替え）</h3>
+                <h3 class="history-group__title">📚 オーディオブック</h3>
                 <ul class="history-list">
-                  <li>INDEMNITY</li>
-                  <li>2048</li>
+                  <li>「レンタルロボット」 著者：滝井幸代</li>
                 </ul>
               </div>
             </div>
@@ -3186,11 +5937,11 @@
               <div class="history-group">
                 <h3 class="history-group__title">🎮 ゲーム</h3>
                 <ul class="history-list">
-                  <li>雨魂 – AMEDAMA -『ねはん』役（Steam）</li>
                   <li>龍が如く 維新！極『山本八重』役（PS4/PS5 他）</li>
                   <li>LOST JUDGMENT：裁かれざる記憶 DLC「海藤正治の事件簿」（PS4/PS5 他）</li>
                   <li>龍が如くONLINE『タツ姐』役（PC/スマートフォン）</li>
                   <li>龍が如く0（PS4）</li>
+                  <li>雨魂 – AMEDAMA -『ねはん』役（Steam）</li>
                   <li>ECHO OF SOUL（PC）</li>
                   <li>My9Swallows TOPSTARS LEAGUE「母親役」ほか</li>
                 </ul>
@@ -3235,16 +5986,16 @@
         <div class="white-card">
           <div class="profile-grid">
             <div class="profile-photo-wrap">
-              <img src="profile.jpg" alt="藤沢実穂 プロフィール写真" />
+              <img src="profile.jpg?v=2" alt="藤沢実穂 プロフィール写真" />
             </div>
             <div>
               <p class="profile-role">ナレーター・声優・俳優</p>
               <h3 class="profile-name-ja">藤沢 実穂</h3>
               <p class="profile-name-en">MIHO FUJISAWA</p>
-              <p class="profile-bio">
-                テレビ・ラジオCM・ドキュメンタリー・情報番組・バラエティのナレーションから、オーディオブック、外画吹き替え、ゲーム、舞台出演まで幅広いジャンルで活動しています。<br />
-                作品や企業の想いに寄り添い、聴く人の心に自然と届く声をお届けします。
-              </p>
+              <div class="profile-bio">
+                <p>大学卒業後、表現の世界へ入り、舞台やお笑いライブに出演して下積みを重ねる。その後、ナレーター事務所に所属し、テレビ・ラジオCM、企業VP、ゲームキャラクターなど幅広いジャンルを担当。温かさ・信頼感・芯のある語りを大切に、言葉と向き合い続ける。</p>
+                <p>新たな表現を求め、約12年間在籍した事務所を離れて独立。現在はフリーランスとして、表現者としての経験を活かし、声で空気を伝えるナレーターとして活動中。</p>
+              </div>
             </div>
           </div>
         </div>
@@ -3252,32 +6003,41 @@
     </section>
 
     <!-- 6. CONTACT -->
-    <section id="contact">
+    <section id="contact" class="section-block">
       <div class="container">
-        <h2 class="contact-heading">CONTACT</h2>
-        <div class="contact-card">
-          <p class="contact-lead">お仕事のご依頼・ご相談は下記よりお気軽にご連絡ください。</p>
-
-          <div class="contact-field">
-            <span class="contact-label">メールアドレス</span>
-            <div class="contact-box">
-              <a href="mailto:miho.fujisawa.official@gmail.com" class="contact-link">miho.fujisawa.official@gmail.com</a>
-              <button type="button" class="copy-btn" id="copyEmailBtn">コピー</button>
+        <div class="c-heading">
+          <div class="c-heading__row">
+            <h2 class="c-heading__en">CONTACT</h2>
+            <div class="c-heading__meta">
+              <div class="c-heading__line"></div>
+              <p class="c-heading__ja">お問い合わせ</p>
             </div>
           </div>
+        </div>
 
-          <div class="contact-field">
-            <span class="contact-label">SNS</span>
-            <div class="contact-box">
-              <div class="contact-sns-links">
-                <a href="https://x.com/fujippoo" target="_blank" rel="noopener noreferrer" class="contact-link">X (@fujippoo)</a>
-                <a href="https://www.instagram.com/miho0815fujisawa/" target="_blank" rel="noopener noreferrer" class="contact-link">Instagram (@miho0815fujisawa)</a>
+        <div class="contact-card">
+          <div class="contact-inner">
+            <div class="contact-copy-col">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <p class="contact-lead">お仕事のご依頼・ご相談は下記よりお気軽にご連絡ください。</p>
+              <p class="contact-sub-note">テレビ・ラジオCM、ナレーション、吹き替え、ゲーム、舞台など、納期やお見積りのご相談も承っております。</p>
+            </div>
+
+            <div class="contact-action-col">
+              <a href="mailto:miho.fujisawa.official@gmail.com" class="contact-email-display">miho.fujisawa.official@gmail.com</a>
+              <div class="contact-actions">
+                <a href="mailto:miho.fujisawa.official@gmail.com" class="contact-primary-btn">
+                  <span>メールで問い合わせる</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <button type="button" class="copy-btn" id="copyEmailBtn">アドレスをコピー</button>
               </div>
             </div>
-          </div>
-
-          <div class="contact-cta-wrap">
-            <a href="mailto:miho.fujisawa.official@gmail.com" class="lime-cta">メールで問い合わせる</a>
           </div>
         </div>
       </div>
@@ -3285,14 +6045,14 @@
   </main>
 
   <div class="footer-visual">
-    <img src="footer-banner.jpg" alt="フッタービジュアル" />
+    <img src="footer-visual.jpg?v=2" alt="フッタービジュアル" />
   </div>
 
   <footer class="site-footer">
-    <p>&copy; 2026 MIHO FUJISAWA Official Website.</p>
+    <p>&copy; 2027 MIHO FUJISAWA Official Website.</p>
   </footer>
 
-  <a href="#hero" class="floating-top-button" id="topButton" aria-label="トップに戻る">
+  <a href="#opening" class="floating-top-button" id="topButton" aria-label="トップに戻る">
     <!-- 1. すりガラス丸＋極細上矢印＆TOP -->
     <span class="topbtn-variant topbtn-variant--glass" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -3334,165 +6094,6 @@
       </svg>
     </span>
   </a>
-
-  <!-- 検証用 テーマ・フォント切替スイッチャー -->
-  <aside class="style-switcher is-open" id="styleSwitcher" aria-label="デザイン検証切替パネル">
-    <div class="switcher-panel" id="switcherPanel">
-      <div class="switcher-panel__head">
-        <p class="switcher-panel__title">デザイン検証ツール</p>
-        <button type="button" class="switcher-close" id="switcherClose" aria-label="パネルを閉じる">×</button>
-      </div>
-
-      <div class="switcher-group">
-        <span class="switcher-group__label">COLOR THEME (8)</span>
-        <div class="switcher-options">
-          <button type="button" class="switcher-btn is-active" data-set-theme="miyako-blue">
-            <span class="swatch-pair">
-              <span class="swatch-dot" style="background:#0052c4"></span>
-              <span class="swatch-dot" style="background:#7cebff"></span>
-            </span>
-            <span>宮古ブルー（海中の光）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-theme="starlight-diamond">
-            <span class="swatch-pair">
-              <span class="swatch-dot" style="background:#0e3266"></span>
-              <span class="swatch-dot" style="background:#dff0ff"></span>
-            </span>
-            <span>満天の星空 × ダイヤモンド 💎</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-theme="starlight-dense">
-            <span class="swatch-pair">
-              <span class="swatch-dot" style="background:#0e3266"></span>
-              <span class="swatch-dot" style="background:#ffffff"></span>
-            </span>
-            <span>満天の星空ブルー × ホワイト ✨</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-theme="starlight-white">
-            <span class="swatch-pair">
-              <span class="swatch-dot" style="background:#13417a"></span>
-              <span class="swatch-dot" style="background:#ffffff"></span>
-            </span>
-            <span>星空ブルー × ホワイト（控えめ）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-theme="navy-gold">
-            <span class="swatch-pair">
-              <span class="swatch-dot" style="background:#2661d4"></span>
-              <span class="swatch-dot" style="background:#f4ead2"></span>
-            </span>
-            <span>ブライトブルー × ホワイトゴールド</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-theme="sapphire-aqua">
-            <span class="swatch-pair">
-              <span class="swatch-dot" style="background:#1c54c8"></span>
-              <span class="swatch-dot" style="background:#5ce1ff"></span>
-            </span>
-            <span>サファイア × アクアブルー</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-theme="pale-ice">
-            <span class="swatch-pair">
-              <span class="swatch-dot" style="background:#cbe7ff"></span>
-              <span class="swatch-dot" style="background:#1b5ec4"></span>
-            </span>
-            <span>ペールアイス × ホワイト</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-theme="royal-classic">
-            <span class="swatch-pair">
-              <span class="swatch-dot" style="background:#1c44b8"></span>
-              <span class="swatch-dot" style="background:#a5d8ff"></span>
-            </span>
-            <span>ロイヤルコバルト × 白</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="switcher-group">
-        <span class="switcher-group__label">FONT STYLE (8 STYLISH)</span>
-        <div class="switcher-options">
-          <button type="button" class="switcher-btn is-active" data-set-font="minimal" style="font-family:'Jost','Noto Sans JP',sans-serif">
-            <span>ウルトラ・スタイリッシュ（Jost / Noto）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-font="mode" style="font-family:'Syne','Zen Kaku Gothic New',sans-serif">
-            <span>モード・ハイセンス（Syne / Zen Kaku）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-font="luxury" style="font-family:'Raleway','Zen Kaku Gothic New',sans-serif">
-            <span>細身ラグジュアリー（Raleway / Zen Kaku）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-font="urban" style="font-family:'Space Grotesk','M PLUS 1',sans-serif">
-            <span>シャープ・アーバン（Space Grotesk）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-font="sharp" style="font-family:'Montserrat','Zen Kaku Gothic New',sans-serif">
-            <span>クリア・知的（Montserrat / Zen Kaku）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-font="modern" style="font-family:'Poppins','M PLUS 1',sans-serif">
-            <span>モダン・すっきり（Poppins / M PLUS 1）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-font="cinematic" style="font-family:'Cinzel','Zen Old Mincho',serif">
-            <span>シネマティック明朝（Cinzel / Zen Old）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-font="serif" style="font-family:'Cormorant Garamond','Shippori Mincho',serif">
-            <span>エレガント明朝（Cormorant / しっぽり）</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="switcher-group">
-        <span class="switcher-group__label">HEADING STYLE (5)</span>
-        <div class="switcher-options">
-          <button type="button" class="switcher-btn is-active" data-set-heading="editorial">
-            <span>✦ 中央エレガント（ダイヤ＆繊細ライン）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-heading="glass-pill">
-            <span>🫧 すりガラスピル＆フェードライン</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-heading="accent-bar">
-            <span>▎ 左縦バー＆2段ギャラリー風</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-heading="split-slash">
-            <span>／ 斜線スラッシュ・都会的モダン</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-heading="classic">
-            <span>— シンプル横ライン（元のスタイル）</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="switcher-group">
-        <span class="switcher-group__label">TOP BUTTON (5)</span>
-        <div class="switcher-options">
-          <button type="button" class="switcher-btn is-active" data-set-topbtn="glass-arrow">
-            <span>○ すりガラス丸（↑ TOP）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-topbtn="diamond">
-            <span>◇ ダイヤ・ひし形ボタン</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-topbtn="vertical-rail">
-            <span>｜ 縦書きスタイリッシュ（PAGE TOP）</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-topbtn="soundwave">
-            <span>〰 音波モチーフ＋上矢印</span>
-          </button>
-          <button type="button" class="switcher-btn" data-set-topbtn="glow-pill">
-            <span>● 光沢パール丸ボタン</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="switcher-group" id="devPreviewLinkGroup">
-        <span class="switcher-group__label">DEVICE VIEW</span>
-        <div class="switcher-options">
-          <a href="preview.html" class="switcher-btn" style="text-decoration:none; justify-content:center; font-weight:600;">
-            <span>📱💻 スマホ / PC 切替ビューを開く</span>
-          </a>
-        </div>
-      </div>
-
-      <p class="switcher-note">※比較用の仮パネルです。決まったパターンだけ残して本番化できます。</p>
-    </div>
-
-    <button type="button" class="switcher-fab" id="switcherFab" aria-expanded="true">
-      <span>🎨 テーマ・フォント切替</span>
-    </button>
-  </aside>
 
   <script>
     // サウンドON/OFF管理と全メディア排他再生
@@ -3539,56 +6140,61 @@
       {
         num: "#01",
         type: "audio",
-        kind: "VOICE SAMPLE",
-        title: "フルナレーション",
-        desc: "テレビ・ラジオCM・オーディオブック・ゲーム・舞台など幅広いジャンルで活動しています",
-        src: "sample-full.mp3",
-        bg: "header-banner.jpg"
+        kind: "情報・報道",
+        title: "情報・報道",
+        desc: "",
+        src: "sample-full.mp3?v=2",
+        bg: "sample-full-bg.jpg?v=8",
+        winterCover: false
       },
       {
         num: "#02",
-        type: "video",
-        kind: "NEW VOICE SAMPLE",
-        title: "New voice sample（動画）",
-        desc: "最新のボイスサンプルムービーをご覧いただけます",
-        src: "news-video.mp4",
-        bg: "2026summer.jpg"
+        type: "audio",
+        kind: "VOICE SAMPLE",
+        title: "CM",
+        desc: "",
+        src: "sample-cm-new.mp3?v=1",
+        bg: "sample-cm-bg.jpg?v=1"
       },
       {
         num: "#03",
-        type: "audio",
-        kind: "DOCUMENTARY",
-        title: "ナレーション①（ドキュメンタリー）",
-        desc: "落ち着きと温かみのある語りで情景を丁寧に伝えます",
-        src: "sample-d.mp3",
-        bg: "footer-banner.jpg"
+        type: "coming-soon",
+        kind: "COMING SOON",
+        title: "COMING SOON",
+        desc: "",
+        src: "",
+        bg: "coming-soon.jpg?v=1",
+        comingSoon: true
       },
       {
         num: "#04",
-        type: "audio",
-        kind: "COMMERCIAL",
-        title: "ナレーション②（CM）",
-        desc: "商品やサービスの魅力を印象的に届けるCMナレーション",
-        src: "sample-cm.mp3",
-        bg: "header-banner.jpg"
+        type: "coming-soon",
+        kind: "COMING SOON",
+        title: "COMING SOON",
+        desc: "",
+        src: "",
+        bg: "coming-soon.jpg?v=1",
+        comingSoon: true
       },
       {
         num: "#05",
-        type: "audio",
-        kind: "VARIETY",
-        title: "ナレーション③（バラエティ番組）",
-        desc: "テンポ感と親しみやすさで番組を盛り上げます",
-        src: "sample-bara.mp3",
-        bg: "header-banner.jpg"
+        type: "coming-soon",
+        kind: "COMING SOON",
+        title: "COMING SOON",
+        desc: "",
+        src: "",
+        bg: "coming-soon.jpg?v=1",
+        comingSoon: true
       },
       {
         num: "#06",
-        type: "audio",
-        kind: "INFORMATION",
-        title: "ナレーション④（情報番組）",
-        desc: "聞き取りやすく明るいトーンで情報をクリアに伝えます",
-        src: "sample-pop.mp3",
-        bg: "footer-banner.jpg"
+        type: "coming-soon",
+        kind: "COMING SOON",
+        title: "COMING SOON",
+        desc: "",
+        src: "",
+        bg: "coming-soon.jpg?v=1",
+        comingSoon: true
       }
     ];
 
@@ -3633,33 +6239,48 @@
         pill.classList.toggle("is-active", i === currentHeroIndex);
       });
 
+      const heroSection = document.getElementById("hero");
+      heroStage.classList.toggle("is-winter-cover", Boolean(track.winterCover));
+      heroStage.classList.toggle("is-coming-soon", Boolean(track.comingSoon));
       if (track.type === "video") {
         heroStage.classList.add("is-video-mode");
+        if (heroSection) heroSection.classList.add("is-video-selected");
         if (autoplay && soundEnabled) {
           heroVideo.play().catch(() => {});
         }
       } else {
         heroStage.classList.remove("is-video-mode");
+        if (heroSection) heroSection.classList.remove("is-video-selected");
         heroBgImg.src = track.bg;
+        heroBgImg.classList.toggle("is-zoom-portrait", Boolean(track.zoomPortrait));
         heroTrackNum.textContent = track.num;
         heroTrackKind.textContent = track.kind;
         heroTrackTitle.textContent = track.title;
         heroTrackDesc.textContent = track.desc;
+        heroTrackDesc.style.display = track.desc ? "" : "none";
         heroProgressFill.style.width = "0%";
         heroTime.textContent = "0:00 / 0:00";
 
-        if (heroAudio.getAttribute("src") !== track.src) {
-          heroAudio.src = track.src;
-        }
-        if (autoplay && soundEnabled) {
-          heroAudio.play().catch(() => {});
+        if (track.comingSoon || !track.src) {
+          heroAudio.removeAttribute("src");
+          heroAudio.load();
+          syncHeroPillPlayingState(false);
+        } else {
+          if (heroAudio.getAttribute("src") !== track.src) {
+            heroAudio.src = track.src;
+          }
+          if (autoplay && soundEnabled) {
+            heroAudio.play().catch(() => {});
+          }
         }
       }
     }
 
     heroPlayBtn.addEventListener("click", () => {
+      const track = heroTracks[currentHeroIndex];
+      if (!track || track.comingSoon || !track.src) return;
       if (!heroAudio.getAttribute("src")) {
-        heroAudio.src = heroTracks[currentHeroIndex].src;
+        heroAudio.src = track.src;
       }
       if (heroAudio.paused) {
         if (!soundEnabled) {
@@ -3671,9 +6292,29 @@
       }
     });
 
-    heroAudio.addEventListener("play", () => updateHeroPlayIcon(true));
-    heroAudio.addEventListener("pause", () => updateHeroPlayIcon(false));
-    heroAudio.addEventListener("ended", () => updateHeroPlayIcon(false));
+    function syncHeroPillPlayingState(isPlaying) {
+      heroPills.forEach((pill, i) => {
+        pill.classList.toggle("is-playing", isPlaying && i === currentHeroIndex);
+      });
+    }
+
+    heroAudio.addEventListener("play", () => {
+      updateHeroPlayIcon(true);
+      syncHeroPillPlayingState(true);
+    });
+    heroAudio.addEventListener("pause", () => {
+      updateHeroPlayIcon(false);
+      syncHeroPillPlayingState(false);
+    });
+    heroAudio.addEventListener("ended", () => {
+      updateHeroPlayIcon(false);
+      syncHeroPillPlayingState(false);
+    });
+
+    heroVideo.addEventListener("play", () => syncHeroPillPlayingState(true));
+    heroVideo.addEventListener("pause", () => syncHeroPillPlayingState(false));
+    heroVideo.addEventListener("ended", () => syncHeroPillPlayingState(false));
+
     heroAudio.addEventListener("loadedmetadata", () => {
       heroTime.textContent = `${formatTime(heroAudio.currentTime)} / ${formatTime(heroAudio.duration)}`;
     });
@@ -3692,9 +6333,41 @@
       heroAudio.currentTime = ratio * heroAudio.duration;
     });
 
-    heroPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const idx = Number(pill.dataset.index);
+    const heroPillTriggers = Array.from(document.querySelectorAll(".hero-pill__trigger"));
+    heroPillTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const idx = Number(trigger.dataset.index);
+        const track = heroTracks[idx];
+
+        if (track.comingSoon || !track.src) {
+          selectHeroTrack(idx, false);
+          return;
+        }
+
+        // 同じボタンをもう一度押したら再生／停止を切り替え
+        if (idx === currentHeroIndex) {
+          if (track.type === "video") {
+            if (heroVideo.paused) {
+              if (!soundEnabled) soundToggle.click();
+              heroVideo.play().catch(() => {});
+            } else {
+              heroVideo.pause();
+            }
+          } else {
+            if (!heroAudio.getAttribute("src")) {
+              heroAudio.src = track.src;
+            }
+            if (heroAudio.paused) {
+              if (!soundEnabled) soundToggle.click();
+              heroAudio.play().catch(() => {});
+            } else {
+              heroAudio.pause();
+            }
+          }
+          return;
+        }
+
+        if (!soundEnabled) soundToggle.click();
         selectHeroTrack(idx, true);
       });
     });
@@ -3743,9 +6416,9 @@
     const copyEmailBtn = document.getElementById("copyEmailBtn");
     copyEmailBtn.addEventListener("click", () => {
       navigator.clipboard.writeText("miho.fujisawa.official@gmail.com").then(() => {
-        copyEmailBtn.textContent = "コピーしました";
+        copyEmailBtn.textContent = "コピーしました ✓";
         setTimeout(() => {
-          copyEmailBtn.textContent = "コピー";
+          copyEmailBtn.textContent = "アドレスをコピー";
         }, 2000);
       });
     });
@@ -3780,92 +6453,99 @@
       }
     });
 
-    // テーマ・フォント切替スイッチャー制御
     const rootEl = document.documentElement;
-    const styleSwitcher = document.getElementById("styleSwitcher");
-    const switcherFab = document.getElementById("switcherFab");
-    const switcherClose = document.getElementById("switcherClose");
-    const themeBtns = Array.from(document.querySelectorAll("[data-set-theme]"));
-    const fontBtns = Array.from(document.querySelectorAll("[data-set-font]"));
-    const headingBtns = Array.from(document.querySelectorAll("[data-set-heading]"));
-    const topbtnBtns = Array.from(document.querySelectorAll("[data-set-topbtn]"));
 
-    function applyTheme(theme) {
-      rootEl.setAttribute("data-theme", theme);
-      themeBtns.forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.setTheme === theme);
+    // オープニング リビール演出（ゆったり優雅なペース）
+    let openingTimers = [];
+    function playOpeningReveal() {
+      openingTimers.forEach((id) => clearTimeout(id));
+      openingTimers = [];
+
+      const enLines = Array.from(document.querySelectorAll("#openingEn [data-reveal-text]"));
+      const jaEl = document.getElementById("openingJa");
+      if (!enLines.length || !jaEl) return;
+
+      const currentOpening = rootEl.getAttribute("data-opening") || "";
+      const isJaOnly = currentOpening.startsWith("ja-");
+      const isBrushScript = currentOpening.startsWith("en-brush-");
+
+      let elapsedMs = 100;
+
+      enLines.forEach((lineEl, lineIdx) => {
+        const text = lineEl.dataset.revealText || "";
+        lineEl.classList.remove("is-written");
+        lineEl.innerHTML = "";
+
+        // 1行目はほどよく流れるペース（62ms）、2行目は軽やかに（52ms）
+        const stepMs = isBrushScript
+          ? (lineIdx === 0 ? 62 : 52)
+          : (lineIdx === 0 ? 58 : 48);
+
+        if (lineIdx > 0 && !isJaOnly) {
+          elapsedMs += 120;
+        }
+
+        Array.from(text).forEach((ch) => {
+          if (ch === " ") {
+            if (isBrushScript) {
+              lineEl.appendChild(document.createTextNode(" "));
+              if (!isJaOnly) elapsedMs += Math.round(stepMs * 0.6);
+            } else {
+              const sp = document.createElement("span");
+              sp.className = "char-space";
+              sp.innerHTML = "&nbsp;";
+              lineEl.appendChild(sp);
+            }
+            return;
+          }
+          const span = document.createElement("span");
+          span.className = isBrushScript ? "char-brush" : "char-reveal";
+          span.textContent = ch;
+          lineEl.appendChild(span);
+
+          if (!isJaOnly) {
+            const delay = elapsedMs;
+            openingTimers.push(setTimeout(() => span.classList.add("is-shown"), delay));
+            elapsedMs += stepMs;
+          } else {
+            span.classList.add("is-shown");
+          }
+        });
       });
-      try { localStorage.setItem("preview_theme_v2", theme); } catch (_) {}
+
+      const jaStartDelay = isJaOnly ? 100 : elapsedMs + 140;
+      const jaText = jaEl.dataset.revealText || "";
+      jaEl.innerHTML = "";
+      let jaIdx = 0;
+
+      Array.from(jaText).forEach((ch) => {
+        if (ch === "　" || ch === " ") {
+          const sp = document.createElement("span");
+          sp.className = "char-fullspace";
+          sp.innerHTML = "&nbsp;";
+          jaEl.appendChild(sp);
+          return;
+        }
+        const span = document.createElement("span");
+        span.className = "char-reveal";
+        span.textContent = ch;
+        jaEl.appendChild(span);
+
+        const delay = jaStartDelay + jaIdx * 38;
+        openingTimers.push(setTimeout(() => span.classList.add("is-shown"), delay));
+        jaIdx++;
+      });
     }
 
-    function applyFont(font) {
-      rootEl.setAttribute("data-font", font);
-      fontBtns.forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.setFont === font);
+    const replayOpeningBtn = document.getElementById("replayOpeningBtn");
+    if (replayOpeningBtn) {
+      replayOpeningBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(playOpeningReveal, 200);
       });
-      try { localStorage.setItem("preview_font_v2", font); } catch (_) {}
     }
 
-    function applyHeading(heading) {
-      rootEl.setAttribute("data-heading", heading);
-      headingBtns.forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.setHeading === heading);
-      });
-      try { localStorage.setItem("preview_heading_v1", heading); } catch (_) {}
-    }
-
-    function applyTopBtn(topbtn, previewShow = false) {
-      rootEl.setAttribute("data-topbtn", topbtn);
-      topbtnBtns.forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.setTopbtn === topbtn);
-      });
-      if (previewShow) {
-        topButton.style.display = "flex";
-        topButton.style.opacity = "1";
-      }
-      try { localStorage.setItem("preview_topbtn_v1", topbtn); } catch (_) {}
-    }
-
-    themeBtns.forEach((btn) => {
-      btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
-    });
-
-    fontBtns.forEach((btn) => {
-      btn.addEventListener("click", () => applyFont(btn.dataset.setFont));
-    });
-
-    headingBtns.forEach((btn) => {
-      btn.addEventListener("click", () => applyHeading(btn.dataset.setHeading));
-    });
-
-    topbtnBtns.forEach((btn) => {
-      btn.addEventListener("click", () => applyTopBtn(btn.dataset.setTopbtn, true));
-    });
-
-    switcherFab.addEventListener("click", () => {
-      const open = styleSwitcher.classList.toggle("is-open");
-      switcherFab.setAttribute("aria-expanded", String(open));
-    });
-
-    switcherClose.addEventListener("click", () => {
-      styleSwitcher.classList.remove("is-open");
-      switcherFab.setAttribute("aria-expanded", "false");
-    });
-
-    try {
-      if (window.self !== window.top) {
-        const linkGroup = document.getElementById("devPreviewLinkGroup");
-        if (linkGroup) linkGroup.style.display = "none";
-      }
-      const savedTheme = localStorage.getItem("preview_theme_v2");
-      const savedFont = localStorage.getItem("preview_font_v2");
-      const savedHeading = localStorage.getItem("preview_heading_v1");
-      const savedTopBtn = localStorage.getItem("preview_topbtn_v1");
-      if (savedTheme) applyTheme(savedTheme);
-      if (savedFont) applyFont(savedFont);
-      if (savedHeading) applyHeading(savedHeading);
-      if (savedTopBtn) applyTopBtn(savedTopBtn, false);
-    } catch (_) {}
+    playOpeningReveal();
   </script>
 </body>
 </html>
