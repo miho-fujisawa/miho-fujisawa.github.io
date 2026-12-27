@@ -1100,10 +1100,11 @@
     /* =========================================
        1. HERO SECTION (VOICE PROGRAMS)
     ========================================= */
-    #hero {
+    #voice-samples {
       padding-top: 68px;
       padding-bottom: 36px;
       position: relative;
+      scroll-margin-top: var(--header-height);
     }
 
     .hero-top {
@@ -5434,7 +5435,7 @@
     }
 
     /* パターン⑥: 動画直下・専用ダウンロードバー (under-stage-dock) */
-    html[data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock {
+    html[data-dl-style="under-stage-dock"] #voice-samples.is-video-selected .hero-video-dl-dock {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -5449,16 +5450,16 @@
       flex-wrap: wrap;
     }
 
-    html[data-theme="clean-white"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock {
+    html[data-theme="clean-white"][data-dl-style="under-stage-dock"] #voice-samples.is-video-selected .hero-video-dl-dock {
       background: #f5f8fd;
       border-color: rgba(14, 49, 104, 0.16);
       color: #0e3168;
     }
 
-    html[data-theme^="starlight-"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock,
-    html[data-theme="miyako-blue"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock,
-    html[data-theme="navy-gold"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock,
-    html[data-theme="royal-classic"][data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock {
+    html[data-theme^="starlight-"][data-dl-style="under-stage-dock"] #voice-samples.is-video-selected .hero-video-dl-dock,
+    html[data-theme="miyako-blue"][data-dl-style="under-stage-dock"] #voice-samples.is-video-selected .hero-video-dl-dock,
+    html[data-theme="navy-gold"][data-dl-style="under-stage-dock"] #voice-samples.is-video-selected .hero-video-dl-dock,
+    html[data-theme="royal-classic"][data-dl-style="under-stage-dock"] #voice-samples.is-video-selected .hero-video-dl-dock {
       background: rgba(255, 255, 255, 0.12);
       border-color: rgba(255, 255, 255, 0.28);
       color: #ffffff;
@@ -5523,7 +5524,7 @@
         gap: 6px;
       }
 
-      html[data-dl-style="under-stage-dock"] #hero.is-video-selected .hero-video-dl-dock {
+      html[data-dl-style="under-stage-dock"] #voice-samples.is-video-selected .hero-video-dl-dock {
         padding: 12px 14px;
         margin-top: -10px;
         justify-content: center;
@@ -5537,7 +5538,7 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
   <div class="bg-mesh" aria-hidden="true"></div>
   <div class="bg-mesh-tint" aria-hidden="true"></div>
   <div class="bg-water-surface" aria-hidden="true"></div>
@@ -5545,7 +5546,7 @@
 
   <!-- 固定ヘッダー -->
   <header class="site-header">
-    <a href="#opening" class="header-logo">
+    <a href="#top" class="header-logo">
       <span class="header-logo__ja">
         <span class="header-logo__name">藤沢実穂</span>
         <span class="header-logo__site">Official Website</span>
@@ -5555,8 +5556,8 @@
 
     <div class="header-right">
       <nav class="header-nav" aria-label="メインナビゲーション">
-        <a href="#opening">TOP</a>
-        <a href="#hero">VOICE SAMPLES</a>
+        <a href="#top">TOP</a>
+        <a href="#voice-samples">VOICE SAMPLES</a>
         <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
         <a href="#history">HISTORY</a>
         <a href="#profile">PROFILE</a>
@@ -5592,8 +5593,8 @@
   </header>
 
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="モバイルナビゲーション">
-    <a href="#opening">TOP</a>
-    <a href="#hero">VOICE SAMPLES</a>
+    <a href="#top">TOP</a>
+    <a href="#voice-samples">VOICE SAMPLES</a>
     <a href="#voice-over-catalog">VOICE OVER CATALOG</a>
     <a href="#history">HISTORY</a>
     <a href="#profile">PROFILE</a>
@@ -5615,7 +5616,7 @@
     </section>
 
     <!-- 1. HERO (VOICE SAMPLES) -->
-    <section id="hero">
+    <section id="voice-samples">
       <div class="container">
         <div class="c-heading">
           <div class="c-heading__row">
@@ -6052,7 +6053,7 @@
     <p>&copy; 2027 MIHO FUJISAWA Official Website.</p>
   </footer>
 
-  <a href="#opening" class="floating-top-button" id="topButton" aria-label="トップに戻る">
+  <a href="#top" class="floating-top-button" id="topButton" aria-label="トップに戻る">
     <!-- 1. すりガラス丸＋極細上矢印＆TOP -->
     <span class="topbtn-variant topbtn-variant--glass" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -6239,7 +6240,7 @@
         pill.classList.toggle("is-active", i === currentHeroIndex);
       });
 
-      const heroSection = document.getElementById("hero");
+      const heroSection = document.getElementById("voice-samples");
       heroStage.classList.toggle("is-winter-cover", Boolean(track.winterCover));
       heroStage.classList.toggle("is-coming-soon", Boolean(track.comingSoon));
       if (track.type === "video") {
