@@ -5546,7 +5546,7 @@
 
   <!-- 固定ヘッダー -->
   <header class="site-header">
-    <a href="#top" class="header-logo">
+    <a href="./" class="header-logo" id="headerLogo">
       <span class="header-logo__ja">
         <span class="header-logo__name">藤沢実穂</span>
         <span class="header-logo__site">Official Website</span>
@@ -6437,6 +6437,20 @@
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
+
+    // ヘッダーロゴクリック時はアンカーを付けずにトップへ戻る
+    const headerLogo = document.getElementById("headerLogo");
+    if (headerLogo) {
+      headerLogo.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (window.location.hash) {
+          try {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          } catch (_) {}
+        }
+      });
+    }
 
     // トップに戻るボタン
     const topButton = document.getElementById("topButton");
